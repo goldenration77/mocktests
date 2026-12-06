@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Eater Week 1 Sunday Mock — CBT Simulator</title>
+<style>
+:root{
+  --ink:#1c1f23; --dim:#5d6570; --line:#d8d5cc; --paper:#fbfaf6;
+  --band:#33383d; --accent:#0f6b5c; --accent-dim:#e2efec;
+  --green:#1e7a3c; --red:#b3261e; --purple:#5b3fa8; --grey:#8d939b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{font-family:"DejaVu Serif",Georgia,"Times New Roman",serif;color:var(--ink);background:#eceae4;font-size:15px}
+button{font-family:inherit;cursor:pointer}
+.hidden{display:none !important}
+
+/* ---------- instructions ---------- */
+#intro{max-width:900px;margin:0 auto;padding:34px 22px 60px}
+.kicker{font-family:"DejaVu Sans",Verdana,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:center}
+h1{font-size:26px;line-height:1.25;text-align:center;margin:10px 0 4px}
+.sub{text-align:center;font-style:italic;color:var(--dim);margin:0 0 22px}
+.card{background:var(--paper);border:1px solid var(--line);padding:20px 24px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.grid div{padding:9px 4px;border-bottom:1px solid #e5e2d9;font-size:14px}
+.grid div b{display:block;font-family:"DejaVu Sans",Verdana,sans-serif;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-bottom:2px}
+ol.rules{margin:6px 0 0 18px;padding:0}
+ol.rules li{margin:0 0 8px;line-height:1.5;font-size:14.5px}
+.startrow{text-align:center;margin:26px 0 0}
+#start{background:var(--band);color:#fff;border:0;padding:14px 46px;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+#start:hover{background:#1c1f23}
+
+/* ---------- exam ---------- */
+#exam{height:100%;display:flex;flex-direction:column}
+header{background:var(--band);color:#fff;padding:9px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header .who{font-family:"DejaVu Sans",Verdana,sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+header .ttl{font-size:15px;font-weight:700;flex:1;min-width:180px}
+header input{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;padding:5px 8px;font-family:inherit;font-size:12.5px;width:132px}
+header input::placeholder{color:rgba(255,255,255,.55)}
+#clock{font-family:"DejaVu Sans Mono",Consolas,monospace;font-size:19px;font-weight:700;background:rgba(255,255,255,.12);padding:5px 12px;letter-spacing:.04em}
+#clock.warn{background:#8c2f27}
+
+nav.tabs{display:flex;background:#f2f0ea;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav.tabs button{background:none;border:0;border-right:1px solid var(--line);padding:11px 20px;font-size:13.5px;color:var(--dim);font-family:"DejaVu Sans",Verdana,sans-serif}
+nav.tabs button.on{background:var(--paper);color:var(--ink);font-weight:700;box-shadow:inset 0 -3px 0 var(--accent)}
+
+main{flex:1;display:flex;min-height:0}
+#qwrap{flex:1;overflow:auto;background:var(--paper);padding:24px 28px 90px;position:relative}
+.qhead{display:flex;justify-content:space-between;font-family:"DejaVu Sans",Verdana,sans-serif;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:18px}
+.stem{font-size:16.5px;line-height:1.55;margin:0 0 20px}
+.stem sup{font-size:.68em}
+.opts label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);margin:0 0 9px;cursor:pointer;background:#fff;font-size:15.5px;line-height:1.45}
+.opts label:hover{border-color:var(--accent);background:var(--accent-dim)}
+.opts input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.opts label.sel{border-color:var(--accent);background:var(--accent-dim)}
+
+aside{width:290px;border-left:1px solid var(--line);background:#f6f4ee;display:flex;flex-direction:column;min-height:0}
+.pal-head{font-family:"DejaVu Sans",Verdana,sans-serif;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);padding:12px 14px 8px}
+#palette{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:0 14px 12px;overflow:auto;min-height:0;flex:1}
+#palette button{aspect-ratio:1/1;border:1px solid #b9b5aa;background:#e7e5df;font-family:"DejaVu Sans",Verdana,sans-serif;font-size:12.5px;color:#3a3f45}
+#palette button.ans{background:#cfe6d3;border-color:var(--green);color:#14532a;font-weight:700}
+#palette button.vis{background:#f3cfcb;border-color:var(--red);color:#7d1a14}
+#palette button.mark{background:#ddd4f2;border-color:var(--purple);color:#3b2472}
+#palette button.ansmark{background:#ddd4f2;border-color:var(--purple);color:#3b2472;font-weight:700}
+#palette button.cur{outline:2px solid var(--ink);outline-offset:1px}
+.legend{padding:10px 14px 14px;border-top:1px solid var(--line);font-family:"DejaVu Sans",Verdana,sans-serif;font-size:11px;color:var(--dim);line-height:1.9}
+.legend i{display:inline-block;width:12px;height:12px;border:1px solid #999;margin-right:7px;vertical-align:-2px}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:0 14px 12px;font-family:"DejaVu Sans",Verdana,sans-serif;font-size:11.5px;color:var(--dim)}
+.counts b{color:var(--ink)}
+
+footer.bar{background:#f2f0ea;border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+footer.bar button{padding:9px 16px;border:1px solid #b3afa3;background:#fff;font-size:13.5px}
+footer.bar button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+footer.bar button.submit{background:var(--band);border-color:var(--band);color:#fff;margin-left:auto}
+footer.bar button:hover{filter:brightness(.96)}
+#calcbtn{margin-left:auto}
+
+#calc{position:fixed;right:18px;bottom:74px;width:224px;background:#fff;border:1px solid var(--band);box-shadow:0 8px 26px rgba(0,0,0,.18);z-index:40}
+#calc .ch{background:var(--band);color:#fff;font-family:"DejaVu Sans",Verdana,sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;display:flex;justify-content:space-between}
+#calc .ch span{cursor:pointer}
+#calcout{font-family:"DejaVu Sans Mono",monospace;font-size:17px;text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);min-height:38px;overflow:hidden}
+#calc .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+#calc .keys button{border:0;background:#fbfaf6;padding:10px 0;font-size:14px}
+#calc .keys button:hover{background:var(--accent-dim)}
+
+/* ---------- modal ---------- */
+#modal{position:fixed;inset:0;background:rgba(20,22,26,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:20px}
+#modal .box{background:var(--paper);max-width:560px;width:100%;padding:24px 26px;border:1px solid var(--band);max-height:88vh;overflow:auto}
+#modal h2{margin:0 0 10px;font-size:19px}
+#modal p{line-height:1.55;margin:0 0 12px;font-size:14.5px}
+#modal .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+#modal .row button{padding:10px 18px;border:1px solid #b3afa3;background:#fff;font-size:13.5px}
+#modal .row button.go{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+table.res{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px}
+table.res th,table.res td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+table.res th{background:var(--band);color:#fff;font-family:"DejaVu Sans",Verdana,sans-serif;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+table.res td.n{text-align:right;font-family:"DejaVu Sans Mono",monospace}
+.big{font-size:30px;font-weight:700;font-family:"DejaVu Sans",Verdana,sans-serif}
+@media(max-width:820px){
+  main{flex-direction:column}
+  aside{width:auto;border-left:0;border-top:1px solid var(--line);max-height:230px}
+  #palette{grid-template-columns:repeat(8,1fr)}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ INSTRUCTIONS ============ -->
+<div id="intro">
+  <p class="kicker">Job Eater Common Syllabus</p>
+  <h1>Week 1 Sunday Mock — Arithmetic Floor and Polity</h1>
+  <p class="sub">Computer-based test simulator · 06 December 2026 · Week 1 of 12</p>
+
+  <div class="card">
+    <div class="grid">
+      <div><b>Duration</b>12 minutes · 0.6 min per question</div>
+      <div><b>Questions</b>20, all compulsory</div>
+      <div><b>Maximum marks</b>40 (2 marks per question)</div>
+      <div><b>Negative marking</b>0.50 mark per wrong answer</div>
+      <div><b>Timing</b>Whole paper · no sectional lock</div>
+      <div><b>Tier split</b>Tier 1: 15 (75%) · Tier 2: 5 (25%)</div>
+      <div><b>Section I</b>Quantitative Aptitude · Q.1 – Q.15</div>
+      <div><b>Section II</b>General Awareness · Q.16 – Q.20</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <ol class="rules">
+      <li>The timer starts the moment you press Start. It does not pause, and the paper is submitted automatically when it reaches zero.</li>
+      <li>Use Save &amp; Next to record an answer, or Mark for Review &amp; Next to flag a question and come back to it. Clear Response removes your selection.</li>
+      <li>The palette on the right shows every question: green answered, red visited but not answered, purple marked for review, grey not visited.</li>
+      <li>2 marks for each correct answer. 0.50 mark is deducted for each wrong answer. An unattempted question scores zero.</li>
+      <li>There is no sectional time limit, so you may move between the two sections at any time.</li>
+      <li>Keyboard: 1–4 selects an option, the arrow keys move between questions.</li>
+      <li>This simulator scores the paper. It does not explain answers — the separate answer key PDF carries the working and the topic code for every question.</li>
+    </ol>
+  </div>
+
+  <div class="startrow"><button id="start">Start the paper</button></div>
+</div>
+
+<!-- ============ EXAM ============ -->
+<div id="exam" class="hidden">
+  <header>
+    <span class="who">Job Eater · Week 1 Mock</span>
+    <span class="ttl">Arithmetic Floor and Polity</span>
+    <input id="cname" placeholder="Candidate name" autocomplete="off">
+    <input id="croll" placeholder="Roll number" autocomplete="off">
+    <span id="clock">12:00</span>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <main>
+    <div id="qwrap">
+      <div class="qhead"><span id="qmeta">Question 1 of 20</span><span id="qsec">Section I</span></div>
+      <p class="stem" id="stem"></p>
+      <div class="opts" id="opts"></div>
+    </div>
+    <aside>
+      <div class="pal-head">Question palette</div>
+      <div id="palette"></div>
+      <div class="counts">
+        <span>Answered <b id="c-ans">0</b></span>
+        <span>Not answered <b id="c-vis">0</b></span>
+        <span>Marked <b id="c-mark">0</b></span>
+        <span>Not visited <b id="c-nv">20</b></span>
+      </div>
+      <div class="legend">
+        <div><i style="background:#cfe6d3;border-color:#1e7a3c"></i>Answered</div>
+        <div><i style="background:#f3cfcb;border-color:#b3261e"></i>Visited, not answered</div>
+        <div><i style="background:#ddd4f2;border-color:#5b3fa8"></i>Marked for review</div>
+        <div><i style="background:#e7e5df;border-color:#b9b5aa"></i>Not visited</div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="bar">
+    <button id="b-mark">Mark for Review &amp; Next</button>
+    <button id="b-clear">Clear Response</button>
+    <button id="b-prev">Previous</button>
+    <button id="b-save" class="primary">Save &amp; Next</button>
+    <button id="calcbtn">Calculator</button>
+    <button id="b-submit" class="submit">Submit</button>
+  </footer>
+
+  <div id="calc" class="hidden">
+    <div class="ch"><span>Calculator</span><span id="calcx">close</span></div>
+    <div id="calcout">0</div>
+    <div class="keys" id="calckeys"></div>
+  </div>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div id="modal" class="hidden"><div class="box" id="modalbox"></div></div>
+
+<script>
+var QS = [{"n": 1, "sec": 0, "stem": "The unit digit of 7<sup>85</sup> is", "opts": ["1", "3", "7", "9"], "ans": 2}, {"n": 2, "sec": 0, "stem": "The remainder when 3<sup>100</sup> is divided by 7 is", "opts": ["4", "2", "1", "6"], "ans": 0}, {"n": 3, "sec": 0, "stem": "The HCF of two numbers is 12 and their LCM is 1440. If one of the numbers is 96, the other is", "opts": ["144", "240", "360", "180"], "ans": 3}, {"n": 4, "sec": 0, "stem": "The smallest number which, when divided by 12, 15 or 20, leaves a remainder of 7 in each case is", "opts": ["47", "67", "127", "187"], "ans": 1}, {"n": 5, "sec": 0, "stem": "The number of trailing zeros in 50! is", "opts": ["12", "10", "14", "8"], "ans": 0}, {"n": 6, "sec": 0, "stem": "A's salary is 25% more than B's salary. B's salary is less than A's salary by", "opts": ["16.67%", "20%", "25%", "33.33%"], "ans": 1}, {"n": 7, "sec": 0, "stem": "The price of an article is reduced by 20%. To restore the original price, the new price must be raised by", "opts": ["25%", "20%", "24%", "30%"], "ans": 0}, {"n": 8, "sec": 0, "stem": "The average of 10 numbers is 25. If the number 34 is removed, the average of the remaining 9 numbers is", "opts": ["22", "23", "25", "24"], "ans": 3}, {"n": 9, "sec": 0, "stem": "In a class the ratio of boys to girls is 4 : 5. If there are 40 girls, the total strength of the class is", "opts": ["64", "68", "72", "80"], "ans": 2}, {"n": 10, "sec": 0, "stem": "A student scores 456 marks out of 600. His percentage of marks is", "opts": ["76%", "72%", "74%", "78%"], "ans": 0}, {"n": 11, "sec": 0, "stem": "A shopkeeper buys an article for ₹800 and sells it at a profit of 15%. The selling price is", "opts": ["₹880", "₹920", "₹900", "₹960"], "ans": 1}, {"n": 12, "sec": 0, "stem": "Two successive discounts of 20% and 10% are together equivalent to a single discount of", "opts": ["25%", "27%", "28%", "30%"], "ans": 2}, {"n": 13, "sec": 0, "stem": "By selling an article for ₹720 a man loses 10%. The cost price of the article is", "opts": ["₹780", "₹800", "₹760", "₹820"], "ans": 1}, {"n": 14, "sec": 0, "stem": "A and B invest ₹50,000 and ₹30,000 in a business. The annual profit should be shared between them in the ratio", "opts": ["5 : 3", "3 : 5", "4 : 3", "25 : 9"], "ans": 0}, {"n": 15, "sec": 0, "stem": "A dishonest dealer sells his goods at the cost price but uses a weight of 900 g in place of 1 kg. His gain per cent is", "opts": ["10%", "9.09%", "12.5%", "11.11%"], "ans": 3}, {"n": 16, "sec": 1, "stem": "Which Article of the Constitution provides for the imposition of President's Rule in a State?", "opts": ["Article 352", "Article 356", "Article 360", "Article 365"], "ans": 1}, {"n": 17, "sec": 1, "stem": "The Fundamental Duties were added to the Constitution by which amendment?", "opts": ["24th Amendment", "44th Amendment", "42nd Amendment", "52nd Amendment"], "ans": 2}, {"n": 18, "sec": 1, "stem": "The Governor of a State is appointed by the", "opts": ["Chief Justice of India", "Prime Minister", "Chief Minister", "President"], "ans": 3}, {"n": 19, "sec": 1, "stem": "A Money Bill can be introduced only in the", "opts": ["Lok Sabha", "Rajya Sabha", "either House of Parliament", "joint sitting of both Houses"], "ans": 0}, {"n": 20, "sec": 1, "stem": "Which writ is issued to secure the release of a person from unlawful detention?", "opts": ["Mandamus", "Certiorari", "Habeas Corpus", "Quo Warranto"], "ans": 2}];
+var SECNAMES = ["Section I — Quantitative Aptitude", "Section II — General Awareness"];
+var DURATION = 12*60;      // seconds
+var MARKS = 2, NEG = 0.5;
+
+var state = QS.map(function(){return {sel:null, visited:false, marked:false};});
+var cur = 0, left = DURATION, tick = null, started = false, submitted = false;
+
+function $(id){return document.getElementById(id);}
+
+/* ---------- build palette + tabs ---------- */
+function buildUI(){
+  var pal = $("palette"); pal.innerHTML = "";
+  QS.forEach(function(q,i){
+    var b = document.createElement("button");
+    b.textContent = q.n; b.dataset.i = i;
+    b.onclick = function(){ goto(i); };
+    pal.appendChild(b);
+  });
+  var tabs = $("tabs"); tabs.innerHTML = "";
+  SECNAMES.forEach(function(s,si){
+    var b = document.createElement("button");
+    b.textContent = s; b.dataset.s = si;
+    b.onclick = function(){
+      var first = QS.findIndex(function(q){return q.sec === si;});
+      if(first >= 0) goto(first);
+    };
+    tabs.appendChild(b);
+  });
+}
+
+function paint(){
+  var kids = $("palette").children;
+  for(var i=0;i<kids.length;i++){
+    var b = kids[i], s = state[i];
+    b.className = "";
+    if(s.sel !== null && s.marked) b.className = "ansmark";
+    else if(s.marked) b.className = "mark";
+    else if(s.sel !== null) b.className = "ans";
+    else if(s.visited) b.className = "vis";
+    if(i === cur) b.className += " cur";
+  }
+  var tabs = $("tabs").children;
+  for(var t=0;t<tabs.length;t++) tabs[t].className = (t === QS[cur].sec ? "on" : "");
+
+  var a=0,v=0,m=0,nv=0;
+  state.forEach(function(s){
+    if(s.sel !== null) a++;
+    else if(s.visited) v++;
+    if(s.marked) m++;
+    if(!s.visited) nv++;
+  });
+  $("c-ans").textContent = a; $("c-vis").textContent = v;
+  $("c-mark").textContent = m; $("c-nv").textContent = nv;
+}
+
+function render(){
+  var q = QS[cur], s = state[cur];
+  s.visited = true;
+  $("qmeta").textContent = "Question " + q.n + " of " + QS.length;
+  $("qsec").textContent = SECNAMES[q.sec];
+  $("stem").innerHTML = "<b>" + q.n + ".</b>&nbsp;&nbsp;" + q.stem;
+  var box = $("opts"); box.innerHTML = "";
+  q.opts.forEach(function(o,oi){
+    var lab = document.createElement("label");
+    if(s.sel === oi) lab.className = "sel";
+    var inp = document.createElement("input");
+    inp.type = "radio"; inp.name = "opt"; inp.checked = (s.sel === oi);
+    inp.onchange = function(){ state[cur].sel = oi; render(); };
+    var sp = document.createElement("span");
+    sp.innerHTML = "(" + "abcd"[oi] + ")&nbsp; " + o;
+    lab.appendChild(inp); lab.appendChild(sp); box.appendChild(lab);
+  });
+  paint();
+}
+
+function goto(i){
+  if(submitted) return;
+  cur = Math.max(0, Math.min(QS.length-1, i));
+  render();
+}
+
+function next(){ goto(cur === QS.length-1 ? cur : cur+1); }
+
+/* ---------- timer ---------- */
+function fmt(t){
+  var m = Math.floor(t/60), s = t%60;
+  return (m<10?"0":"") + m + ":" + (s<10?"0":"") + s;
+}
+function startClock(){
+  tick = setInterval(function(){
+    left--;
+    $("clock").textContent = fmt(left);
+    if(left <= 120) $("clock").className = "warn";
+    if(left <= 0){ clearInterval(tick); finish(true); }
+  }, 1000);
+}
+
+/* ---------- modal ---------- */
+function modal(html){ $("modalbox").innerHTML = html; $("modal").classList.remove("hidden"); }
+function closeModal(){ $("modal").classList.add("hidden"); }
+
+/* ---------- submit ---------- */
+function askSubmit(){
+  var a = state.filter(function(s){return s.sel !== null;}).length;
+  modal("<h2>Submit the paper?</h2>"
+    + "<p>You have answered <b>" + a + "</b> of <b>" + QS.length + "</b> questions, "
+    + "with <b>" + fmt(left) + "</b> left on the clock.</p>"
+    + "<p>Once submitted the paper cannot be reopened. Unattempted questions score zero and "
+    + "wrong answers carry the 0.50 penalty.</p>"
+    + "<div class='row'><button onclick='closeModal()'>Keep working</button>"
+    + "<button class='go' onclick='finish(false)'>Submit now</button></div>");
+}
+
+function finish(auto){
+  if(submitted) return;
+  submitted = true;
+  clearInterval(tick);
+  closeModal();
+  var per = SECNAMES.map(function(){return {c:0,w:0,u:0};});
+  var correct = 0, wrong = 0, unatt = 0;
+  QS.forEach(function(q,i){
+    var s = state[i];
+    if(s.sel === null){ unatt++; per[q.sec].u++; }
+    else if(s.sel === q.ans){ correct++; per[q.sec].c++; }
+    else { wrong++; per[q.sec].w++; }
+  });
+  var score = correct*MARKS - wrong*NEG;
+  var used = DURATION - Math.max(0, left);
+
+  var rows = SECNAMES.map(function(name,si){
+    var p = per[si], n = p.c+p.w+p.u;
+    var sc = p.c*MARKS - p.w*NEG;
+    return "<tr><td>" + name + "</td><td class='n'>" + n + "</td><td class='n'>" + p.c
+      + "</td><td class='n'>" + p.w + "</td><td class='n'>" + p.u
+      + "</td><td class='n'>" + sc.toFixed(2) + "</td></tr>";
+  }).join("");
+
+  var head = auto
+    ? "<h2>Time up — the paper was submitted</h2>"
+    : "<h2>Paper submitted</h2>";
+
+  modal(head
+    + "<p>Correct <b>" + correct + "</b> × 2 = <b>" + (correct*MARKS).toFixed(2) + "</b> &nbsp;·&nbsp; "
+    + "Wrong <b>" + wrong + "</b> × 0.50 = <b>−" + (wrong*NEG).toFixed(2) + "</b></p>"
+    + "<p>Net score <span class='big'>" + score.toFixed(2) + " / " + (QS.length*MARKS) + "</span></p>"
+    + "<table class='res'><tr><th>Section</th><th>Q</th><th>Correct</th><th>Wrong</th>"
+    + "<th>Unattempted</th><th>Score</th></tr>" + rows + "</table>"
+    + "<p>Time used <b>" + fmt(used) + "</b> of " + fmt(DURATION)
+    + " &nbsp;·&nbsp; unattempted <b>" + unatt + "</b></p>"
+    + "<p style='color:#5d6570;font-size:13.5px'>This simulator scores only. Open the answer key PDF "
+    + "for the working behind each question and the topic code to revise.</p>"
+    + "<div class='row'><button class='go' onclick='location.reload()'>Sit the paper again</button></div>");
+}
+
+/* ---------- calculator ---------- */
+function buildCalc(){
+  var keys = ["7","8","9","÷","4","5","6","×","1","2","3","−","0",".","C","+","(",")","=","%"];
+  var k = $("calckeys"); k.innerHTML = "";
+  keys.forEach(function(t){
+    var b = document.createElement("button");
+    b.textContent = t;
+    b.onclick = function(){ calcKey(t); };
+    k.appendChild(b);
+  });
+  $("calcx").onclick = function(){ $("calc").classList.add("hidden"); };
+}
+var cexpr = "";
+function calcKey(t){
+  if(t === "C"){ cexpr = ""; $("calcout").textContent = "0"; return; }
+  if(t === "="){
+    try{
+      var e = cexpr.replace(/÷/g,"/").replace(/×/g,"*").replace(/−/g,"-").replace(/%/g,"/100");
+      var r = Function("return (" + e + ")")();
+      cexpr = String(r);
+      $("calcout").textContent = (Math.round(r*1e6)/1e6);
+    }catch(err){ $("calcout").textContent = "error"; cexpr = ""; }
+    return;
+  }
+  cexpr += t;
+  $("calcout").textContent = cexpr;
+}
+
+/* ---------- wiring ---------- */
+$("start").onclick = function(){
+  $("intro").classList.add("hidden");
+  $("exam").classList.remove("hidden");
+  started = true;
+  buildUI(); render(); startClock();
+};
+$("b-save").onclick = function(){
+  if(state[cur].sel === null){
+    modal("<h2>No option selected</h2><p>Choose one of the four options before saving, "
+      + "or use Mark for Review &amp; Next to flag this question and return to it.</p>"
+      + "<div class='row'><button class='go' onclick='closeModal()'>OK</button></div>");
+    return;
+  }
+  next();
+};
+$("b-mark").onclick = function(){
+  state[cur].marked = !state[cur].marked;
+  paint(); next();
+};
+$("b-clear").onclick = function(){ state[cur].sel = null; render(); };
+$("b-prev").onclick = function(){ goto(cur-1); };
+$("b-submit").onclick = askSubmit;
+$("calcbtn").onclick = function(){ $("calc").classList.toggle("hidden"); };
+
+document.addEventListener("keydown", function(e){
+  if(!started || submitted || !$("modal").classList.contains("hidden")) return;
+  if(e.key >= "1" && e.key <= "4"){
+    state[cur].sel = parseInt(e.key,10) - 1; render(); e.preventDefault();
+  }
+  if(e.key === "ArrowRight"){ next(); e.preventDefault(); }
+  if(e.key === "ArrowLeft"){ goto(cur-1); e.preventDefault(); }
+});
+
+buildCalc();
+</script>
+</body>
+</html>
