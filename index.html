@@ -3,17 +3,102 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=CBT_job_eater_week1_mock.html">
-  <title>Job Eater Week 1 Sunday Mock</title>
-  <script>
-    window.location.replace("CBT_job_eater_week1_mock.html");
-  </script>
+  <meta name="description" content="Browse available weekly mock tests.">
+  <title>Weekly Mock Tests</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #202a35;
+      background: #f4f6f8;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 48px 20px; }
+    main { max-width: 760px; margin: 0 auto; }
+    h1 { margin: 0 0 8px; font-size: clamp(2rem, 5vw, 2.8rem); }
+    .intro { margin: 0 0 28px; color: #5b6673; }
+    #weeks { display: grid; gap: 12px; }
+    .week-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      border: 1px solid #dce2e8;
+      border-radius: 12px;
+      background: #fff;
+      color: inherit;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgb(25 40 55 / 5%);
+    }
+    .week-link:hover, .week-link:focus-visible {
+      border-color: #0f6b5c;
+      outline: 2px solid #0f6b5c;
+      outline-offset: 2px;
+    }
+    .week-name { font-weight: 700; }
+    .week-file { color: #66717e; font-size: .9rem; overflow-wrap: anywhere; }
+    #status { color: #5b6673; }
+    .error { color: #a12622 !important; }
+  </style>
 </head>
 <body>
   <main>
-    <h1>Job Eater Week 1 Sunday Mock</h1>
-    <p>Opening the mock test…</p>
-    <p><a href="CBT_job_eater_week1_mock.html">Click here if the test does not open automatically.</a></p>
+    <h1>Weekly Mock Tests</h1>
+    <p class="intro">Choose a week to open its mock test. New weeks appear here automatically when their HTML files are added to this repository.</p>
+    <p id="status" role="status">Loading available weeks…</p>
+    <nav id="weeks" aria-label="Available weekly mock tests"></nav>
   </main>
+
+  <script>
+    const repositoryContentsUrl = "https://api.github.com/repos/goldenration77/mocktests/contents?ref=main";
+    const status = document.getElementById("status");
+    const list = document.getElementById("weeks");
+
+    function getWeekNumber(filename) {
+      const match = filename.match(/week[-_ ]?(\d+)/i);
+      return match ? Number(match[1]) : null;
+    }
+
+    fetch(repositoryContentsUrl, {
+      headers: { Accept: "application/vnd.github+json" }
+    })
+      .then(response => {
+        if (!response.ok) throw new Error("Could not load the repository file list.");
+        return response.json();
+      })
+      .then(files => {
+        const tests = files
+          .filter(file => file.type === "file" && file.name.toLowerCase().endsWith(".html"))
+          .map(file => ({ ...file, week: getWeekNumber(file.name) }))
+          .filter(file => file.week !== null)
+          .sort((a, b) => a.week - b.week || a.name.localeCompare(b.name));
+
+        status.textContent = tests.length
+          ? `${tests.length} mock test${tests.length === 1 ? "" : "s"} available`
+          : "No weekly mock tests found yet.";
+
+        for (const test of tests) {
+          const link = document.createElement("a");
+          link.className = "week-link";
+          link.href = test.name;
+
+          const name = document.createElement("span");
+          name.className = "week-name";
+          name.textContent = `Week ${test.week}`;
+
+          const filename = document.createElement("span");
+          filename.className = "week-file";
+          filename.textContent = test.name;
+
+          link.append(name, filename);
+          list.appendChild(link);
+        }
+      })
+      .catch(error => {
+        status.classList.add("error");
+        status.textContent = `${error.message} Please try again later.`;
+      });
+  </script>
 </body>
 </html>
