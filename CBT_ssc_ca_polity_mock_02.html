@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Current Affairs and Polity Mock 02 - CBT simulator</title>
+<style>
+  :root{
+    --ink:#16202e; --ink-dim:#5b6a7d; --line:#d3dae4; --bg:#eef1f6; --card:#ffffff;
+    --navy:#1f3864; --navy-dark:#16294a; --amber:#c47a11;
+    --green:#1a7f37; --green-bg:#e3f4e8; --red:#c0392b; --red-bg:#fbe9e7;
+    --purple:#6a1b9a; --purple-bg:#f1e6f8; --grey:#e7ebf1;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    background:var(--bg); color:var(--ink); font-size:15px; line-height:1.45;
+  }
+  button{font-family:inherit;font-size:14px;cursor:pointer}
+  .hide{display:none !important}
+
+  /* ---------- instructions ---------- */
+  #instr{max-width:860px;margin:0 auto;padding:32px 20px 48px}
+  .brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:18px}
+  .brand h1{font-size:22px;margin:0;color:var(--navy);letter-spacing:.2px}
+  .brand span{font-size:13px;color:var(--ink-dim)}
+  .termgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 20px}
+  .term{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .term b{display:block;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-dim);margin-bottom:2px}
+  .term div{font-size:16px;font-weight:600;color:var(--navy)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .panel h2{font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--navy);margin:0 0 10px}
+  .panel ol{margin:0;padding-left:20px}
+  .panel li{margin:6px 0}
+  .startrow{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin:20px 0 0}
+  .field{display:flex;flex-direction:column;gap:4px}
+  .field label{font-size:12px;color:var(--ink-dim)}
+  .field input{border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:14px;width:230px;background:#fff}
+  .btn-primary{background:var(--navy);color:#fff;border:0;border-radius:6px;padding:11px 26px;font-size:15px;font-weight:600}
+  .btn-primary:hover{background:var(--navy-dark)}
+  .note{font-size:12.5px;color:var(--ink-dim);margin-top:14px}
+
+  /* ---------- exam shell ---------- */
+  #app{display:flex;flex-direction:column;min-height:100vh}
+  header.top{background:var(--navy);color:#fff;padding:8px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  header.top .title{font-weight:600;font-size:14.5px}
+  header.top .who{font-size:12.5px;opacity:.85}
+  .timer{margin-left:auto;background:rgba(255,255,255,.14);border-radius:6px;padding:6px 14px;font-variant-numeric:tabular-nums;
+    font-size:19px;font-weight:700;letter-spacing:1px}
+  .timer.low{background:#8c1d18}
+  .sectbar{background:#fff;border-bottom:1px solid var(--line);padding:0 16px;display:flex;gap:6px;overflow-x:auto}
+  .sectbar .tab{padding:10px 16px;font-size:13.5px;border:0;background:none;color:var(--ink-dim);border-bottom:3px solid transparent;white-space:nowrap}
+  .sectbar .tab.on{color:var(--navy);font-weight:700;border-bottom-color:var(--amber);background:#f7f9fc}
+  .sectbar .tools{margin-left:auto;display:flex;gap:8px;align-items:center;padding:6px 0}
+  .mini{background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:13px;color:var(--navy)}
+  .mini:hover{background:#f4f7fb}
+
+  main{flex:1;display:grid;grid-template-columns:1fr 300px;gap:0}
+  @media (max-width:880px){ main{grid-template-columns:1fr} }
+
+  .qwrap{padding:20px 22px 8px;min-width:0}
+  .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+  .qhead .qn{font-size:13px;color:var(--ink-dim);letter-spacing:.4px}
+  .qhead .mark{font-size:12px;color:var(--amber);font-weight:700}
+  .stem{font-size:16.5px;line-height:1.5;margin:0 0 16px;min-height:52px}
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{display:flex;gap:11px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:11px 14px;cursor:pointer;transition:border-color .12s,background .12s}
+  .opt:hover{border-color:#9fb2cc}
+  .opt.sel{border-color:var(--navy);background:#eef3fb;box-shadow:inset 0 0 0 1px var(--navy)}
+  .opt input{margin-top:3px;accent-color:var(--navy)}
+  .opt .lt{font-weight:700;color:var(--navy);min-width:18px}
+  .navbtns{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0 12px;border-top:1px solid var(--line);padding-top:14px}
+  .navbtns .spacer{flex:1}
+  .nb{border:1px solid var(--line);background:#fff;border-radius:6px;padding:9px 16px;color:var(--ink)}
+  .nb:hover{background:#f4f7fb}
+  .nb.primary{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+  .nb.primary:hover{background:var(--navy-dark)}
+  .nb.warn{border-color:#e0b4ae;color:#8c1d18}
+  .nb.mark{border-color:#cdb6e0;color:var(--purple)}
+
+  aside.palette{background:var(--card);border-left:1px solid var(--line);padding:14px;min-width:0}
+  .pal-title{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--ink-dim);margin:0 0 10px}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;margin-bottom:12px}
+  .legend div{display:flex;align-items:center;gap:6px;color:var(--ink-dim)}
+  .dot{width:13px;height:13px;border-radius:3px;border:1px solid rgba(0,0,0,.15);flex:none}
+  .d-ans{background:var(--green)} .d-not{background:var(--red)} .d-mark{background:var(--purple)}
+  .d-ansmark{background:var(--purple)} .d-nv{background:var(--grey)}
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+  .pbtn{aspect-ratio:1/1;border-radius:4px;border:1px solid rgba(0,0,0,.15);font-size:12.5px;font-weight:600;
+    color:#fff;background:var(--grey);color:#41505f;position:relative;padding:0}
+  .pbtn.ans{background:var(--green);color:#fff}
+  .pbtn.not{background:var(--red);color:#fff}
+  .pbtn.mark{background:var(--purple);color:#fff}
+  .pbtn.ansmark{background:var(--purple);color:#fff}
+  .pbtn.ansmark::after{content:"";position:absolute;right:2px;bottom:2px;width:6px;height:6px;border-radius:50%;background:#fff}
+  .pbtn.cur{outline:2px solid var(--amber);outline-offset:1px}
+  .counts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px;font-size:12px}
+  .cnt{display:flex;justify-content:space-between;background:#f6f8fb;border:1px solid var(--line);border-radius:5px;padding:5px 8px}
+  .cnt b{font-variant-numeric:tabular-nums}
+
+  /* ---------- calculator ---------- */
+  #calc{position:fixed;right:18px;bottom:18px;width:230px;background:#fff;border:1px solid var(--line);border-radius:10px;
+    box-shadow:0 10px 26px rgba(20,35,60,.18);padding:10px;z-index:40}
+  #calc .crow{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  #calc .crow span{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-dim)}
+  #calc input{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px;font-size:15px;text-align:right;
+    font-variant-numeric:tabular-nums;margin-bottom:8px}
+  #calc .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+  #calc .keys button{border:1px solid var(--line);background:#f7f9fc;border-radius:5px;padding:7px 0;font-size:13px}
+  #calc .keys button:hover{background:#eef2f8}
+
+  /* ---------- modal / result ---------- */
+  .modal{position:fixed;inset:0;background:rgba(12,22,38,.55);display:flex;align-items:center;justify-content:center;
+    padding:20px;z-index:60}
+  .sheet{background:#fff;border-radius:12px;max-width:640px;width:100%;padding:24px 26px;max-height:88vh;overflow:auto}
+  .sheet h2{margin:0 0 6px;font-size:19px;color:var(--navy)}
+  .sheet p{margin:6px 0;color:var(--ink-dim)}
+  .sheet .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
+  .stat{background:#f6f8fb;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .stat b{display:block;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-dim)}
+  .stat div{font-size:20px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+  th{background:#eef1f6;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--navy)}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .tip{font-size:12.5px;color:var(--ink-dim);margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+  footer.bar{padding:6px 16px;font-size:12px;color:var(--ink-dim);background:#fff;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<!-- ============ instructions ============ -->
+<section id="instr">
+  <div class="brand">
+    <h1>Current Affairs and Polity Mock Test 02</h1>
+    <span>SSC CGL / CHSL pattern &nbsp;|&nbsp; 10/12/2026</span>
+  </div>
+  <div class="termgrid">
+    <div class="term"><b>Questions</b><div>100</div></div>
+    <div class="term"><b>Duration</b><div>60 minutes</div></div>
+    <div class="term"><b>Marks</b><div>1 per question</div></div>
+    <div class="term"><b>Total</b><div>100 marks</div></div>
+    <div class="term"><b>Negative</b><div>-0.25 per wrong</div></div>
+    <div class="term"><b>Sections</b><div>1 (General Awareness)</div></div>
+  </div>
+  <div class="panel">
+    <h2>Instructions</h2>
+    <ol>
+      <li>The clock starts only when you press <b>Start test</b>, and runs for 60 minutes without stopping.</li>
+      <li>Each question has four options. Click an option, or press keys <b>1</b>, <b>2</b>, <b>3</b>, <b>4</b>.</li>
+      <li><b>Save &amp; Next</b> records your answer and moves on. <b>Mark for Review &amp; Next</b> flags a question to revisit.</li>
+      <li>1 mark for a correct answer, <b>-0.25</b> for a wrong one, nothing for a question left blank.</li>
+      <li>The paper submits itself when the clock reaches zero. You may also press <b>Submit</b> at any time.</li>
+      <li>Use the on-screen calculator for rough work; keep no other window open.</li>
+      <li>Explanations are not shown here. Sit the paper, then check the answer key PDF for the reasoning and the topic codes.</li>
+    </ol>
+    <div class="startrow">
+      <div class="field"><label for="cname">Candidate name</label><input id="cname" placeholder="Your name" autocomplete="off"></div>
+      <div class="field"><label for="croll">Roll number</label><input id="croll" placeholder="Optional" autocomplete="off"></div>
+      <button class="btn-primary" id="startBtn">Start test</button>
+    </div>
+    <p class="note">This is a practice simulator. It runs fully offline in this one file; nothing is uploaded and nothing is saved after you close it.</p>
+  </div>
+</section>
+
+<!-- ============ exam ============ -->
+<div id="app" class="hide">
+  <header class="top">
+    <div>
+      <div class="title">Current Affairs and Polity Mock Test 02</div>
+      <div class="who" id="whoLine">Candidate: - &nbsp;|&nbsp; Roll: -</div>
+    </div>
+    <div class="timer" id="timer">60:00</div>
+  </header>
+
+  <div class="sectbar">
+    <button class="tab on" id="tabGeneral">General Awareness</button>
+    <div class="tools">
+      <button class="mini" id="calcBtn">Calculator</button>
+      <button class="mini" id="submitTop">Submit</button>
+    </div>
+  </div>
+
+  <main>
+    <div class="qwrap">
+      <div class="qhead">
+        <div class="qn">Question <b id="qnum">1</b> of 100 &nbsp;|&nbsp; General Awareness</div>
+        <div class="mark" id="qmark">1 mark &nbsp;|&nbsp; -0.25</div>
+      </div>
+      <p class="stem" id="stem"></p>
+      <div class="opts" id="opts"></div>
+      <div class="navbtns">
+        <button class="nb" id="prevBtn">&larr; Previous</button>
+        <button class="nb primary" id="saveBtn">Save &amp; Next</button>
+        <button class="nb mark" id="markBtn">Mark for Review &amp; Next</button>
+        <button class="nb" id="clearBtn">Clear Response</button>
+        <div class="spacer"></div>
+        <button class="nb warn" id="submitBtn">Submit</button>
+      </div>
+    </div>
+
+    <aside class="palette">
+      <p class="pal-title">Question palette</p>
+      <div class="legend">
+        <div><span class="dot d-ans"></span>Answered</div>
+        <div><span class="dot d-not"></span>Not answered</div>
+        <div><span class="dot d-mark"></span>Marked</div>
+        <div><span class="dot d-ansmark"></span>Ans &amp; marked</div>
+        <div><span class="dot d-nv"></span>Not visited</div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="counts">
+        <div class="cnt"><span>Answered</span><b id="cAns">0</b></div>
+        <div class="cnt"><span>Not answered</span><b id="cNot">0</b></div>
+        <div class="cnt"><span>Marked</span><b id="cMark">0</b></div>
+        <div class="cnt"><span>Not visited</span><b id="cNv">100</b></div>
+      </div>
+    </aside>
+  </main>
+  <footer class="bar">Keyboard: 1-4 select an option &nbsp;|&nbsp; &larr; &rarr; move between questions &nbsp;|&nbsp; M marks for review</footer>
+</div>
+
+<!-- ============ calculator ============ -->
+<div id="calc" class="hide">
+  <div class="crow"><span>Calculator</span><button class="mini" id="calcClose">x</button></div>
+  <input id="calcDisp" value="0" readonly>
+  <div class="keys" id="calcKeys"></div>
+</div>
+
+<!-- ============ confirm ============ -->
+<div id="confirm" class="modal hide">
+  <div class="sheet">
+    <h2>Submit the paper?</h2>
+    <p id="confirmText">You have answered 0 of 100 questions.</p>
+    <p>Once submitted you cannot change an answer. Unattempted questions score nothing and lose nothing.</p>
+    <div class="row">
+      <button class="nb" id="cancelSubmit">Keep writing</button>
+      <button class="nb primary" id="doSubmit">Submit paper</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ result ============ -->
+<div id="result" class="modal hide">
+  <div class="sheet">
+    <h2>Result</h2>
+    <p id="resLine">Candidate: -</p>
+    <div class="stats" id="resStats"></div>
+    <table>
+      <thead><tr><th>Section</th><th class="num">Correct</th><th class="num">Wrong</th><th class="num">Blank</th><th class="num">Score</th></tr></thead>
+      <tbody id="resBody"></tbody>
+    </table>
+    <p class="tip">Explanations are in the answer key PDF, along with the topic code for every question and a code tally that shows what to revise. This simulator scores only; it does not explain.</p>
+    <div class="row"><button class="nb primary" id="closeRes">Close</button></div>
+  </div>
+</div>
+
+<script>
+var QS = [{"n": 1, "q": "The 2026 Nobel Peace Prize was awarded to", "o": ["Navi Pillay", "Maria Ressa", "Narges Mohammadi", "Denis Mukwege"], "a": 0, "s": "General Awareness"}, {"n": 2, "q": "The 2026 Nobel Prize in Literature went to Anne Carson, who belongs to which country?", "o": ["Canada", "Ireland", "Australia", "South Africa"], "a": 0, "s": "General Awareness"}, {"n": 3, "q": "The 2026 Nobel Prize in Physics honoured work at which observatory?", "o": ["LIGO", "IceCube Neutrino Observatory", "The Large Hadron Collider", "The James Webb Space Telescope"], "a": 1, "s": "General Awareness"}, {"n": 4, "q": "The 2026 Nobel Prize in Physiology or Medicine was awarded for discoveries leading to", "o": ["CRISPR gene editing", "Optogenetics", "mRNA vaccines", "Monoclonal antibodies"], "a": 1, "s": "General Awareness"}, {"n": 5, "q": "The 2026 Nobel Prize in Chemistry recognised work in", "o": ["Lithium-ion batteries", "Click chemistry", "Protein structure prediction", "Asymmetric organic synthesis"], "a": 3, "s": "General Awareness"}, {"n": 6, "q": "The 2026 Sveriges Riksbank Prize in Economic Sciences was given to Robert Hall and Michael Woodford for work on", "o": ["Poverty alleviation experiments", "Microfoundations of stabilisation policy", "Auction theory", "Contract theory"], "a": 1, "s": "General Awareness"}, {"n": 7, "q": "After the Monetary Policy Committee meeting of 2-4 December 2026, the RBI's policy repo rate stands at", "o": ["5.50 per cent", "6.50 per cent", "5.75 per cent", "6.00 per cent"], "a": 3, "s": "General Awareness"}, {"n": 8, "q": "By how many basis points did the RBI raise the repo rate in its December 2026 policy?", "o": ["25 basis points", "35 basis points", "50 basis points", "75 basis points"], "a": 2, "s": "General Awareness"}, {"n": 9, "q": "The December 2026 meeting of the Monetary Policy Committee was chaired by", "o": ["Shaktikanta Das", "Urjit Patel", "Raghuram Rajan", "Sanjay Malhotra"], "a": 3, "s": "General Awareness"}, {"n": 10, "q": "In its December 2026 policy, the RBI projected real GDP growth for 2026-27 at", "o": ["6.8 per cent", "7.2 per cent", "8.0 per cent", "7.5 per cent"], "a": 3, "s": "General Awareness"}, {"n": 11, "q": "India's real GDP growth in the second quarter of 2026-27 was", "o": ["6.5 per cent", "7.1 per cent", "7.9 per cent", "8.4 per cent"], "a": 2, "s": "General Awareness"}, {"n": 12, "q": "Retail inflation in October 2026 crossed the RBI's upper tolerance limit, reaching about", "o": ["5.2 per cent", "6.8 per cent", "7.4 per cent", "6.1 per cent"], "a": 3, "s": "General Awareness"}, {"n": 13, "q": "Under India's flexible inflation targeting framework, the RBI must keep CPI inflation at", "o": ["2 per cent with a band of 1 to 3 per cent", "5 per cent with a band of 3 to 7 per cent", "4 per cent with no band", "4 per cent with a band of 2 to 6 per cent"], "a": 3, "s": "General Awareness"}, {"n": 14, "q": "The stance the MPC retained in its December 2026 policy was", "o": ["Neutral", "Accommodative", "Withdrawal of accommodation", "Calibrated tightening"], "a": 3, "s": "General Awareness"}, {"n": 15, "q": "Gross GST collection in October 2026 was about", "o": ["Rs 2.31 lakh crore", "Rs 1.87 lakh crore", "Rs 2.05 lakh crore", "Rs 2.43 lakh crore"], "a": 0, "s": "General Awareness"}, {"n": 16, "q": "The Constitution (132nd Amendment) Bill, 2026 raises the maximum strength of the Lok Sabha from 550 to", "o": ["750", "800", "900", "850"], "a": 3, "s": "General Awareness"}, {"n": 17, "q": "The Rajya Sabha passed the Constitution (132nd Amendment) Bill, 2026 on 3 December 2026 by a vote of", "o": ["177 to 65", "150 to 80", "190 to 52", "165 to 70"], "a": 0, "s": "General Awareness"}, {"n": 18, "q": "The Constitution (132nd Amendment) Bill, 2026 is designed to bring into effect the", "o": ["Reservation for Other Backward Classes", "One-third reservation of seats for women", "Delimitation on the 1971 Census", "Creation of new All India Services"], "a": 1, "s": "General Awareness"}, {"n": 19, "q": "How many States had ratified the Constitution (132nd Amendment) Bill by 9 December 2026?", "o": ["Seven", "Eleven", "Nine", "Fourteen"], "a": 2, "s": "General Awareness"}, {"n": 20, "q": "COP31, the 2026 UN climate summit, was held in", "o": ["Baku, Azerbaijan", "Dubai, UAE", "Bonn, Germany", "Antalya, Turkiye"], "a": 3, "s": "General Awareness"}, {"n": 21, "q": "The main outcome of COP31 in November 2026 was that it", "o": ["Adopted a fossil-fuel phase-out treaty", "Set a global carbon price", "Closed without an overall decision", "Created a loss-and-damage fund"], "a": 2, "s": "General Awareness"}, {"n": 22, "q": "COP32, the next UN climate summit, will be held in", "o": ["Antalya, Turkiye", "Addis Ababa, Ethiopia", "Rio de Janeiro, Brazil", "Seoul, South Korea"], "a": 1, "s": "General Awareness"}, {"n": 23, "q": "On 19 November 2026 the International Court of Justice ruled that genocide had been committed against the Rohingya by", "o": ["Sudan", "Israel", "Myanmar", "Russia"], "a": 2, "s": "General Awareness"}, {"n": 24, "q": "The case on the Rohingya decided by the ICJ in November 2026 was filed by", "o": ["Bangladesh", "The United Nations", "The Gambia", "The Maldives"], "a": 2, "s": "General Awareness"}, {"n": 25, "q": "The 2026 Quad Leaders' Summit was held in", "o": ["New Delhi", "Manila", "Tokyo", "Sydney"], "a": 1, "s": "General Awareness"}, {"n": 26, "q": "At the ASEAN-India Summit of November 2026, India's headline initiative was a long-term plan on", "o": ["Maritime cooperation", "Railway connectivity", "Digital payments", "Space tourism"], "a": 0, "s": "General Awareness"}, {"n": 27, "q": "The India-Japan 2+2 meeting of foreign and defence ministers in November 2026 was held in", "o": ["New Delhi", "Osaka", "Tokyo", "Hiroshima"], "a": 2, "s": "General Awareness"}, {"n": 28, "q": "Which Nepali Prime Minister made a State visit to India on 22-23 November 2026?", "o": ["K. P. Sharma Oli", "Balendra Shah", "Sher Bahadur Deuba", "Pushpa Kamal Dahal"], "a": 1, "s": "General Awareness"}, {"n": 29, "q": "The 2026 Asian Para Games were held in", "o": ["Aichi-Nagoya, Japan", "Hangzhou, China", "Jakarta, Indonesia", "Riyadh, Saudi Arabia"], "a": 0, "s": "General Awareness"}, {"n": 30, "q": "India's medal tally at the 2026 Asian Para Games was", "o": ["114 medals", "89 medals", "97 medals", "126 medals"], "a": 0, "s": "General Awareness"}, {"n": 31, "q": "The Union Cabinet approved Sagarmala 2.0 on 9 December 2026 with an outlay of", "o": ["Rs 4,500 crore", "Rs 8,872.85 crore", "Rs 14,500 crore", "Rs 30,000 crore"], "a": 1, "s": "General Awareness"}, {"n": 32, "q": "Sagarmala 2.0 is implemented by which ministry?", "o": ["Road Transport and Highways", "Commerce and Industry", "Shipping Corporation of India", "Ports, Shipping and Waterways"], "a": 3, "s": "General Awareness"}, {"n": 33, "q": "Under the National Policy for Heritage PPPs approved in December 2026, ticketed monuments are to rise from 144 to", "o": ["250", "500", "350", "750"], "a": 1, "s": "General Awareness"}, {"n": 34, "q": "The Cabinet decision of 9 December 2026 on the North East continued MDoNER schemes with an outlay of", "o": ["Rs 11,000 crore", "Rs 15,000 crore", "Rs 50,000 crore", "Rs 30,000 crore"], "a": 3, "s": "General Awareness"}, {"n": 35, "q": "The Viability Gap Funding approved in November 2026 for grid-scale energy storage was worth", "o": ["Rs 8,872 crore", "Rs 14,500 crore", "Rs 11,000 crore", "Rs 22,000 crore"], "a": 1, "s": "General Awareness"}, {"n": 36, "q": "The Rs 11,000 crore scheme approved in November 2026 to boost manufacturing in India covers", "o": ["Construction and infrastructure equipment", "Electric two-wheelers", "Solar modules", "Semiconductor fabs"], "a": 0, "s": "General Awareness"}, {"n": 37, "q": "Who took over as Chairman of the Defence Research and Development Organisation in December 2026?", "o": ["Samir V. Kamat", "G. Satheesh Reddy", "Dr Jagannath Nayak", "V. K. Saraswat"], "a": 2, "s": "General Awareness"}, {"n": 38, "q": "Who was elected President of the Indian Olympic Association on 5 December 2026?", "o": ["P. T. Usha", "Gagan Narang", "Vijender Singh", "Abhinav Bindra"], "a": 1, "s": "General Awareness"}, {"n": 39, "q": "Who was named India's next Foreign Secretary in December 2026?", "o": ["Vikram Misri", "Pavan Kapoor", "Harsh Vardhan Shringla", "S. Jaishankar"], "a": 1, "s": "General Awareness"}, {"n": 40, "q": "Who was named captain of India's Davis Cup team in December 2026?", "o": ["Rohit Rajpal", "Rohan Bopanna", "Leander Paes", "Mahesh Bhupathi"], "a": 1, "s": "General Awareness"}, {"n": 41, "q": "Who became the first woman to command an operational flying unit of the Indian Air Force in December 2026?", "o": ["Flight Lieutenant Shivangi Singh", "Group Captain Shaliza Dhami", "Wing Commander Khushboo Gupta", "Squadron Leader Minty Agarwal"], "a": 2, "s": "General Awareness"}, {"n": 42, "q": "Ayushman cards issued under Ayushman Bharat PM-JAY crossed which mark in December 2026?", "o": ["25 crore", "35 crore", "75 crore", "50 crore"], "a": 3, "s": "General Awareness"}, {"n": 43, "q": "The 61st All India Conference of Directors General and Inspectors General of Police was held at", "o": ["Tirupati", "New Delhi", "Hyderabad", "Jaipur"], "a": 0, "s": "General Awareness"}, {"n": 44, "q": "ISRO's NVS-03 navigation satellite was launched on 30 October 2026 by which vehicle?", "o": ["PSLV-C62", "GSLV-F18", "LVM3-M4", "SSLV-D3"], "a": 1, "s": "General Awareness"}, {"n": 45, "q": "The first uncrewed Gaganyaan mission is now expected no earlier than", "o": ["February 2027", "December 2026", "June 2027", "March 2028"], "a": 0, "s": "General Awareness"}, {"n": 46, "q": "ISRO planned to close 2026 with the first operational flight of which launch vehicle?", "o": ["PSLV", "GSLV Mk II", "LVM3", "SSLV"], "a": 3, "s": "General Awareness"}, {"n": 47, "q": "In December 2026 K. VijayRaghavan became the first Indian to hold which post?", "o": ["Foreign Secretary of the Royal Society", "President of the Royal Society", "Director General of CERN", "Chief Scientist of the WHO"], "a": 0, "s": "General Awareness"}, {"n": 48, "q": "The SRIJAN Missile Technology Start-up Village was inaugurated in December 2026 at", "o": ["Bengaluru", "Pune", "Thiruvananthapuram", "Hyderabad"], "a": 3, "s": "General Awareness"}, {"n": 49, "q": "The earlier Constitution (131st Amendment) Bill on the same subject was defeated in the Lok Sabha in", "o": ["April 2026", "December 2025", "July 2026", "February 2026"], "a": 0, "s": "General Awareness"}, {"n": 50, "q": "The Reserve Bank's next Monetary Policy Committee meeting is scheduled for", "o": ["7-9 January 2027", "3-5 February 2027", "2-4 March 2027", "1-3 April 2027"], "a": 1, "s": "General Awareness"}, {"n": 51, "q": "The procedure for amending the Constitution is laid down in", "o": ["Article 356", "Article 352", "Article 360", "Article 368"], "a": 3, "s": "General Awareness"}, {"n": 52, "q": "A Bill to amend the Constitution can be introduced", "o": ["In either House of Parliament", "Only in the Lok Sabha", "Only in the Rajya Sabha", "In Parliament or a State legislature"], "a": 0, "s": "General Awareness"}, {"n": 53, "q": "Which of these amendments needs ratification by at least half the State legislatures?", "o": ["A change in the salary of judges", "Creation of a new All India Service", "A change in the representation of States in Parliament", "A change in the number of fundamental duties"], "a": 2, "s": "General Awareness"}, {"n": 54, "q": "A Money Bill is defined in", "o": ["Article 110", "Article 108", "Article 112", "Article 117"], "a": 0, "s": "General Awareness"}, {"n": 55, "q": "Whether a Bill is a Money Bill or not is decided by", "o": ["The President", "The Finance Minister", "The Chairman of the Rajya Sabha", "The Speaker of the Lok Sabha"], "a": 3, "s": "General Awareness"}, {"n": 56, "q": "A Money Bill transmitted to the Rajya Sabha must be returned to the Lok Sabha within", "o": ["14 days", "7 days", "21 days", "30 days"], "a": 0, "s": "General Awareness"}, {"n": 57, "q": "A joint sitting of the two Houses is presided over by", "o": ["The President", "The Vice-President", "The Speaker of the Lok Sabha", "The senior-most member present"], "a": 2, "s": "General Awareness"}, {"n": 58, "q": "A joint sitting of the two Houses cannot be held for", "o": ["A Constitution Amendment Bill", "A Finance Bill", "An ordinary Bill", "A Bill to create a new State"], "a": 0, "s": "General Awareness"}, {"n": 59, "q": "An ordinance issued by the President is dealt with in", "o": ["Article 123", "Article 143", "Article 213", "Article 111"], "a": 0, "s": "General Awareness"}, {"n": 60, "q": "The maximum gap allowed between two sessions of Parliament is", "o": ["Three months", "Four months", "Six months", "One year"], "a": 2, "s": "General Awareness"}, {"n": 61, "q": "Which of these powers applies only to the Lok Sabha?", "o": ["Prorogation", "Dissolution", "Adjournment", "Quorum"], "a": 1, "s": "General Awareness"}, {"n": 62, "q": "Zero Hour in Parliament is", "o": ["Fixed by the Constitution", "The first hour of a sitting", "Reserved for the Prime Minister", "Not mentioned in the rules of procedure"], "a": 3, "s": "General Awareness"}, {"n": 63, "q": "The Speaker of the Lok Sabha submits his resignation to", "o": ["The Deputy Speaker", "The President", "The Prime Minister", "The Vice-President"], "a": 0, "s": "General Awareness"}, {"n": 64, "q": "The Chairman of the Rajya Sabha is", "o": ["A member elected by the House", "The President", "The Vice-President of India", "The Leader of the House"], "a": 2, "s": "General Awareness"}, {"n": 65, "q": "Disputes about the election of the President of India are decided by", "o": ["The Election Commission", "The Supreme Court", "Parliament", "The Chief Justice alone"], "a": 1, "s": "General Awareness"}, {"n": 66, "q": "In the impeachment of the President, the charge must be preferred with notice of", "o": ["7 days signed by one-tenth of the members", "30 days signed by half the members", "14 days signed by one-fourth of the members of the House", "No notice is required"], "a": 2, "s": "General Awareness"}, {"n": 67, "q": "President's rule in a State is imposed under", "o": ["Article 352", "Article 356", "Article 360", "Article 365"], "a": 1, "s": "General Awareness"}, {"n": 68, "q": "A financial emergency is proclaimed under", "o": ["Article 352", "Article 356", "Article 360", "Article 358"], "a": 2, "s": "General Awareness"}, {"n": 69, "q": "After the 44th Amendment, a national emergency can be proclaimed on the ground of", "o": ["Internal disturbance", "Financial instability", "Breakdown of law and order", "Armed rebellion"], "a": 3, "s": "General Awareness"}, {"n": 70, "q": "The right to property was removed from the list of fundamental rights by", "o": ["The 44th Amendment", "The 42nd Amendment", "The 25th Amendment", "The 1st Amendment"], "a": 0, "s": "General Awareness"}, {"n": 71, "q": "The right to education for children aged 6 to 14 was made a fundamental right by", "o": ["The 42nd Amendment", "The 73rd Amendment", "The 93rd Amendment", "The 86th Amendment"], "a": 3, "s": "General Awareness"}, {"n": 72, "q": "Article 17 of the Constitution abolishes", "o": ["Titles", "Untouchability", "Forced labour", "Child labour"], "a": 1, "s": "General Awareness"}, {"n": 73, "q": "The writ of habeas corpus literally means", "o": ["To command", "To have the body", "By what authority", "To certify"], "a": 1, "s": "General Awareness"}, {"n": 74, "q": "Which writ is issued to a public authority that has failed to perform a duty it is bound to perform?", "o": ["Certiorari", "Prohibition", "Quo warranto", "Mandamus"], "a": 3, "s": "General Awareness"}, {"n": 75, "q": "The writ of quo warranto is used to", "o": ["Release a person from custody", "Quash a lower court's order", "Question a person's authority to hold a public office", "Stop a lower court from hearing a case"], "a": 2, "s": "General Awareness"}, {"n": 76, "q": "Equal justice and free legal aid is a Directive Principle contained in", "o": ["Article 40", "Article 44", "Article 48A", "Article 39A"], "a": 3, "s": "General Awareness"}, {"n": 77, "q": "The Directive Principle asking the State to secure a uniform civil code is", "o": ["Article 44", "Article 43", "Article 45", "Article 47"], "a": 0, "s": "General Awareness"}, {"n": 78, "q": "The Eleventh Schedule of the Constitution lists subjects for", "o": ["Municipalities", "Union and State legislative powers", "Panchayats", "Anti-defection"], "a": 2, "s": "General Awareness"}, {"n": 79, "q": "The Twelfth Schedule of the Constitution, added by the 74th Amendment, has", "o": ["29 subjects", "12 subjects", "18 subjects", "24 subjects"], "a": 2, "s": "General Awareness"}, {"n": 80, "q": "The Finance Commission is constituted under", "o": ["Article 280", "Article 263", "Article 268", "Article 275"], "a": 0, "s": "General Awareness"}, {"n": 81, "q": "The Goods and Services Tax Council is set up under", "o": ["Article 246A", "Article 269A", "Article 279A", "Article 270"], "a": 2, "s": "General Awareness"}, {"n": 82, "q": "The Attorney General of India is appointed under", "o": ["Article 78", "Article 148", "Article 165", "Article 76"], "a": 3, "s": "General Awareness"}, {"n": 83, "q": "The Comptroller and Auditor General of India is provided for in", "o": ["Article 149", "Article 150", "Article 148", "Article 151"], "a": 2, "s": "General Awareness"}, {"n": 84, "q": "The Union Public Service Commission is established under", "o": ["Article 315", "Article 312", "Article 320", "Article 323"], "a": 0, "s": "General Awareness"}, {"n": 85, "q": "The Election Commission of India consists of", "o": ["The Chief Election Commissioner alone at all times", "Three Election Commissioners and a chairman", "Five members appointed by Parliament", "The Chief Election Commissioner and two Election Commissioners"], "a": 3, "s": "General Awareness"}, {"n": 86, "q": "The National Commission for Scheduled Castes is constituted under", "o": ["Article 338A", "Article 339", "Article 340", "Article 338"], "a": 3, "s": "General Awareness"}, {"n": 87, "q": "The Eighth Schedule of the Constitution lists", "o": ["22 languages", "18 languages", "14 languages", "25 languages"], "a": 0, "s": "General Awareness"}, {"n": 88, "q": "Provisions on citizenship are contained in", "o": ["Part III, Articles 12 to 35", "Part I, Articles 1 to 4", "Part II, Articles 5 to 11", "Part IV, Articles 36 to 51"], "a": 2, "s": "General Awareness"}, {"n": 89, "q": "The Indian Constitution provides for", "o": ["Dual citizenship", "Single citizenship", "Optional citizenship", "Citizenship by purchase"], "a": 1, "s": "General Awareness"}, {"n": 90, "q": "A proclamation of national emergency must be approved by Parliament within", "o": ["One month", "Two months", "Six months", "Six weeks"], "a": 0, "s": "General Awareness"}, {"n": 91, "q": "Under the anti-defection law, a question of disqualification is decided by", "o": ["The Election Commission", "The presiding officer of the House", "The President", "The Supreme Court"], "a": 1, "s": "General Awareness"}, {"n": 92, "q": "The words socialist, secular and integrity were added to the Preamble by", "o": ["The 1st Amendment", "The 42nd Amendment", "The 44th Amendment", "The 52nd Amendment"], "a": 1, "s": "General Awareness"}, {"n": 93, "q": "The advisory jurisdiction of the Supreme Court is exercised under", "o": ["Article 131", "Article 136", "Article 143", "Article 141"], "a": 2, "s": "General Awareness"}, {"n": 94, "q": "Special leave to appeal to the Supreme Court is granted under", "o": ["Article 136", "Article 132", "Article 133", "Article 134"], "a": 0, "s": "General Awareness"}, {"n": 95, "q": "The power of a High Court to issue writs is found in", "o": ["Article 32", "Article 227", "Article 228", "Article 226"], "a": 3, "s": "General Awareness"}, {"n": 96, "q": "An ordinance promulgated by a Governor is governed by", "o": ["Article 123", "Article 213", "Article 200", "Article 356"], "a": 1, "s": "General Awareness"}, {"n": 97, "q": "The Goods and Services Tax was introduced by which constitutional amendment?", "o": ["The 100th Amendment", "The 102nd Amendment", "The 101st Amendment", "The 103rd Amendment"], "a": 2, "s": "General Awareness"}, {"n": 98, "q": "Which body recommends the distribution of net proceeds of taxes between the Union and the States?", "o": ["The GST Council", "NITI Aayog", "The Finance Commission", "The Comptroller and Auditor General"], "a": 2, "s": "General Awareness"}, {"n": 99, "q": "A no-confidence motion can be moved", "o": ["Only in the Rajya Sabha", "Only in the Lok Sabha", "In either House", "Only in a joint sitting"], "a": 1, "s": "General Awareness"}, {"n": 100, "q": "The Speaker of the Lok Sabha votes", "o": ["On every bill", "Only on Money Bills", "Only in the case of a tie", "Never"], "a": 2, "s": "General Awareness"}];
+var META = {"name": "Current Affairs and Polity Mock Test 02", "exam": "SSC CGL / CHSL pattern", "section": "General Awareness", "duration": 60, "count": 100, "marks": 1, "total": 100, "neg": 0.25, "date": "10/12/2026"};
+var N = QS.length;
+var DUR = META.duration * 60;
+
+var state = [];      // 'nv' | 'not' | 'ans' | 'mark' | 'ansmark'
+var picked = [];     // selected option index or -1
+var cur = 0, left = DUR, tick = null, started = false, finished = false;
+
+var $ = function(id){ return document.getElementById(id); };
+
+function init(){
+  for (var i = 0; i < N; i++){ state.push('nv'); picked.push(-1); }
+  var g = $('grid');
+  for (var j = 0; j < N; j++){
+    var b = document.createElement('button');
+    b.className = 'pbtn';
+    b.textContent = (j + 1);
+    b.setAttribute('data-i', j);
+    b.onclick = (function(k){ return function(){ goto(k); }; })(j);
+    g.appendChild(b);
+  }
+  buildCalc();
+  $('startBtn').onclick = start;
+  $('saveBtn').onclick = function(){ saveAndNext(); };
+  $('markBtn').onclick = function(){ markAndNext(); };
+  $('clearBtn').onclick = clearResp;
+  $('prevBtn').onclick = function(){ if (cur > 0) goto(cur - 1); };
+  $('submitBtn').onclick = askSubmit;
+  $('submitTop').onclick = askSubmit;
+  $('cancelSubmit').onclick = function(){ $('confirm').classList.add('hide'); };
+  $('doSubmit').onclick = function(){ $('confirm').classList.add('hide'); finish(false); };
+  $('closeRes').onclick = function(){ $('result').classList.add('hide'); };
+  $('calcBtn').onclick = function(){ $('calc').classList.toggle('hide'); };
+  $('calcClose').onclick = function(){ $('calc').classList.add('hide'); };
+  document.addEventListener('keydown', keyHandler);
+}
+
+function start(){
+  var nm = $('cname').value.trim(), rl = $('croll').value.trim();
+  $('whoLine').textContent = 'Candidate: ' + (nm || '-') + '  |  Roll: ' + (rl || '-');
+  $('instr').classList.add('hide');
+  $('app').classList.remove('hide');
+  started = true;
+  render();
+  tick = setInterval(heart, 1000);
+  paintTimer();
+}
+
+function heart(){
+  left--;
+  if (left <= 0){ left = 0; paintTimer(); finish(true); return; }
+  paintTimer();
+}
+
+function paintTimer(){
+  var m = Math.floor(left / 60), s = left % 60;
+  $('timer').textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  if (left <= 300) $('timer').classList.add('low'); else $('timer').classList.remove('low');
+}
+
+function render(){
+  var q = QS[cur];
+  $('qnum').textContent = (cur + 1);
+  $('stem').textContent = q.q;
+  var box = $('opts');
+  box.innerHTML = '';
+  var lt = ['a','b','c','d'];
+  for (var i = 0; i < 4; i++){
+    var lab = document.createElement('label');
+    lab.className = 'opt' + (picked[cur] === i ? ' sel' : '');
+    var r = document.createElement('input');
+    r.type = 'radio'; r.name = 'opt'; r.checked = (picked[cur] === i);
+    r.onchange = (function(k){ return function(){ choose(k); }; })(i);
+    var sp1 = document.createElement('span'); sp1.className = 'lt'; sp1.textContent = '(' + lt[i] + ')';
+    var sp2 = document.createElement('span'); sp2.textContent = q.o[i];
+    lab.appendChild(r); lab.appendChild(sp1); lab.appendChild(sp2);
+    box.appendChild(lab);
+  }
+  if (state[cur] === 'nv') state[cur] = 'not';
+  paint();
+}
+
+function choose(i){
+  picked[cur] = i;
+  if (state[cur] !== 'ansmark') state[cur] = 'ans';
+  var labs = $('opts').children;
+  for (var k = 0; k < labs.length; k++) labs[k].classList.toggle('sel', k === i);
+  paint();
+}
+
+function saveAndNext(){
+  if (picked[cur] >= 0) state[cur] = (state[cur] === 'ansmark' || state[cur] === 'mark') ? 'ansmark' : 'ans';
+  if (cur < N - 1) goto(cur + 1); else paint();
+}
+
+function markAndNext(){
+  if (picked[cur] >= 0) state[cur] = 'ansmark'; else state[cur] = 'mark';
+  if (cur < N - 1) goto(cur + 1); else paint();
+}
+
+function clearResp(){
+  picked[cur] = -1;
+  state[cur] = 'not';
+  var labs = $('opts').children;
+  for (var k = 0; k < labs.length; k++){ labs[k].classList.remove('sel'); labs[k].querySelector('input').checked = false; }
+  paint();
+}
+
+function goto(k){
+  if (k < 0 || k >= N) return;
+  if (state[cur] === 'nv') state[cur] = 'not';
+  cur = k;
+  render();
+}
+
+function paint(){
+  var btns = $('grid').children, a = 0, nt = 0, mk = 0, nv = 0;
+  for (var i = 0; i < N; i++){
+    var st = state[i], b = btns[i];
+    b.className = 'pbtn';
+    if (st === 'ans'){ b.classList.add('ans'); a++; }
+    else if (st === 'not'){ b.classList.add('not'); nt++; }
+    else if (st === 'mark'){ b.classList.add('mark'); mk++; }
+    else if (st === 'ansmark'){ b.classList.add('ansmark'); a++; mk++; }
+    else { nv++; }
+    if (i === cur) b.classList.add('cur');
+  }
+  $('cAns').textContent = a; $('cNot').textContent = nt;
+  $('cMark').textContent = mk; $('cNv').textContent = nv;
+}
+
+function keyHandler(e){
+  if (!started || finished) return;
+  if (e.key >= '1' && e.key <= '4'){ choose(parseInt(e.key, 10) - 1); }
+  else if (e.key === 'ArrowRight'){ if (cur < N - 1) goto(cur + 1); }
+  else if (e.key === 'ArrowLeft'){ if (cur > 0) goto(cur - 1); }
+  else if (e.key === 'm' || e.key === 'M'){ markAndNext(); }
+}
+
+function askSubmit(){
+  var a = 0;
+  for (var i = 0; i < N; i++) if (picked[i] >= 0) a++;
+  $('confirmText').textContent = 'You have answered ' + a + ' of ' + N + ' questions.';
+  $('confirm').classList.remove('hide');
+}
+
+function finish(auto){
+  if (finished) return;
+  finished = true;
+  clearInterval(tick);
+  var right = 0, wrong = 0, blank = 0;
+  for (var i = 0; i < N; i++){
+    if (picked[i] < 0) blank++;
+    else if (picked[i] === QS[i].a) right++;
+    else wrong++;
+  }
+  var score = right * META.marks - wrong * META.neg;
+  var used = DUR - left;
+  var um = Math.floor(used / 60), us = used % 60;
+
+  $('resLine').textContent = $('whoLine').textContent + '  |  ' +
+    (auto ? 'Auto-submitted at zero' : 'Submitted by you') + '  |  Time used ' +
+    (um < 10 ? '0' : '') + um + ':' + (us < 10 ? '0' : '') + us;
+
+  var pct = Math.round((right / N) * 100);
+  $('resStats').innerHTML =
+    '<div class="stat"><b>Net score</b><div>' + score.toFixed(2) + ' / ' + META.total + '</div></div>' +
+    '<div class="stat"><b>Correct</b><div>' + right + '</div></div>' +
+    '<div class="stat"><b>Wrong</b><div>' + wrong + '</div></div>' +
+    '<div class="stat"><b>Unattempted</b><div>' + blank + '</div></div>' +
+    '<div class="stat"><b>Accuracy of attempts</b><div>' + (right + wrong ? Math.round((right / (right + wrong)) * 100) : 0) + '%</div></div>' +
+    '<div class="stat"><b>Marks lost to negatives</b><div>' + (wrong * META.neg).toFixed(2) + '</div></div>';
+
+  $('resBody').innerHTML = '<tr><td>General Awareness</td><td class="num">' + right +
+    '</td><td class="num">' + wrong + '</td><td class="num">' + blank +
+    '</td><td class="num">' + score.toFixed(2) + '</td></tr>' +
+    '<tr><td><b>Total</b></td><td class="num"><b>' + right + '</b></td><td class="num"><b>' + wrong +
+    '</b></td><td class="num"><b>' + blank + '</b></td><td class="num"><b>' + score.toFixed(2) + '</b></td></tr>';
+
+  $('result').classList.remove('hide');
+}
+
+/* ---------- calculator ---------- */
+function buildCalc(){
+  var keys = ['7','8','9','/','4','5','6','*','1','2','3','-','0','.','C','+'];
+  var box = $('calcKeys'), disp = $('calcDisp'), fresh = false;
+  keys.forEach(function(k){
+    var b = document.createElement('button');
+    b.textContent = k;
+    b.onclick = function(){
+      if (k === 'C'){ disp.value = '0'; fresh = false; return; }
+      if (fresh && /[0-9.]/.test(k)){ disp.value = k; fresh = false; return; }
+      fresh = false;
+      if (disp.value === '0' && k !== '.') disp.value = k; else disp.value += k;
+      try {
+        if (/^[0-9+\-*/. ]+$/.test(disp.value)){ disp.value = String(eval(disp.value)); fresh = true; }
+      } catch (err) { }
+    };
+    box.appendChild(b);
+  });
+}
+
+init();
+</script>
+</body>
+</html>
