@@ -17,8 +17,10 @@
     main { max-width: 760px; margin: 0 auto; }
     h1 { margin: 0 0 8px; font-size: clamp(2rem, 5vw, 2.8rem); }
     .intro { margin: 0 0 28px; color: #5b6673; }
-    #weeks { display: grid; gap: 12px; }
-    .week-link {
+    .test-section { margin-top: 28px; }
+    .test-section h2 { margin: 0 0 12px; font-size: 1.35rem; }
+    .tests { display: grid; gap: 12px; }
+    .test-link {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -31,33 +33,75 @@
       text-decoration: none;
       box-shadow: 0 2px 6px rgb(25 40 55 / 5%);
     }
-    .week-link:hover, .week-link:focus-visible {
+    .test-link:hover, .test-link:focus-visible {
       border-color: #0f6b5c;
       outline: 2px solid #0f6b5c;
       outline-offset: 2px;
     }
-    .week-name { font-weight: 700; }
-    .week-file { color: #66717e; font-size: .9rem; overflow-wrap: anywhere; }
+    .test-name { font-weight: 700; }
+    .test-file { color: #66717e; font-size: .9rem; overflow-wrap: anywhere; }
+    .empty { color: #66717e; }
     #status { color: #5b6673; }
     .error { color: #a12622 !important; }
   </style>
 </head>
 <body>
   <main>
-    <h1>Weekly Mock Tests</h1>
-    <p class="intro">Choose a week to open its mock test. New weeks appear here automatically when their HTML files are added to this repository.</p>
-    <p id="status" role="status">Loading available weeks…</p>
-    <nav id="weeks" aria-label="Available weekly mock tests"></nav>
+    <h1>Mock Tests</h1>
+    <p class="intro">Choose a mock test to open it. New HTML files appear here automatically when they are added to this repository.</p>
+    <p id="status" role="status">Loading available mock tests…</p>
+
+    <section class="test-section">
+      <h2>Weekly Mock Tests</h2>
+      <nav id="weekly-tests" class="tests" aria-label="Weekly mock tests"></nav>
+    </section>
+
+    <section class="test-section">
+      <h2>Other Mock Tests</h2>
+      <nav id="other-tests" class="tests" aria-label="Other mock tests"></nav>
+    </section>
   </main>
 
   <script>
     const repositoryContentsUrl = "https://api.github.com/repos/goldenration77/mocktests/contents?ref=main";
     const status = document.getElementById("status");
-    const list = document.getElementById("weeks");
+    const weeklyList = document.getElementById("weekly-tests");
+    const otherList = document.getElementById("other-tests");
 
     function getWeekNumber(filename) {
       const match = filename.match(/week[-_ ]?(\d+)/i);
       return match ? Number(match[1]) : null;
+    }
+
+    function getDisplayName(filename) {
+      return filename
+        .replace(/\.html$/i, "")
+        .replace(/[_-]+/g, " ")
+        .replace(/\b\w/g, character => character.toUpperCase());
+    }
+
+    function addTest(list, test) {
+      const link = document.createElement("a");
+      link.className = "test-link";
+      link.href = test.name;
+
+      const name = document.createElement("span");
+      name.className = "test-name";
+      name.textContent = test.label;
+
+      const filename = document.createElement("span");
+      filename.className = "test-file";
+      filename.textContent = test.name;
+
+      link.append(name, filename);
+      list.appendChild(link);
+    }
+
+    function showEmptyMessage(list, message) {
+      const empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = message;
+      list.appendChild(empty);
     }
 
     fetch(repositoryContentsUrl, {
@@ -68,31 +112,38 @@
         return response.json();
       })
       .then(files => {
-        const tests = files
+        const htmlFiles = files
           .filter(file => file.type === "file" && file.name.toLowerCase().endsWith(".html"))
+          .filter(file => file.name.toLowerCase() !== "index.html");
+
+        const weeklyTests = htmlFiles
           .map(file => ({ ...file, week: getWeekNumber(file.name) }))
           .filter(file => file.week !== null)
-          .sort((a, b) => a.week - b.week || a.name.localeCompare(b.name));
+          .sort((a, b) => a.week - b.week || a.name.localeCompare(b.name))
+          .map(file => ({ ...file, label: `Week ${file.week}` }));
 
-        status.textContent = tests.length
-          ? `${tests.length} mock test${tests.length === 1 ? "" : "s"} available`
-          : "No weekly mock tests found yet.";
+        const otherTests = htmlFiles
+          .map(file => ({ ...file, week: getWeekNumber(file.name) }))
+          .filter(file => file.week === null)
+          .sort((a, b) => a.name.localeCompare(b.name))
+          .map(file => ({ ...file, label: getDisplayName(file.name) }));
 
-        for (const test of tests) {
-          const link = document.createElement("a");
-          link.className = "week-link";
-          link.href = test.name;
+        const total = weeklyTests.length + otherTests.length;
 
-          const name = document.createElement("span");
-          name.className = "week-name";
-          name.textContent = `Week ${test.week}`;
+        status.textContent = total
+          ? `${total} mock test${total === 1 ? "" : "s"} available`
+          : "No mock tests found yet.";
 
-          const filename = document.createElement("span");
-          filename.className = "week-file";
-          filename.textContent = test.name;
+        if (weeklyTests.length) {
+          weeklyTests.forEach(test => addTest(weeklyList, test));
+        } else {
+          showEmptyMessage(weeklyList, "No weekly mock tests found.");
+        }
 
-          link.append(name, filename);
-          list.appendChild(link);
+        if (otherTests.length) {
+          otherTests.forEach(test => addTest(otherList, test));
+        } else {
+          showEmptyMessage(otherList, "No other mock tests found.");
         }
       })
       .catch(error => {
