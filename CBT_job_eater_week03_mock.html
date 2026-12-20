@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 3 Sunday Mock - CBT Simulator</title>
+<style>
+  :root{
+    --ink:#14181f; --muted:#5b6474; --line:#d3dae5; --bg:#eef1f6; --panel:#ffffff;
+    --accent:#1f3864; --accent2:#2f5496;
+    --green:#1e8e3e; --greenbg:#d8f0de;
+    --red:#c5221f; --redbg:#fadbd9;
+    --purple:#6b3fa0; --purplebg:#e6dcf5;
+    --grey:#8b95a5; --greybg:#e9ecf1;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;}
+  button{font-family:inherit;font-size:14px;cursor:pointer;}
+  .hidden{display:none !important;}
+
+  /* ---------- instructions ---------- */
+  #instr{max-width:860px;margin:26px auto;background:var(--panel);border:1px solid var(--line);
+    border-radius:8px;padding:26px 30px 30px;}
+  #instr h1{margin:0 0 2px;font-size:22px;color:var(--accent);}
+  #instr .sub{color:var(--muted);font-size:14px;margin-bottom:18px;}
+  .kv{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14px;}
+  .kv td{padding:6px 10px;border:1px solid var(--line);vertical-align:top;}
+  .kv td:first-child{background:#edf1f7;font-weight:600;width:210px;}
+  #instr ol{margin:0 0 18px;padding-left:22px;line-height:1.65;font-size:14px;}
+  .names{display:flex;gap:14px;margin:0 0 18px;flex-wrap:wrap;}
+  .names label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px;}
+  .names input{padding:8px 10px;border:1px solid var(--line);border-radius:5px;font-size:14px;width:230px;}
+  .primary{background:var(--accent);color:#fff;border:0;border-radius:5px;padding:11px 26px;
+    font-weight:600;font-size:15px;}
+  .primary:hover{background:var(--accent2);}
+
+  /* ---------- exam shell ---------- */
+  #exam{max-width:1240px;margin:0 auto;padding:12px;}
+  .bar{background:var(--accent);color:#fff;border-radius:7px 7px 0 0;padding:10px 14px;
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .bar .ttl{font-weight:600;font-size:15px;flex:1;min-width:220px;}
+  .bar .who{font-size:12.5px;opacity:.9;}
+  .clock{background:#0f1c33;border:1px solid #33507f;border-radius:5px;padding:6px 12px;
+    font-variant-numeric:tabular-nums;font-weight:700;font-size:17px;letter-spacing:.5px;}
+  .clock.warn{background:#7a1c1c;border-color:#c54040;}
+  .tabs{display:flex;background:#dfe6f0;border:1px solid var(--line);border-top:0;flex-wrap:wrap;}
+  .tab{padding:9px 16px;font-size:13.5px;border:0;background:transparent;color:#41506a;
+    border-right:1px solid var(--line);}
+  .tab.on{background:var(--panel);color:var(--accent);font-weight:700;box-shadow:inset 0 -3px 0 var(--accent);}
+  .shell{display:flex;gap:12px;align-items:flex-start;}
+  .qwrap{flex:1;background:var(--panel);border:1px solid var(--line);border-top:0;
+    border-radius:0 0 0 7px;padding:18px 20px 16px;min-height:430px;}
+  .qhead{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);
+    border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px;}
+  .qhead b{color:var(--accent);font-size:14px;}
+  .stem{font-size:16px;line-height:1.6;margin-bottom:16px;}
+  .opt{display:flex;gap:11px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);
+    border-radius:6px;margin-bottom:9px;cursor:pointer;line-height:1.5;}
+  .opt:hover{background:#f4f7fc;border-color:#b6c5dd;}
+  .opt.sel{background:#e8effb;border-color:var(--accent2);box-shadow:inset 3px 0 0 var(--accent2);}
+  .opt input{margin-top:3px;accent-color:var(--accent2);}
+  .opt .lbl{font-weight:700;color:var(--accent);min-width:20px;}
+  .ctrl{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);}
+  .btn{border:1px solid #b9c4d6;background:#f7f9fc;color:#22304a;border-radius:5px;padding:9px 15px;font-weight:600;}
+  .btn:hover{background:#eaf0f9;}
+  .btn.dark{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .btn.dark:hover{background:var(--accent2);}
+  .btn.warn{background:#8c2b2b;color:#fff;border-color:#8c2b2b;}
+  .btn.warn:hover{background:#a53434;}
+
+  /* ---------- palette ---------- */
+  .side{width:302px;background:var(--panel);border:1px solid var(--line);border-top:0;
+    border-radius:0 0 7px 0;padding:14px;}
+  .side h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);}
+  .pal{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:14px;}
+  .pal button{aspect-ratio:1/1;border-radius:4px;border:1px solid #a9b4c6;font-weight:700;font-size:13px;
+    background:var(--greybg);color:#3d4757;}
+  .pal button.answered{background:var(--greenbg);border-color:var(--green);color:#12602b;}
+  .pal button.red{background:var(--redbg);border-color:var(--red);color:#8c1a17;}
+  .pal button.purple{background:var(--purplebg);border-color:var(--purple);color:#4a2775;}
+  .pal button.cur{outline:2px solid var(--accent);outline-offset:1px;}
+  .legend{font-size:12.5px;line-height:1.9;color:#3d4757;}
+  .legend i{display:inline-block;width:13px;height:13px;border-radius:3px;border:1px solid #a9b4c6;
+    margin-right:7px;vertical-align:-2px;}
+  .counts{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;font-size:12.5px;margin-top:12px;
+    padding-top:11px;border-top:1px solid var(--line);color:#3d4757;}
+  .counts b{color:var(--accent);}
+
+  /* ---------- calculator ---------- */
+  .calc{margin-top:13px;border:1px solid var(--line);border-radius:6px;padding:9px;background:#f7f9fc;}
+  .calc .disp{background:#fff;border:1px solid var(--line);border-radius:4px;padding:7px 9px;
+    text-align:right;font-variant-numeric:tabular-nums;font-size:16px;margin-bottom:7px;
+    overflow:hidden;white-space:nowrap;}
+  .calc .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;}
+  .calc .keys button{padding:7px 0;border:1px solid #c2ccdb;background:#fff;border-radius:4px;font-size:13px;}
+  .calc .keys button:hover{background:#eaf0f9;}
+
+  /* ---------- modal ---------- */
+  .veil{position:fixed;inset:0;background:rgba(15,22,35,.55);display:flex;align-items:center;
+    justify-content:center;padding:20px;z-index:50;}
+  .card{background:#fff;border-radius:9px;max-width:560px;width:100%;padding:24px 26px;
+    max-height:88vh;overflow:auto;}
+  .card h2{margin:0 0 10px;font-size:19px;color:var(--accent);}
+  .card p{line-height:1.6;margin:0 0 14px;}
+  .card .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;}
+
+  /* ---------- results ---------- */
+  .score{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 18px;}
+  .tile{flex:1;min-width:110px;background:#edf1f7;border:1px solid var(--line);border-radius:7px;
+    padding:12px 14px;}
+  .tile .n{font-size:24px;font-weight:700;color:var(--accent);line-height:1.15;}
+  .tile .l{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-top:3px;}
+  table.res{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 16px;}
+  table.res th{background:var(--accent);color:#fff;padding:8px 10px;text-align:left;font-size:12.5px;}
+  table.res td{padding:7px 10px;border-bottom:1px solid var(--line);}
+  table.res td.n,table.res th.n{text-align:right;font-variant-numeric:tabular-nums;}
+  table.res tr.tot td{font-weight:700;background:#edf1f7;}
+  .note{background:#fff8e6;border:1px solid #e8d9a8;border-radius:6px;padding:12px 14px;
+    font-size:13.5px;line-height:1.6;color:#5a4a12;}
+  @media (max-width:900px){
+    .shell{flex-direction:column;} .side{width:100%;border-radius:0 0 7px 7px;}
+    .qwrap{border-radius:0;width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================= INSTRUCTIONS ======================= -->
+<div id="instr">
+  <h1>Job Eater Common Syllabus - Week 3 Sunday Mock</h1>
+  <div class="sub">Computer-based test simulator &middot; RRB NTPC CBT-1 pattern &middot; 20/12/2026</div>
+
+  <table class="kv">
+    <tr><td>Paper</td><td>Week 3 Sunday Mock (scaled drill)</td></tr>
+    <tr><td>Duration</td><td>23 minutes, whole paper on one clock (no sectional limit)</td></tr>
+    <tr><td>Questions</td><td>25 &mdash; Mathematics 7, General Intelligence &amp; Reasoning 8, General Awareness 10</td></tr>
+    <tr><td>Total marks</td><td>25 (1 mark per question)</td></tr>
+    <tr><td>Negative marking</td><td>&minus;0.33 for every wrong answer; 0 for unattempted</td></tr>
+    <tr><td>Current-affairs cut-off</td><td>20/12/2026</td></tr>
+  </table>
+
+  <ol>
+    <li>The clock starts only when you press <b>Start test</b>. It does not pause.</li>
+    <li>The paper auto-submits when the clock reaches zero.</li>
+    <li>Use the palette on the right to jump to any question. A question turns green when answered.</li>
+    <li><b>Mark for review</b> flags a question purple; it stays flagged while you answer others.</li>
+    <li>Keys <b>1&ndash;4</b> select an option, <b>&larr; &rarr;</b> move between questions.</li>
+    <li>An on-screen calculator is available; the real exam allows none, so use it sparingly.</li>
+    <li>This simulator gives your score only. Worked answers and topic codes are in the separate answer key PDF.</li>
+  </ol>
+
+  <div class="names">
+    <div><label for="cname">Candidate name</label><input id="cname" placeholder="Your name" autocomplete="off"></div>
+    <div><label for="croll">Roll number</label><input id="croll" placeholder="Roll number" autocomplete="off"></div>
+  </div>
+
+  <button class="primary" id="startBtn">Start test</button>
+</div>
+
+<!-- ======================= EXAM ======================= -->
+<div id="exam" class="hidden">
+  <div class="bar">
+    <div class="ttl">Week 3 Sunday Mock &middot; RRB NTPC CBT-1 pattern &middot; 25 Q / 25 marks</div>
+    <div class="who" id="who"></div>
+    <div class="clock" id="clock">23:00</div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="shell">
+    <div class="qwrap">
+      <div class="qhead">
+        <span>Question <b id="qnum">1</b> of 25</span>
+        <span id="qsec">Section I &mdash; Mathematics</span>
+      </div>
+      <div class="stem" id="stem"></div>
+      <div id="opts"></div>
+      <div class="ctrl">
+        <button class="btn dark" id="saveNext">Save &amp; Next</button>
+        <button class="btn" id="markNext">Mark for Review &amp; Next</button>
+        <button class="btn" id="clear">Clear Response</button>
+        <button class="btn" id="prev">Previous</button>
+        <button class="btn warn" id="submitBtn">Submit</button>
+      </div>
+    </div>
+
+    <div class="side">
+      <h3>Question palette</h3>
+      <div class="pal" id="pal"></div>
+      <div class="legend">
+        <div><i style="background:var(--greenbg);border-color:var(--green)"></i>Answered <b id="cAns">0</b></div>
+        <div><i style="background:var(--redbg);border-color:var(--red)"></i>Visited, not answered <b id="cRed">0</b></div>
+        <div><i style="background:var(--purplebg);border-color:var(--purple)"></i>Marked for review <b id="cPur">0</b></div>
+        <div><i style="background:var(--greybg)"></i>Not visited <b id="cGrey">25</b></div>
+      </div>
+      <div class="counts">
+        <div>Answered <b id="cA2">0</b></div>
+        <div>Not answered <b id="cN2">25</b></div>
+        <div>Marked <b id="cM2">0</b></div>
+        <div>Answered &amp; marked <b id="cAM">0</b></div>
+      </div>
+
+      <div class="calc">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">Calculator</span>
+          <button class="btn" id="calcToggle" style="padding:3px 9px;font-size:12px;">Hide</button>
+        </div>
+        <div id="calcBody">
+          <div class="disp" id="cdisp">0</div>
+          <div class="keys" id="ckeys"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var SECS = ["Section I \u2014 Mathematics",
+            "Section II \u2014 General Intelligence and Reasoning",
+            "Section III \u2014 General Awareness"];
+
+/* q: [section, stem, [opts], correctIndex] */
+var Q = [
+ [0,"Find the remainder when 7<sup>100</sup> is divided by 5.",["2","1","3","4"],1],
+ [0,"In an examination, 35% of the candidates failed in Mathematics and 25% failed in English. If 10% failed in both subjects, what percentage of the candidates passed in both subjects?",["40%","45%","55%","50%"],3],
+ [0,"The average of 11 numbers is 36. The average of the first six of them is 34 and the average of the last six is 39. What is the sixth number?",["39","42","45","36"],1],
+ [0,"A shopkeeper marks an article 40% above its cost price and then allows a discount of 25% on the marked price. What is his profit percentage?",["5%","10%","15%","12%"],0],
+ [0,"The difference between the compound interest and the simple interest on a sum of money for 2 years at 10% per annum is \u20b945. Find the sum.",["\u20b94,000","\u20b95,000","\u20b94,500","\u20b94,800"],2],
+ [0,"A train 180 m long, running at 54 km/h, crosses a platform completely in 24 seconds. What is the length of the platform?",["160 m","200 m","180 m","150 m"],2],
+ [0,"A can finish a piece of work in 12 days and B can finish it in 18 days. They work together for 4 days, after which A leaves. In how many more days will B finish the remaining work?",["6","9","10","8"],3],
+
+ [1,"Find the next term of the series: 2, 6, 12, 20, 30, ?",["40","44","42","46"],2],
+ [1,"Find the next term of the series: 3, 4, 8, 17, 33, ?",["58","54","60","62"],0],
+ [1,"7 : 343 :: 5 : ?",["75","100","150","125"],3],
+ [1,"Which one of the following does not belong to the group?<br>121, 180, 144, 169",["121","180","144","169"],1],
+ [1,"In a certain code every letter is replaced by its position in the English alphabet, so that CAT is written as 3120. How will DOG be written in that code?",["4517","4156","4175","4157"],3],
+ [1,"Pointing to a photograph, a man said, \u201cShe is the daughter of the only son of my mother.\u201d How is the woman in the photograph related to the man?",["Sister","Niece","Daughter","Mother"],2],
+ [1,"A man walks 5 km towards the north, turns right and walks 3 km, then turns right again and walks 5 km. How far and in which direction is he now from his starting point?",["3 km West","3 km East","5 km East","13 km North"],1],
+ [1,"Statements: All roses are flowers. Some flowers fade quickly.<br>Conclusions: I. Some roses fade quickly. II. All flowers are roses.",["Only conclusion I follows","Only conclusion II follows","Both conclusions follow","Neither conclusion follows"],3],
+
+ [2,"Which Article of the Constitution of India provides for the imposition of President\u2019s Rule in a State?",["Article 352","Article 356","Article 360","Article 365"],1],
+ [2,"The Fundamental Duties were incorporated in the Constitution on the recommendation of which committee?",["Sarkaria Commission","Balwant Rai Mehta Committee","Swaran Singh Committee","Ashok Mehta Committee"],2],
+ [2,"Which of the following is India\u2019s first indigenously designed and built aircraft carrier?",["INS Vikramaditya","INS Viraat","INS Arihant","INS Vikrant"],3],
+ [2,"A body of mass 5 kg, starting from rest, attains a velocity of 10 m/s in 4 seconds. What is the force acting on it?",["50 N","12.5 N","5 N","2.5 N"],1],
+ [2,"An object is placed 20 cm in front of a concave mirror of focal length 10 cm. Where is the image formed?",["10 cm in front of the mirror","20 cm behind the mirror","20 cm in front of the mirror","30 cm in front of the mirror"],2],
+ [2,"A car accelerates uniformly from 20 m/s to 40 m/s in 10 seconds. What distance does it cover in this time?",["200 m","250 m","600 m","300 m"],3],
+ [2,"The Union Cabinet approved the Sagarmala 2.0 scheme in December 2026. What is its total outlay?",["\u20b98,872.85 crore","\u20b95,000 crore","\u20b912,500 crore","\u20b930,000 crore"],0],
+ [2,"Who has been named India\u2019s next Foreign Secretary, to succeed Vikram Misri?",["Harsh Vardhan Shringla","Pavan Kapoor","S. Jaishankar","Vinay Kwatra"],1],
+ [2,"In December 2026 India won both the men\u2019s and the women\u2019s titles at the inaugural FIH Youth Hockey5s World Cup. In which city was it held?",["Bhubaneswar","Lausanne","Amstelveen","Cairo"],3],
+ [2,"Who took over as Chairman of the Defence Research and Development Organisation (DRDO) in December 2026?",["Samir V. Kamat","G. Satheesh Reddy","Dr Jagannath Nayak","K. Sivan"],2]
+];
+
+var N = Q.length, TOTAL_SECONDS = 23*60, MARK = 1, NEG = 1/3, LETTERS = ["a","b","c","d"];
+
+var st = [], cur = 0, left = TOTAL_SECONDS, tick = null, started = false, done = false;
+
+function initState(){
+  st = [];
+  for (var i=0;i<N;i++) st.push({visited:false, ans:null, marked:false});
+}
+
+/* ---------------- palette ---------------- */
+function palClass(s){
+  if (s.ans !== null && s.marked) return "purple";
+  if (s.ans !== null) return "answered";
+  if (s.marked) return "purple";
+  if (s.visited) return "red";
+  return "";
+}
+
+function paint(){
+  var pal = document.getElementById("pal");
+  pal.innerHTML = "";
+  for (var i=0;i<N;i++){
+    var b = document.createElement("button");
+    b.textContent = (i+1);
+    b.className = palClass(st[i]) + (i===cur ? " cur" : "");
+    (function(k){ b.onclick = function(){ go(k); }; })(i);
+    pal.appendChild(b);
+  }
+  var ans=0, red=0, pur=0, grey=0, am=0;
+  for (var j=0;j<N;j++){
+    var s = st[j];
+    if (s.ans !== null) ans++;
+    if (s.ans !== null && s.marked) am++;
+    if (s.marked) pur++;
+    if (s.visited && s.ans === null && !s.marked) red++;
+    if (!s.visited) grey++;
+  }
+  document.getElementById("cAns").textContent = ans;
+  document.getElementById("cRed").textContent = red;
+  document.getElementById("cPur").textContent = pur;
+  document.getElementById("cGrey").textContent = grey;
+  document.getElementById("cA2").textContent = ans;
+  document.getElementById("cN2").textContent = (N-ans);
+  document.getElementById("cM2").textContent = pur;
+  document.getElementById("cAM").textContent = am;
+}
+
+/* ---------------- render question ---------------- */
+function render(){
+  var q = Q[cur], s = st[cur];
+  document.getElementById("qnum").textContent = (cur+1);
+  document.getElementById("qsec").textContent = SECS[q[0]];
+  document.getElementById("stem").innerHTML = (cur+1) + ".&nbsp;&nbsp;" + q[1];
+  var box = document.getElementById("opts");
+  box.innerHTML = "";
+  for (var i=0;i<4;i++){
+    var lab = document.createElement("label");
+    lab.className = "opt" + (s.ans === i ? " sel" : "");
+    var r = document.createElement("input");
+    r.type = "radio"; r.name = "opt"; r.value = i; r.checked = (s.ans === i);
+    (function(k){ r.onchange = function(){ st[cur].ans = k; render(); paint(); }; })(i);
+    var l1 = document.createElement("span"); l1.className="lbl"; l1.textContent = "("+LETTERS[i]+")";
+    var l2 = document.createElement("span"); l2.innerHTML = q[2][i];
+    lab.appendChild(r); lab.appendChild(l1); lab.appendChild(l2);
+    (function(k,labEl){ labEl.onclick = function(ev){
+        if (ev.target.tagName !== "INPUT"){ st[cur].ans = k; render(); paint(); }
+      }; })(i, lab);
+    box.appendChild(lab);
+  }
+  /* section tab highlight */
+  var tabs = document.getElementById("tabs").children;
+  for (var t=0;t<tabs.length;t++) tabs[t].className = "tab" + (t === q[0] ? " on" : "");
+  paint();
+}
+
+function go(k){
+  if (k<0 || k>=N) return;
+  st[cur].visited = true;
+  cur = k;
+  st[cur].visited = true;
+  render();
+}
+
+/* ---------------- timer ---------------- */
+function fmt(s){
+  var m = Math.floor(s/60), x = s%60;
+  return (m<10?"0":"")+m+":"+(x<10?"0":"")+x;
+}
+function startClock(){
+  tick = setInterval(function(){
+    left--;
+    var c = document.getElementById("clock");
+    c.textContent = fmt(Math.max(left,0));
+    if (left <= 120) c.className = "clock warn";
+    if (left <= 0){ clearInterval(tick); autoSubmit(); }
+  }, 1000);
+}
+
+/* ---------------- submit ---------------- */
+function autoSubmit(){ if (done) return; done = true; showResult(true); }
+
+function askSubmit(){
+  var ans = 0;
+  for (var i=0;i<N;i++) if (st[i].ans !== null) ans++;
+  var veil = document.createElement("div");
+  veil.className = "veil";
+  veil.innerHTML = '<div class="card"><h2>Submit the paper?</h2>' +
+    '<p>You have answered <b>' + ans + '</b> of <b>' + N + '</b> questions. ' +
+    (N-ans) + ' ' + (N-ans===1?"question is":"questions are") + ' unanswered.</p>' +
+    '<p style="font-size:13px;color:#5b6474;margin:0;">Unanswered questions score zero. ' +
+    'Each wrong answer costs 0.33 mark. This cannot be undone.</p>' +
+    '<div class="row"><button class="btn" id="no">Keep working</button>' +
+    '<button class="btn warn" id="yes">Submit now</button></div></div>';
+  document.body.appendChild(veil);
+  document.getElementById("no").onclick = function(){ document.body.removeChild(veil); };
+  document.getElementById("yes").onclick = function(){
+    document.body.removeChild(veil); done = true; showResult(false);
+  };
+}
+
+function showResult(auto){
+  if (tick) clearInterval(tick);
+  var used = TOTAL_SECONDS - Math.max(left,0);
+  var secAgg = SECS.map(function(){ return {c:0,w:0,u:0,n:0}; });
+  var correct=0, wrong=0, unatt=0;
+  for (var i=0;i<N;i++){
+    var q = Q[i], s = st[i], a = secAgg[q[0]];
+    a.n++;
+    if (s.ans === null){ unatt++; a.u++; }
+    else if (s.ans === q[3]){ correct++; a.c++; }
+    else { wrong++; a.w++; }
+  }
+  var net = correct*MARK - wrong*NEG;
+
+  var rows = "";
+  for (var k=0;k<SECS.length;k++){
+    var a2 = secAgg[k];
+    var sc = a2.c*MARK - a2.w*NEG;
+    rows += "<tr><td>"+SECS[k]+"</td><td class='n'>"+a2.n+"</td><td class='n'>"+a2.c+
+            "</td><td class='n'>"+a2.w+"</td><td class='n'>"+a2.u+"</td><td class='n'>"+
+            sc.toFixed(2)+"</td></tr>";
+  }
+  rows += "<tr class='tot'><td>Whole paper</td><td class='n'>"+N+"</td><td class='n'>"+correct+
+          "</td><td class='n'>"+wrong+"</td><td class='n'>"+unatt+"</td><td class='n'>"+
+          net.toFixed(2)+"</td></tr>";
+
+  var acc = (correct+wrong) ? (100*correct/(correct+wrong)) : 0;
+  var name = document.getElementById("cname").value || "Candidate";
+  var roll = document.getElementById("croll").value || "\u2014";
+
+  var veil = document.createElement("div");
+  veil.className = "veil";
+  veil.innerHTML =
+    '<div class="card">' +
+      '<h2>' + (auto ? "Time up \u2014 paper submitted" : "Paper submitted") + '</h2>' +
+      '<p style="font-size:13.5px;color:#5b6474;margin-bottom:14px;">' + name +
+        ' &middot; Roll ' + roll + ' &middot; Week 3 Sunday Mock &middot; 20/12/2026</p>' +
+      '<div class="score">' +
+        '<div class="tile"><div class="n">' + net.toFixed(2) + '</div><div class="l">Net score / 25</div></div>' +
+        '<div class="tile"><div class="n">' + correct + '</div><div class="l">Correct</div></div>' +
+        '<div class="tile"><div class="n">' + wrong + '</div><div class="l">Wrong</div></div>' +
+        '<div class="tile"><div class="n">' + acc.toFixed(0) + '%</div><div class="l">Accuracy</div></div>' +
+      '</div>' +
+      '<table class="res"><tr><th>Section</th><th class="n">Qs</th><th class="n">Correct</th>' +
+      '<th class="n">Wrong</th><th class="n">Unatt.</th><th class="n">Score</th></tr>' + rows + '</table>' +
+      '<p style="font-size:13px;color:#5b6474;">Marking: +1 per correct, &minus;0.33 per wrong, ' +
+        '0 for unattempted. Time used: ' + fmt(used) + ' of 23:00.</p>' +
+      '<div class="note">This is a <b>drill score, not a prediction</b>: the sitting was 25 questions ' +
+        'against the real 100. Worked answers and the topic code for every question are in the separate ' +
+        'answer key PDF &mdash; check your wrong answers there, then revise the topic, not the question.</div>' +
+      '<div class="row"><button class="btn dark" id="close">Close</button></div>' +
+    '</div>';
+  document.body.appendChild(veil);
+  document.getElementById("close").onclick = function(){ document.body.removeChild(veil); };
+}
+
+/* ---------------- calculator ---------------- */
+var cbuf = "0";
+function calcPaint(){ document.getElementById("cdisp").textContent = cbuf; }
+function calcKey(k){
+  if (k === "C"){ cbuf = "0"; }
+  else if (k === "<"){ cbuf = cbuf.length > 1 ? cbuf.slice(0,-1) : "0"; }
+  else if (k === "="){
+    try {
+      var v = Function('"use strict";return (' + cbuf.replace(/\u00d7/g,"*").replace(/\u00f7/g,"/") + ')')();
+      cbuf = (v === undefined || isNaN(v)) ? "0" : String(Math.round(v*1e6)/1e6);
+    } catch(e){ cbuf = "0"; }
+  }
+  else { cbuf = (cbuf === "0" && "0123456789.".indexOf(k) >= 0) ? k : cbuf + k; }
+  calcPaint();
+}
+function buildCalc(){
+  var keys = ["C","<","(",")","7","8","9","\u00f7","4","5","6","\u00d7","1","2","3","\u2212","0",".","=","+"];
+  var box = document.getElementById("ckeys");
+  keys.forEach(function(k){
+    var b = document.createElement("button");
+    b.textContent = k;
+    b.onclick = function(){ calcKey(k === "\u2212" ? "-" : k); };
+    box.appendChild(b);
+  });
+}
+
+/* ---------------- wiring ---------------- */
+document.getElementById("startBtn").onclick = function(){
+  if (started) return;
+  started = true;
+  document.getElementById("instr").classList.add("hidden");
+  document.getElementById("exam").classList.remove("hidden");
+  var nm = document.getElementById("cname").value || "Candidate";
+  var rl = document.getElementById("croll").value || "\u2014";
+  document.getElementById("who").textContent = nm + " \u00b7 Roll " + rl;
+  initState(); cur = 0; st[0].visited = true;
+  render(); buildCalc(); calcPaint(); startClock();
+};
+
+document.getElementById("saveNext").onclick = function(){
+  if (cur === N-1){ askSubmit(); return; }
+  go(cur+1);
+};
+document.getElementById("markNext").onclick = function(){
+  st[cur].marked = true;
+  if (cur === N-1){ paint(); askSubmit(); return; }
+  go(cur+1);
+};
+document.getElementById("clear").onclick = function(){
+  st[cur].ans = null; render();
+};
+document.getElementById("prev").onclick = function(){ go(cur-1); };
+document.getElementById("submitBtn").onclick = askSubmit;
+
+document.getElementById("calcToggle").onclick = function(){
+  var b = document.getElementById("calcBody");
+  var t = this;
+  if (b.classList.contains("hidden")){ b.classList.remove("hidden"); t.textContent = "Hide"; }
+  else { b.classList.add("hidden"); t.textContent = "Show"; }
+};
+
+/* section tabs: whole-paper timing, so every section is open at all times */
+(function(){
+  var tabs = document.getElementById("tabs");
+  for (var s=0;s<SECS.length;s++){
+    var b = document.createElement("button");
+    b.className = "tab"; b.textContent = SECS[s];
+    (function(sec){
+      b.onclick = function(){
+        for (var i=0;i<N;i++) if (Q[i][0] === sec){ go(i); return; }
+      };
+    })(s);
+    tabs.appendChild(b);
+  }
+})();
+
+document.addEventListener("keydown", function(e){
+  if (!started || done) return;
+  if (document.querySelector(".veil")) return;
+  if (e.key >= "1" && e.key <= "4"){
+    st[cur].ans = parseInt(e.key,10) - 1; render(); e.preventDefault();
+  } else if (e.key === "ArrowRight"){ go(cur+1); e.preventDefault(); }
+  else if (e.key === "ArrowLeft"){ go(cur-1); e.preventDefault(); }
+});
+})();
+</script>
+</body>
+</html>
