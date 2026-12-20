@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSC CHSL Tier-I Mock Test | 100 Questions | 60 Minutes</title>
+<style>
+  :root{
+    --blue:#1a4f8b;
+    --blue-dark:#123a68;
+    --blue-light:#e8f0f9;
+    --green:#1f9d55;
+    --red:#d64545;
+    --purple:#7a4fbf;
+    --grey:#c9d2dc;
+    --ink:#1b2430;
+    --muted:#5b6b7c;
+    --line:#d7dfe8;
+    --bg:#f4f6f9;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg); color:var(--ink);
+    font-size:15px; line-height:1.5;
+    -webkit-text-size-adjust:100%;
+  }
+  button{font-family:inherit;cursor:pointer;}
+  h1,h2,h3,h4{margin:0;}
+
+  /* ---------- TOP BAR ---------- */
+  .topbar{
+    background:var(--blue); color:#fff; padding:10px 18px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:14px; flex-wrap:wrap; position:sticky; top:0; z-index:40;
+    box-shadow:0 2px 8px rgba(0,0,0,.15);
+  }
+  .brand{display:flex;align-items:center;gap:10px;min-width:0;}
+  .logo{
+    width:36px;height:36px;border-radius:6px;background:#fff;color:var(--blue);
+    display:grid;place-items:center;font-weight:800;font-size:14px;flex:0 0 auto;
+  }
+  .brand-txt{min-width:0;}
+  .brand-txt b{display:block;font-size:14.5px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .brand-txt span{display:block;font-size:11.5px;opacity:.85;}
+  .topright{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .candidate{
+    display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);
+    padding:5px 10px;border-radius:6px;font-size:12.5px;
+  }
+  .avatar{width:24px;height:24px;border-radius:50%;background:#fff;color:var(--blue);
+    display:grid;place-items:center;font-weight:700;font-size:12px;}
+  .timerbox{
+    background:#fff;color:var(--blue);border-radius:6px;padding:5px 12px;
+    display:flex;align-items:center;gap:8px;font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  .timerbox .lbl{font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.6px;text-transform:uppercase;}
+  .timerbox #timer{font-size:19px;letter-spacing:1px;}
+  .timerbox.warn{background:#fdecec;color:var(--red);}
+  .timerbox.warn #timer{animation:pulse 1s infinite;}
+  @keyframes pulse{50%{opacity:.45;}}
+  .btn-submit{
+    background:#ff8c1a;border:0;color:#fff;font-weight:700;padding:9px 18px;
+    border-radius:6px;font-size:13.5px;letter-spacing:.3px;
+  }
+  .btn-submit:hover{background:#f07c05;}
+
+  /* ---------- LAYOUT ---------- */
+  .wrap{max-width:1220px;margin:0 auto;padding:14px;}
+
+  /* ---------- START SCREEN ---------- */
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:14px;}
+  .card h2{font-size:19px;color:var(--blue);margin-bottom:6px;}
+  .card h3{font-size:15px;color:var(--blue);margin:18px 0 8px;}
+  .lead{color:var(--muted);font-size:13.5px;}
+  table.pat{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px;}
+  table.pat th,table.pat td{border:1px solid var(--line);padding:8px 10px;text-align:left;}
+  table.pat th{background:var(--blue-light);color:var(--blue-dark);font-weight:600;}
+  table.pat tr:nth-child(even) td{background:#fafbfd;}
+  table.pat tfoot td{font-weight:700;background:var(--blue-light)!important;}
+  ul.rules{margin:8px 0 0;padding-left:20px;font-size:13.5px;color:#33414f;}
+  ul.rules li{margin-bottom:6px;}
+  .modebox{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;}
+  .mode{
+    flex:1 1 260px;border:2px solid var(--line);border-radius:8px;padding:12px 14px;
+    cursor:pointer;background:#fff;transition:.15s;
+  }
+  .mode.on{border-color:var(--blue);background:var(--blue-light);}
+  .mode b{display:block;font-size:14px;color:var(--blue-dark);margin-bottom:2px;}
+  .mode span{font-size:12.5px;color:var(--muted);}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .startrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px;}
+  .btn{
+    background:var(--blue);color:#fff;border:0;border-radius:7px;
+    padding:12px 30px;font-size:15px;font-weight:600;
+  }
+  .btn:hover{background:var(--blue-dark);}
+  .btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue);}
+  .btn.ghost:hover{background:var(--blue-light);}
+  .nameinput{
+    border:1.5px solid var(--line);border-radius:7px;padding:11px 14px;font-size:14px;
+    min-width:240px;font-family:inherit;
+  }
+  .nameinput:focus{outline:none;border-color:var(--blue);}
+
+  /* ---------- TEST SCREEN ---------- */
+  #test{display:none;}
+  .seccol{
+    background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;
+  }
+  .tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:2px solid var(--line);}
+  .tab{
+    flex:1 1 auto;padding:11px 10px;border:0;background:#f7f9fc;font-size:13px;
+    font-weight:600;color:var(--muted);border-right:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;
+  }
+  .tab:last-child{border-right:0;}
+  .tab .dot{width:8px;height:8px;border-radius:50%;background:var(--grey);}
+  .tab.active{background:var(--blue);color:#fff;}
+  .tab.active .dot{background:#ffd166;}
+  .tab.done .dot{background:var(--green);}
+  .tab.locked{opacity:.55;cursor:not-allowed;}
+
+  .testgrid{display:grid;grid-template-columns:1fr 286px;gap:14px;align-items:start;}
+
+  .qhead{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 16px;background:var(--blue-light);border-bottom:1px solid var(--line);
+    font-size:13px;color:var(--blue-dark);font-weight:600;flex-wrap:wrap;
+  }
+  .qhead .marks{font-weight:600;color:var(--muted);font-size:12px;}
+  .qbody{padding:20px 18px;min-height:300px;}
+  .qtext{font-size:15.5px;line-height:1.65;margin-bottom:16px;font-weight:500;}
+  .qtext .qn{color:var(--blue);font-weight:700;margin-right:4px;}
+  .opts{display:flex;flex-direction:column;gap:9px;}
+  .opt{
+    display:flex;align-items:flex-start;gap:11px;border:1.5px solid var(--line);
+    border-radius:7px;padding:11px 13px;cursor:pointer;background:#fff;
+    transition:.12s;font-size:14.5px;
+  }
+  .opt:hover{border-color:#9db6d4;background:#fafcff;}
+  .opt.sel{border-color:var(--blue);background:var(--blue-light);}
+  .opt .key{
+    flex:0 0 24px;height:24px;border-radius:50%;border:1.5px solid var(--grey);
+    display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted);
+    background:#fff;
+  }
+  .opt.sel .key{background:var(--blue);border-color:var(--blue);color:#fff;}
+  .opt .txt{padding-top:1px;}
+
+  .qfoot{
+    display:flex;gap:9px;flex-wrap:wrap;padding:12px 16px;
+    border-top:1px solid var(--line);background:#fafbfd;align-items:center;
+  }
+  .qfoot .spacer{flex:1;}
+  .b{
+    border:1.5px solid var(--blue);background:#fff;color:var(--blue);
+    border-radius:6px;padding:9px 15px;font-size:13px;font-weight:600;
+  }
+  .b:hover{background:var(--blue-light);}
+  .b.solid{background:var(--blue);color:#fff;}
+  .b.solid:hover{background:var(--blue-dark);}
+  .b.warn{border-color:var(--purple);color:var(--purple);}
+  .b.warn:hover{background:#f3edfd;}
+  .b.plain{border-color:var(--grey);color:var(--muted);}
+  .b.plain:hover{background:#f2f5f8;}
+
+  /* ---------- SIDEBAR ---------- */
+  .side{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  .side-head{
+    padding:10px 14px;background:var(--blue);color:#fff;font-size:13px;font-weight:600;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 12px;font-size:11px;color:var(--muted);}
+  .legend div{display:flex;align-items:center;gap:6px;}
+  .sw{width:14px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.12);flex:0 0 auto;}
+  .sw.g{background:var(--green);}
+  .sw.r{background:var(--red);}
+  .sw.gr{background:#eceff3;}
+  .sw.p{background:var(--purple);}
+  .palette{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:4px 12px 12px;
+    max-height:330px;overflow-y:auto;
+  }
+  .pbtn{
+    aspect-ratio:1/1;border-radius:5px;border:1px solid rgba(0,0,0,.15);
+    font-size:12.5px;font-weight:700;color:#fff;display:grid;place-items:center;
+    background:#eceff3;color:#5b6b7c;
+  }
+  .pbtn.g{background:var(--green);color:#fff;}
+  .pbtn.r{background:var(--red);color:#fff;}
+  .pbtn.p{background:var(--purple);color:#fff;}
+  .pbtn.cur{outline:3px solid #ffb703;outline-offset:1px;}
+  .counts{padding:0 12px 12px;font-size:12px;color:var(--muted);line-height:1.7;}
+  .counts b{color:var(--ink);}
+
+  /* ---------- MODAL ---------- */
+  .modal{
+    position:fixed;inset:0;background:rgba(16,26,40,.6);display:none;
+    align-items:center;justify-content:center;padding:16px;z-index:100;
+  }
+  .modal.on{display:flex;}
+  .modal .box{
+    background:#fff;border-radius:10px;max-width:520px;width:100%;padding:22px;
+  }
+  .modal h3{font-size:17px;color:var(--blue-dark);margin-bottom:10px;}
+  .modal p{font-size:14px;color:#33414f;margin:0 0 8px;}
+  .modal .statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0;}
+  .modal .statrow div{background:var(--bg);border-radius:7px;padding:9px;text-align:center;}
+  .modal .statrow b{display:block;font-size:18px;color:var(--blue);}
+  .modal .statrow span{font-size:11px;color:var(--muted);}
+  .modal .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap;}
+
+  /* ---------- RESULT ---------- */
+  #result{display:none;}
+  .scoreband{
+    background:linear-gradient(135deg,var(--blue),#2f7bc4);color:#fff;
+    border-radius:10px;padding:22px;margin-bottom:14px;
+    display:flex;gap:22px;align-items:center;flex-wrap:wrap;
+  }
+  .bigscore{font-size:44px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;}
+  .bigscore small{font-size:16px;font-weight:600;opacity:.85;}
+  .scoremeta{flex:1;min-width:200px;}
+  .scoremeta h2{font-size:18px;margin-bottom:4px;}
+  .scoremeta p{margin:0;font-size:13.5px;opacity:.9;}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px;}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px;text-align:center;}
+  .kpi b{display:block;font-size:21px;color:var(--blue);font-variant-numeric:tabular-nums;}
+  .kpi span{font-size:11.5px;color:var(--muted);letter-spacing:.3px;text-transform:uppercase;}
+  .sectable{width:100%;border-collapse:collapse;font-size:13.5px;}
+  .sectable th,.sectable td{border:1px solid var(--line);padding:9px 10px;text-align:center;}
+  .sectable th{background:var(--blue-light);color:var(--blue-dark);}
+  .sectable td:first-child,.sectable th:first-child{text-align:left;}
+  .reviewbar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px;}
+  .chip{
+    border:1.5px solid var(--line);background:#fff;border-radius:20px;
+    padding:6px 14px;font-size:12.5px;font-weight:600;color:var(--muted);
+  }
+  .chip.on{background:var(--blue);border-color:var(--blue);color:#fff;}
+  .rev{border:1px solid var(--line);border-radius:9px;background:#fff;padding:14px;margin-bottom:10px;}
+  .rev .rt{font-size:14.5px;font-weight:500;margin-bottom:10px;line-height:1.6;}
+  .rev .rt .num{color:var(--blue);font-weight:700;margin-right:5px;}
+  .rev .tag{
+    display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;
+    margin-left:8px;vertical-align:2px;
+  }
+  .tag.ok{background:#e3f6ec;color:#157a41;}
+  .tag.bad{background:#fdeaea;color:#b02a2a;}
+  .tag.skip{background:#eef1f5;color:#5b6b7c;}
+  .rev .ro{padding:6px 10px;border-radius:6px;font-size:13.5px;margin-bottom:5px;border:1px solid transparent;}
+  .rev .ro.correct{background:#e9f8ef;border-color:#b7e4c7;font-weight:600;}
+  .rev .ro.yours-wrong{background:#fdeeee;border-color:#f3c6c6;}
+  .rev .ro .k{display:inline-block;width:18px;font-weight:700;color:var(--muted);}
+  .rev .exp{
+    margin-top:9px;background:#f7f9fc;border-left:3px solid var(--blue);
+    padding:9px 12px;font-size:13px;color:#33414f;border-radius:0 6px 6px 0;
+  }
+  .rev .exp b{color:var(--blue-dark);}
+  .foot{text-align:center;font-size:11.5px;color:#94a3b3;padding:16px 0 26px;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:900px){
+    .testgrid{grid-template-columns:1fr;}
+    .side{order:-1;}
+    .palette{grid-template-columns:repeat(8,1fr);max-height:150px;}
+    .legend{grid-template-columns:repeat(4,1fr);}
+    .qbody{padding:16px 14px;min-height:240px;}
+    .brand-txt b{font-size:13px;}
+    .timerbox #timer{font-size:17px;}
+    .qfoot .b{flex:1 1 auto;text-align:center;}
+    .qfoot .spacer{display:none;}
+  }
+  @media(max-width:520px){
+    .wrap{padding:9px;}
+    table.pat{font-size:11.5px;}
+    table.pat th,table.pat td{padding:6px 7px;}
+    .card{padding:15px;}
+    .tab{font-size:11.5px;padding:9px 5px;}
+    .tab .nm{display:none;}
+    .tab .short{display:inline!important;}
+    .bigscore{font-size:36px;}
+    .palette{grid-template-columns:repeat(6,1fr);}
+  }
+  .short{display:none;}
+</style>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<div class="topbar">
+  <div class="brand">
+    <div class="logo">SSC</div>
+    <div class="brand-txt">
+      <b>Combined Higher Secondary Level (10+2) — Tier I</b>
+      <span>Computer Based Examination &nbsp;•&nbsp; Full Mock Test</span>
+    </div>
+  </div>
+  <div class="topright">
+    <div class="candidate"><span class="avatar" id="av">S</span><span id="candName">Candidate</span></div>
+    <div class="timerbox" id="timerbox">
+      <span class="lbl" id="timerLbl">Time Left</span>
+      <span id="timer">60:00</span>
+    </div>
+    <button class="btn-submit" id="btnSubmit" style="display:none" onclick="askSubmit(false)">Submit Test</button>
+  </div>
+</div>
+
+<!-- ================= START SCREEN ================= -->
+<div class="wrap" id="start">
+  <div class="card">
+    <h2>SSC CHSL Tier-I — Full Length Mock Test</h2>
+    <p class="lead">Exactly as per the SSC CHSL 2026 Tier-I pattern: 100 objective questions, 200 marks, 60 minutes.</p>
+
+    <div class="tablewrap">
+    <table class="pat">
+      <thead>
+        <tr><th>Part</th><th>Subject</th><th>Questions</th><th>Marks</th><th>Section time</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>I</td><td>English Language (Basic Knowledge)</td><td>25</td><td>50</td><td>15 min</td></tr>
+        <tr><td>II</td><td>General Intelligence</td><td>25</td><td>50</td><td>15 min</td></tr>
+        <tr><td>III</td><td>Quantitative Aptitude (Basic Arithmetic Skill)</td><td>25</td><td>50</td><td>15 min</td></tr>
+        <tr><td>IV</td><td>General Awareness</td><td>25</td><td>50</td><td>15 min</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td colspan="2">Total</td><td>100</td><td>200</td><td>60 min</td></tr>
+      </tfoot>
+    </table>
+    </div>
+
+    <h3>Marking scheme</h3>
+    <ul class="rules">
+      <li>Each question carries <b>2 marks</b>.</li>
+      <li><b>0.50 mark is deducted</b> for every wrong answer. Unattempted questions score zero.</li>
+      <li>All questions are multiple choice with four options, exactly one correct.</li>
+      <li>You can change an answer, clear a response or mark a question for review any number of times before submitting.</li>
+      <li>Click <b>Submit Test</b> to end the exam. It auto-submits when the timer reaches 00:00.</li>
+      <li>After submission you get your score, section-wise analysis and the full solution key.</li>
+    </ul>
+
+    <h3>Choose your timer mode</h3>
+    <div class="modebox">
+      <div class="mode on" id="modeSectional" onclick="setMode('sectional')">
+        <b>Sectional timer — 15 min per section</b>
+        <span>As per the 2026 CHSL notice. Each section closes on its own and you move to the next one. Unused time does not carry forward.</span>
+      </div>
+      <div class="mode" id="modeOverall" onclick="setMode('overall')">
+        <b>Single timer — 60 min for all 100</b>
+        <span>Older pattern. You may move freely between all four sections and divide the hour as you wish.</span>
+      </div>
+    </div>
+
+    <div class="startrow">
+      <input class="nameinput" id="nameInput" maxlength="26" placeholder="Your name (optional)">
+      <button class="btn" onclick="startTest()">Start Test</button>
+      <span class="lead" style="margin:0">Tip: keys <b>1–4</b> pick an option, <b>← →</b> move between questions.</span>
+    </div>
+  </div>
+  <div class="foot" id="stamp1">Mock Test v1.0 · built 19 Dec 2026 · 100 questions · SSC CHSL Tier-I pattern</div>
+</div>
+
+<!-- ================= TEST SCREEN ================= -->
+<div class="wrap" id="test">
+  <div class="seccol" style="margin-bottom:12px">
+    <div class="tabs" id="tabs"></div>
+  </div>
+
+  <div class="testgrid">
+    <div class="seccol">
+      <div class="qhead">
+        <span id="qheadLeft">Question 1 of 100</span>
+        <span class="marks" id="qheadRight">Marks: +2 &nbsp;|&nbsp; Negative: −0.50</span>
+      </div>
+      <div class="qbody">
+        <div class="qtext" id="qtext"></div>
+        <div class="opts" id="opts"></div>
+      </div>
+      <div class="qfoot">
+        <button class="b warn" onclick="markNext()">Mark for Review &amp; Next</button>
+        <button class="b plain" onclick="clearResp()">Clear Response</button>
+        <span class="spacer"></span>
+        <button class="b" onclick="prevQ()">‹ Previous</button>
+        <button class="b solid" onclick="saveNext()">Save &amp; Next ›</button>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="side-head">
+        <span>Question Palette</span>
+        <span id="palSection">English</span>
+      </div>
+      <div class="legend">
+        <div><span class="sw g"></span>Answered</div>
+        <div><span class="sw r"></span>Not answered</div>
+        <div><span class="sw gr"></span>Not visited</div>
+        <div><span class="sw p"></span>Marked</div>
+      </div>
+      <div class="palette" id="palette"></div>
+      <div class="counts" id="counts"></div>
+    </div>
+  </div>
+  <div class="foot" id="stamp2">Mock Test v1.0 · built 19 Dec 2026 · SSC CHSL Tier-I pattern</div>
+</div>
+
+<!-- ================= RESULT SCREEN ================= -->
+<div class="wrap" id="result"></div>
+
+<!-- ================= MODAL ================= -->
+<div class="modal" id="modal">
+  <div class="box">
+    <h3 id="modalTitle">Submit the test?</h3>
+    <p id="modalMsg">Once submitted you cannot change your answers.</p>
+    <div class="statrow">
+      <div><b id="mAtt">0</b><span>Answered</span></div>
+      <div><b id="mNot">0</b><span>Not answered</span></div>
+      <div><b id="mMark">0</b><span>Marked</span></div>
+    </div>
+    <div class="acts">
+      <button class="b plain" onclick="closeModal()">Continue Test</button>
+      <button class="b solid" onclick="doSubmit()">Yes, Submit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =======================================================================
+   QUESTION BANK — 100 questions, SSC CHSL Tier-I pattern
+   a = index (0-3) of the correct option
+   ======================================================================= */
+const DATA = [
+{
+  name:"English Language", short:"English", time:15,
+  qs:[
+    {q:"Select the most appropriate synonym of the word <b>Benevolent</b>.",
+     o:["Kind","Cruel","Jealous","Hasty"],a:0,
+     e:"‘Benevolent’ means kind, generous and well-meaning."},
+    {q:"Select the most appropriate antonym of the word <b>Transparent</b>.",
+     o:["Opaque","Clear","Obvious","Visible"],a:0,
+     e:"‘Transparent’ means see-through; its opposite is ‘opaque’, meaning not able to be seen through."},
+    {q:"Select the correct meaning of the idiom <b>to bite the dust</b>.",
+     o:["To be defeated","To succeed","To eat quickly","To sleep deeply"],a:0,
+     e:"‘To bite the dust’ means to fail or be defeated, especially in a fight or contest."},
+    {q:"Choose the one word which can substitute: <b>A person who talks too much</b>.",
+     o:["Garrulous","Taciturn","Laconic","Reticent"],a:0,
+     e:"‘Garrulous’ = excessively talkative. ‘Taciturn’, ‘laconic’ and ‘reticent’ all mean the opposite — speaking very little."},
+    {q:"Select the correctly spelt word.",
+     o:["Occurrence","Occurence","Ocurrence","Occurrance"],a:0,
+     e:"The correct spelling is ‘occurrence’ — double c, double r, then -ence."},
+    {q:"Identify the segment that contains the grammatical error.<br><b>Each of the boys (A) / have (B) / finished their work (C) / No error (D)</b>",
+     o:["A","B","C","D"],a:1,
+     e:"‘Each of the boys’ is singular, so the verb must be singular: ‘has finished his work’, not ‘have … their’."},
+    {q:"Select the most appropriate option to improve the underlined part: <b>He is one of the best player in the team.</b>",
+     o:["one of the best players","one of best player","one of the better player","No improvement"],a:0,
+     e:"After ‘one of the’, the noun must be plural: ‘one of the best players’."},
+    {q:"Select the most appropriate word to fill in the blank: <b>The judge ______ the accused of all charges.</b>",
+     o:["acquitted","convicted","blamed","punished"],a:0,
+     e:"‘Acquitted of’ means declared not guilty. ‘Convicted’ would mean the opposite."},
+    {q:"Select the correct passive form: <b>The teacher is explaining the lesson.</b>",
+     o:["The lesson is being explained by the teacher.","The lesson was being explained by the teacher.","The lesson is explained by the teacher.","The lesson has been explained by the teacher."],a:0,
+     e:"Present continuous active → ‘is/am/are + being + past participle’ in the passive."},
+    {q:"Select the correct indirect speech: <b>He said, “I am busy.”</b>",
+     o:["He said that he was busy.","He said that I am busy.","He says that he was busy.","He said that he is busy."],a:0,
+     e:"Reporting verb in the past → present tense ‘am’ changes to ‘was’, and ‘I’ changes to ‘he’."},
+    {q:"Select the most appropriate antonym of the word <b>Hostile</b>.",
+     o:["Friendly","Angry","Aggressive","Bitter"],a:0,
+     e:"‘Hostile’ means unfriendly or opposed; ‘friendly’ is its antonym."},
+    {q:"Select the most appropriate synonym of the word <b>Abundant</b>.",
+     o:["Plentiful","Scarce","Rare","Limited"],a:0,
+     e:"‘Abundant’ means existing in large quantities — plentiful. The other three mean the opposite."},
+    {q:"Select the correct meaning of the idiom <b>a bolt from the blue</b>.",
+     o:["An unexpected shock","A loud noise","A heavy storm","A piece of good luck"],a:0,
+     e:"A bolt from the blue is a sudden, completely unexpected and usually unpleasant event."},
+    {q:"Choose the one word which can substitute: <b>One who loves mankind</b>.",
+     o:["Philanthropist","Misanthrope","Philatelist","Bibliophile"],a:0,
+     e:"Philanthropist = a lover of humanity. Misanthrope is a hater of mankind; a philatelist collects stamps; a bibliophile loves books."},
+    {q:"Select the most appropriate word to fill in the blank: <b>Neither of the two candidates ______ present in the hall.</b>",
+     o:["was","were","are","have"],a:0,
+     e:"‘Neither of’ takes a singular verb, so ‘was’ is correct."},
+    {q:"Select the most appropriate synonym of the word <b>Meticulous</b>.",
+     o:["Careful","Careless","Hasty","Rude"],a:0,
+     e:"‘Meticulous’ means showing great attention to detail — very careful."},
+    {q:"Select the most appropriate antonym of the word <b>Scarce</b>.",
+     o:["Abundant","Rare","Few","Limited"],a:0,
+     e:"‘Scarce’ means in short supply; ‘abundant’ means in plenty."},
+    {q:"Select the most appropriate word to fill in the blank: <b>She has been living in Delhi ______ 2015.</b>",
+     o:["since","for","from","by"],a:0,
+     e:"‘Since’ is used with a point of time (2015); ‘for’ would need a duration (for ten years)."},
+    {q:"Choose the one word which can substitute: <b>Government by the people</b>.",
+     o:["Democracy","Monarchy","Oligarchy","Theocracy"],a:0,
+     e:"Democracy = government by the people. Monarchy is rule by a king, oligarchy by a few, theocracy by religious authority."},
+    {q:"Select the correct meaning of the idiom <b>to let the cat out of the bag</b>.",
+     o:["To reveal a secret","To lose something valuable","To create a quarrel","To set an animal free"],a:0,
+     e:"To let the cat out of the bag means to disclose a secret, usually by accident."},
+    {q:"Identify the segment that contains the grammatical error.<br><b>One of my friend (A) / is (B) / a doctor (C) / No error (D)</b>",
+     o:["A","B","C","D"],a:0,
+     e:"‘One of my friends’ — the noun after ‘one of’ must be plural. The verb ‘is’ correctly stays singular."},
+    {q:"Select the most appropriate option to improve the underlined part: <b>I look forward to meet you next week.</b>",
+     o:["to meeting you","to met you","for meeting you","No improvement"],a:0,
+     e:"‘Look forward to’ is followed by a gerund, so it is ‘look forward to meeting you’."},
+    {q:"Select the most appropriate antonym of the word <b>Optimistic</b>.",
+     o:["Pessimistic","Hopeful","Positive","Cheerful"],a:0,
+     e:"An optimist expects the best; a pessimist expects the worst."},
+    {q:"Select the most appropriate synonym of the word <b>Candid</b>.",
+     o:["Frank","Secretive","Shy","Rude"],a:0,
+     e:"‘Candid’ means truthful and straightforward — frank."},
+    {q:"Select the correctly spelt word.",
+     o:["Accommodation","Accomodation","Acommodation","Accommadation"],a:0,
+     e:"‘Accommodation’ has double c and double m."}
+  ]
+},
+{
+  name:"General Intelligence", short:"Reasoning", time:15,
+  qs:[
+    {q:"Select the number that will replace the question mark in the series:<br><b>2, 6, 12, 20, 30, ?</b>",
+     o:["40","42","44","46"],a:1,
+     e:"The pattern is n(n+1): 1×2=2, 2×3=6, 3×4=12, 4×5=20, 5×6=30, 6×7=<b>42</b>."},
+    {q:"Select the number that will replace the question mark in the series:<br><b>3, 9, 27, 81, ?</b>",
+     o:["162","243","729","108"],a:1,
+     e:"Each term is multiplied by 3: 81 × 3 = <b>243</b>."},
+    {q:"Select the odd one out.",
+     o:["25","36","49","65"],a:3,
+     e:"25, 36 and 49 are perfect squares (5², 6², 7²). 65 is not a perfect square."},
+    {q:"Complete the analogy: <b>Doctor : Hospital :: Teacher : ?</b>",
+     o:["College","School","Book","Student"],a:1,
+     e:"A doctor works in a hospital; a teacher works in a school — the workplace pair."},
+    {q:"In a certain code, MANGO is written as OCPIQ. How is APPLE written in that code?",
+     o:["CRRNG","CRRNH","CRNNG","CSSNG"],a:0,
+     e:"Every letter moves 2 places forward: A→C, P→R, P→R, L→N, E→G = <b>CRRNG</b>."},
+    {q:"Select the term that will replace the question mark:<br><b>AZ, BY, CX, ?</b>",
+     o:["EV","DV","DW","EW"],a:2,
+     e:"The first letter moves forward A, B, C, D; the second moves backward Z, Y, X, W → <b>DW</b>."},
+    {q:"A is B’s sister. C is B’s mother. D is C’s father. E is D’s mother. How is A related to D?",
+     o:["Daughter","Granddaughter","Grandmother","Sister"],a:1,
+     e:"D is the father of C, and C is the mother of A. So D is A’s maternal grandfather and A is D’s <b>granddaughter</b>."},
+    {q:"A man walks 5 km towards north, turns right and walks 3 km, then turns right again and walks 5 km. How far is he from his starting point?",
+     o:["3 km","5 km","8 km","13 km"],a:0,
+     e:"The two 5 km stretches are opposite (north then south), so they cancel. He is left 3 km east of the start — <b>3 km</b>."},
+    {q:"Complete the analogy: <b>8 : 64 :: 9 : ?</b>",
+     o:["72","81","90","99"],a:1,
+     e:"The second number is the square of the first: 8² = 64, so 9² = <b>81</b>."},
+    {q:"Statements: All roses are flowers. Some flowers are red.<br>Conclusions: I. Some roses are red. II. All flowers are roses.<br>Which conclusion follows?",
+     o:["Only I follows","Only II follows","Both I and II follow","Neither I nor II follows"],a:3,
+     e:"‘Some flowers are red’ does not tell us that any rose is among those red flowers, so I does not follow. II reverses ‘all roses are flowers’, which is invalid. <b>Neither follows.</b>"},
+    {q:"Select the odd one out.",
+     o:["121","144","169","180"],a:3,
+     e:"121 = 11², 144 = 12², 169 = 13². 180 is not a perfect square."},
+    {q:"In a certain code, PAPER is written as QBQFS. How is PEN written in that code?",
+     o:["QFO","QFN","PFO","QFP"],a:0,
+     e:"Each letter moves one place forward: P→Q, E→F, N→O = <b>QFO</b>."},
+    {q:"In a row of 40 students, Ravi is 12th from the left end. What is his position from the right end?",
+     o:["28th","29th","30th","31st"],a:1,
+     e:"Position from right = 40 − 12 + 1 = <b>29th</b>."},
+    {q:"Select the number that will replace the question mark:<br><b>5, 11, 23, 47, ?</b>",
+     o:["93","94","95","96"],a:2,
+     e:"Each term is doubled and 1 added: 5×2+1=11, 11×2+1=23, 23×2+1=47, 47×2+1=<b>95</b>."},
+    {q:"Complete the analogy: <b>Doctor : Patient :: Lawyer : ?</b>",
+     o:["Court","Client","Case","Judge"],a:1,
+     e:"A doctor serves a patient; a lawyer serves a client."},
+    {q:"If A = 1, B = 2, C = 3 and so on, what is the value of <b>SUN</b>?",
+     o:["52","53","54","55"],a:2,
+     e:"S = 19, U = 21, N = 14. Sum = 19 + 21 + 14 = <b>54</b>."},
+    {q:"Select the odd one out.",
+     o:["Apple","Banana","Carrot","Mango"],a:2,
+     e:"Apple, banana and mango are fruits; carrot is a root vegetable."},
+    {q:"Pointing to a photograph, a man said, “She is the daughter of my grandfather’s only son.” How is the woman in the photograph related to him?",
+     o:["Mother","Sister","Daughter","Aunt"],a:1,
+     e:"Grandfather’s only son = the man’s father. His father’s daughter is his <b>sister</b>."},
+    {q:"A person facing north turns 135° clockwise and then 180° anticlockwise. Which direction is he facing now?",
+     o:["North-East","North-West","South-East","South-West"],a:1,
+     e:"From north (0°), 135° clockwise → south-east (135°). Then 180° anticlockwise: 135° − 180° = −45°, i.e. 315° = <b>north-west</b>."},
+    {q:"Select the number that will replace the question mark:<br><b>1, 4, 9, 16, 25, ?</b>",
+     o:["30","35","36","49"],a:2,
+     e:"These are consecutive perfect squares: 1², 2², 3², 4², 5², 6² = <b>36</b>."},
+    {q:"Select the odd one out.",
+     o:["3","5","7","9"],a:3,
+     e:"3, 5 and 7 are prime numbers. 9 is composite (3 × 3)."},
+    {q:"In a certain code, ROSE is written as ESOR. How is LOTUS written in that code?",
+     o:["SUTOL","LOTUS","SLOTU","TUSOL"],a:0,
+     e:"The letters are simply reversed: LOTUS → <b>SUTOL</b>."},
+    {q:"In a class of 50 students, A is 15th from the top. What is his rank from the bottom?",
+     o:["35th","36th","37th","34th"],a:1,
+     e:"Rank from bottom = 50 − 15 + 1 = <b>36th</b>."},
+    {q:"Complete the analogy: <b>Cow : Calf :: Horse : ?</b>",
+     o:["Puppy","Foal","Kid","Cub"],a:1,
+     e:"The young of a cow is a calf; the young of a horse is a foal. (Puppy–dog, kid–goat, cub–lion/bear.)"},
+    {q:"Statements: All pens are books. No book is a table.<br>Conclusions: I. No pen is a table. II. Some tables are pens.<br>Which conclusion follows?",
+     o:["Only I follows","Only II follows","Both I and II follow","Neither I nor II follows"],a:0,
+     e:"Pens lie wholly inside books, and books are entirely separate from tables, so no pen can be a table. I follows; II contradicts the statements."}
+  ]
+},
+{
+  name:"Quantitative Aptitude", short:"Maths", time:15,
+  qs:[
+    {q:"What is 15% of 480?",
+     o:["68","70","72","74"],a:2,
+     e:"15% of 480 = 0.15 × 480 = <b>72</b>."},
+    {q:"An article bought for ₹400 is sold for ₹460. What is the profit percentage?",
+     o:["12%","15%","18%","20%"],a:1,
+     e:"Profit = 460 − 400 = ₹60. Profit % = 60/400 × 100 = <b>15%</b>."},
+    {q:"Find the simple interest on ₹5,000 at 8% per annum for 3 years.",
+     o:["₹1,000","₹1,150","₹1,200","₹1,250"],a:2,
+     e:"SI = P×R×T/100 = 5000 × 8 × 3 / 100 = <b>₹1,200</b>."},
+    {q:"Find the compound interest on ₹10,000 at 10% per annum for 2 years, compounded annually.",
+     o:["₹2,000","₹2,100","₹2,200","₹1,000"],a:1,
+     e:"Amount = 10000 × (1.1)² = ₹12,100. CI = 12,100 − 10,000 = <b>₹2,100</b>."},
+    {q:"What is the average of the first 20 natural numbers?",
+     o:["10","10.5","11","20"],a:1,
+     e:"Sum = 20 × 21/2 = 210. Average = 210/20 = <b>10.5</b>."},
+    {q:"Two numbers are in the ratio 3 : 5 and their sum is 64. What is the larger number?",
+     o:["24","32","40","44"],a:2,
+     e:"Total parts = 8, so one part = 64/8 = 8. Larger number = 5 × 8 = <b>40</b>."},
+    {q:"A can finish a work in 12 days and B in 18 days. Working together, in how many days will they finish it?",
+     o:["6 days","7⅕ days","8 days","9 days"],a:1,
+     e:"LCM of 12 and 18 is 36. A does 3 units/day, B does 2 units/day → 5 units/day. Time = 36/5 = <b>7⅕ days</b>."},
+    {q:"A train 120 m long is running at 54 km/h. How long will it take to cross a pole?",
+     o:["6 s","7 s","8 s","9 s"],a:2,
+     e:"54 km/h = 54 × 5/18 = 15 m/s. Time = 120/15 = <b>8 seconds</b>."},
+    {q:"Find the value of √1764.",
+     o:["38","40","42","44"],a:2,
+     e:"42 × 42 = 1764, so √1764 = <b>42</b>."},
+    {q:"Find the area of a circle of radius 7 cm. (Take π = 22/7)",
+     o:["144 cm²","148 cm²","154 cm²","164 cm²"],a:2,
+     e:"Area = πr² = 22/7 × 7 × 7 = <b>154 cm²</b>."},
+    {q:"The area of a square is 144 cm². What is its perimeter?",
+     o:["36 cm","40 cm","44 cm","48 cm"],a:3,
+     e:"Side = √144 = 12 cm. Perimeter = 4 × 12 = <b>48 cm</b>."},
+    {q:"Find the value of sin 30° + cos 60°.",
+     o:["0","½","1","√3/2"],a:2,
+     e:"sin 30° = ½ and cos 60° = ½, so the sum is <b>1</b>."},
+    {q:"Find the value of tan 45° + cot 45°.",
+     o:["0","1","2","√2"],a:2,
+     e:"tan 45° = 1 and cot 45° = 1, so the sum is <b>2</b>."},
+    {q:"Two successive discounts of 20% and 10% are given on an article marked at ₹1,000. What is the selling price?",
+     o:["₹700","₹720","₹730","₹750"],a:1,
+     e:"After 20%: ₹800. After a further 10%: 800 × 0.9 = <b>₹720</b>. (Equivalent single discount = 28%.)"},
+    {q:"12 men can complete a work in 15 days. How many days will 9 men take?",
+     o:["18 days","20 days","22 days","24 days"],a:1,
+     e:"Men × days is constant: 12 × 15 = 180 man-days. 180/9 = <b>20 days</b>."},
+    {q:"Pipe A fills a tank in 6 hours and pipe B in 12 hours. Working together, in how much time will the tank be full?",
+     o:["3 hours","4 hours","5 hours","6 hours"],a:1,
+     e:"A fills 1/6 per hour, B 1/12 per hour. Together 3/12 = 1/4 per hour → <b>4 hours</b>."},
+    {q:"A number is increased by 20% and then decreased by 20%. What is the net change?",
+     o:["4% increase","4% decrease","No change","2% decrease"],a:1,
+     e:"Take 100 → 120 → 96. Net change is a <b>4% decrease</b> (shortcut: −x²/100 = −4%)."},
+    {q:"If 5 : 8 :: 20 : x, find x.",
+     o:["30","32","34","36"],a:1,
+     e:"Product of extremes = product of means: 5x = 8 × 20 = 160, so x = <b>32</b>."},
+    {q:"Find the LCM of 24 and 36.",
+     o:["48","60","72","96"],a:2,
+     e:"24 = 2³×3, 36 = 2²×3². LCM = 2³×3² = <b>72</b>. (Their HCF is 12.)"},
+    {q:"The average of 5 numbers is 27. When one number is removed, the average of the remaining 4 becomes 25. Find the removed number.",
+     o:["30","35","40","45"],a:1,
+     e:"Total = 5 × 27 = 135. Remaining total = 4 × 25 = 100. Removed = 135 − 100 = <b>35</b>."},
+    {q:"What is the difference between the compound interest and simple interest on ₹5,000 at 10% per annum for 2 years?",
+     o:["₹25","₹50","₹75","₹100"],a:1,
+     e:"CI = ₹1,050 and SI = ₹1,000, so the difference is <b>₹50</b>. Shortcut: P(R/100)² = 5000 × 0.01 = 50."},
+    {q:"The speed of a boat in still water is 10 km/h and the speed of the stream is 2 km/h. What is its downstream speed?",
+     o:["8 km/h","10 km/h","12 km/h","14 km/h"],a:2,
+     e:"Downstream = boat + stream = 10 + 2 = <b>12 km/h</b>. (Upstream would be 8 km/h.)"},
+    {q:"Find the length of the diagonal of a rectangle whose sides are 15 cm and 8 cm.",
+     o:["15 cm","16 cm","17 cm","18 cm"],a:2,
+     e:"Diagonal = √(15² + 8²) = √(225 + 64) = √289 = <b>17 cm</b>."},
+    {q:"Simplify: 25% of 200 + 10% of 500.",
+     o:["90","95","100","110"],a:2,
+     e:"25% of 200 = 50 and 10% of 500 = 50. Total = <b>100</b>."},
+    {q:"Find the volume of a cylinder of radius 7 cm and height 10 cm. (Take π = 22/7)",
+     o:["1440 cm³","1540 cm³","1640 cm³","1740 cm³"],a:1,
+     e:"Volume = πr²h = 22/7 × 49 × 10 = <b>1540 cm³</b>."}
+  ]
+},
+{
+  name:"General Awareness", short:"GK", time:15,
+  qs:[
+    {q:"Who wrote the national anthem of India, ‘Jana Gana Mana’?",
+     o:["Bankim Chandra Chatterjee","Rabindranath Tagore","Sarojini Naidu","Muhammad Iqbal"],a:1,
+     e:"‘Jana Gana Mana’ was written by <b>Rabindranath Tagore</b>, who also wrote ‘Amar Sonar Bangla’, the national anthem of Bangladesh. Bankim Chandra wrote ‘Vande Mataram’."},
+    {q:"Fundamental Duties were added to the Constitution of India by which amendment?",
+     o:["42nd Amendment","44th Amendment","52nd Amendment","73rd Amendment"],a:0,
+     e:"The <b>42nd Amendment Act, 1976</b>, added Part IVA (Article 51A) on Fundamental Duties, on the recommendation of the Swaran Singh Committee."},
+    {q:"Article 21 of the Constitution of India deals with which right?",
+     o:["Right to equality","Right to life and personal liberty","Right against exploitation","Right to constitutional remedies"],a:1,
+     e:"Article 21 guarantees protection of <b>life and personal liberty</b>. Article 14 is equality, Article 23–24 is against exploitation, Article 32 is constitutional remedies."},
+    {q:"Which is the longest river flowing entirely within India?",
+     o:["Godavari","Ganga","Brahmaputra","Narmada"],a:1,
+     e:"The <b>Ganga</b> is the longest river of India (about 2,525 km). The Godavari is the longest river of peninsular India."},
+    {q:"What is the chemical symbol of sodium?",
+     o:["So","Na","Sd","N"],a:1,
+     e:"Sodium is <b>Na</b>, from its Latin name ‘natrium’. ‘N’ is nitrogen."},
+    {q:"Which vitamin is produced in the human body on exposure to sunlight?",
+     o:["Vitamin A","Vitamin B12","Vitamin C","Vitamin D"],a:3,
+     e:"<b>Vitamin D</b> is synthesised in the skin when it is exposed to ultraviolet-B rays from sunlight."},
+    {q:"Who is known as the Father of the Indian Constitution?",
+     o:["Jawaharlal Nehru","Rajendra Prasad","B. R. Ambedkar","Sardar Vallabhbhai Patel"],a:2,
+     e:"<b>Dr B. R. Ambedkar</b> chaired the Drafting Committee of the Constituent Assembly and is called the Father of the Indian Constitution."},
+    {q:"Which planet is known as the Red Planet?",
+     o:["Venus","Mars","Jupiter","Mercury"],a:1,
+     e:"<b>Mars</b> appears red because of iron oxide (rust) on its surface."},
+    {q:"Where is the headquarters of the Reserve Bank of India located?",
+     o:["New Delhi","Mumbai","Kolkata","Chennai"],a:1,
+     e:"The RBI’s central office is in <b>Mumbai</b>; it was shifted there from Kolkata in 1937."},
+    {q:"Who founded the Maurya Empire?",
+     o:["Ashoka","Bindusara","Chandragupta Maurya","Samudragupta"],a:2,
+     e:"<b>Chandragupta Maurya</b> founded the Maurya Empire around 322 BCE with the help of Chanakya. Ashoka and Bindusara were his successors."},
+    {q:"In which year was the Battle of Plassey fought?",
+     o:["1757","1764","1857","1707"],a:0,
+     e:"The Battle of Plassey was fought in <b>1757</b>, in which Robert Clive defeated Siraj-ud-Daulah. The Battle of Buxar followed in 1764."},
+    {q:"Which is the largest gland in the human body?",
+     o:["Pancreas","Liver","Thyroid","Salivary gland"],a:1,
+     e:"The <b>liver</b> is the largest gland (and largest internal organ) in the human body."},
+    {q:"Which gas is most abundant in the Earth’s atmosphere?",
+     o:["Oxygen","Nitrogen","Carbon dioxide","Argon"],a:1,
+     e:"<b>Nitrogen</b> makes up about 78% of the atmosphere; oxygen about 21%."},
+    {q:"Which Article of the Constitution abolishes untouchability?",
+     o:["Article 14","Article 15","Article 17","Article 19"],a:2,
+     e:"<b>Article 17</b> abolishes untouchability and forbids its practice in any form."},
+    {q:"Who was the first woman Prime Minister of India?",
+     o:["Sarojini Naidu","Indira Gandhi","Pratibha Patil","Sucheta Kripalani"],a:1,
+     e:"<b>Indira Gandhi</b> became Prime Minister in 1966. Pratibha Patil was the first woman President."},
+    {q:"Which is the smallest bone in the human body?",
+     o:["Femur","Stapes","Malleus","Radius"],a:1,
+     e:"The <b>stapes</b>, in the middle ear, is the smallest bone. The femur (thigh bone) is the longest."},
+    {q:"The Tropic of Cancer passes through how many Indian states?",
+     o:["6","7","8","9"],a:2,
+     e:"It passes through <b>8 states</b>: Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura and Mizoram."},
+    {q:"The classical dance form Kathakali belongs to which state?",
+     o:["Tamil Nadu","Kerala","Karnataka","Odisha"],a:1,
+     e:"<b>Kathakali</b> is a classical dance-drama of Kerala, known for its elaborate make-up and costumes. Bharatanatyam is from Tamil Nadu and Odissi from Odisha."},
+    {q:"Who built the Taj Mahal at Agra?",
+     o:["Akbar","Jahangir","Shah Jahan","Aurangzeb"],a:2,
+     e:"<b>Shah Jahan</b> built the Taj Mahal in memory of his wife Mumtaz Mahal. It is a UNESCO World Heritage Site."},
+    {q:"What is the SI unit of force?",
+     o:["Joule","Newton","Watt","Pascal"],a:1,
+     e:"The SI unit of force is the <b>newton (N)</b>. Joule is energy, watt is power and pascal is pressure."},
+    {q:"Which is the highest mountain peak located within India?",
+     o:["Nanda Devi","Kangchenjunga","K2","Kamet"],a:1,
+     e:"<b>Kangchenjunga</b> (8,586 m) in Sikkim is the highest peak within India and the third highest in the world. K2 lies in Pakistan-occupied territory claimed by India."},
+    {q:"In which year did the Jallianwala Bagh massacre take place?",
+     o:["1905","1919","1920","1930"],a:1,
+     e:"It took place on 13 April <b>1919</b> at Amritsar, when General Dyer ordered firing on an unarmed gathering."},
+    {q:"What is the currency of Japan?",
+     o:["Yuan","Won","Yen","Ringgit"],a:2,
+     e:"Japan’s currency is the <b>yen</b>. Yuan is China’s, won is Korea’s and ringgit is Malaysia’s."},
+    {q:"Who is the author of the book ‘The Discovery of India’?",
+     o:["Mahatma Gandhi","Jawaharlal Nehru","Rabindranath Tagore","Rajendra Prasad"],a:1,
+     e:"<b>Jawaharlal Nehru</b> wrote ‘The Discovery of India’ (1946) during his imprisonment at Ahmednagar Fort."},
+    {q:"The ozone layer is found in which layer of the atmosphere?",
+     o:["Troposphere","Stratosphere","Mesosphere","Ionosphere"],a:1,
+     e:"The ozone layer lies in the <b>stratosphere</b>, roughly 15–35 km above the surface, and absorbs harmful ultraviolet radiation."}
+  ]
+}
+];
+
+/* ===================== STATE ===================== */
+const TOTAL_Q = 100;
+const MARKS_CORRECT = 2;
+const MARKS_WRONG = 0.5;
+
+let MODE = 'sectional';
+let curSec = 0;
+let curIdx = 0;              // global index 0..99
+let started = false;
+let submitted = false;
+let sectionTimeLeft = 15*60;
+let totalTimeLeft = 60*60;
+let timerId = null;
+let secDone = [false,false,false,false];
+let state = [];              // {ans:null|0..3, visited:false, marked:false}
+let startTime = 0;
+let candidate = "Candidate";
+
+/* shuffle options with a fixed seed so the answer key is not positionally predictable */
+function seededShuffle(arr, seed){
+  let s = seed>>>0;
+  const rnd = ()=>{ s = (s*1664525 + 1013904223)>>>0; return s/4294967296; };
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+DATA.forEach((sec,si)=>sec.qs.forEach((q,qi)=>{
+  if(q.o.length!==4) return;
+  if(q.o[0]==='A'&&q.o[1]==='B'&&q.o[2]==='C'&&q.o[3]==='D') return; // segment-labelled options stay put
+  const perm = seededShuffle([0,1,2,3], si*997 + qi*37 + 11);
+  const old = q.o;
+  q.o = perm.map(k=>old[k]);
+  q.a = perm.indexOf(q.a);
+}));
+
+/* flatten with section info */
+const FLAT = [];
+DATA.forEach((s,si)=>s.qs.forEach((q,qi)=>FLAT.push({...q, sec:si, secName:s.name, localIdx:qi})));
+const SEC_START = [0,25,50,75];
+const SEC_END   = [24,49,74,99];
+
+/* ===================== INIT ===================== */
+function init(){
+  state = Array.from({length:TOTAL_Q},()=>({ans:null,visited:false,marked:false}));
+  document.getElementById('nameInput').addEventListener('keydown',e=>{
+    if(e.key==='Enter') startTest();
+  });
+  document.addEventListener('keydown',onKey);
+}
+function setMode(m){
+  MODE = m;
+  document.getElementById('modeSectional').classList.toggle('on', m==='sectional');
+  document.getElementById('modeOverall').classList.toggle('on', m==='overall');
+}
+
+/* ===================== START ===================== */
+function startTest(){
+  const nm = (document.getElementById('nameInput').value||'').trim();
+  if(nm){ candidate = nm; }
+  document.getElementById('candName').textContent = candidate;
+  document.getElementById('av').textContent = candidate.charAt(0).toUpperCase();
+
+  document.getElementById('start').style.display='none';
+  document.getElementById('test').style.display='block';
+  document.getElementById('btnSubmit').style.display='inline-block';
+
+  started = true;
+  startTime = Date.now();
+  curSec = 0; curIdx = 0;
+  sectionTimeLeft = 15*60;
+  totalTimeLeft = 60*60;
+  state[0].visited = true;
+
+  buildTabs();
+  renderAll();
+  updateTimerLabel();
+  timerId = setInterval(tick,1000);
+  window.scrollTo(0,0);
+}
+
+function buildTabs(){
+  const t = document.getElementById('tabs');
+  t.innerHTML = '';
+  DATA.forEach((s,i)=>{
+    const b = document.createElement('button');
+    b.className='tab';
+    b.id='tab'+i;
+    b.innerHTML = '<span class="dot"></span><span class="short">'+s.short+'</span><span class="nm">'+s.name+'</span>';
+    b.onclick = ()=>switchSection(i);
+    t.appendChild(b);
+  });
+}
+
+function updateTabs(){
+  DATA.forEach((s,i)=>{
+    const b = document.getElementById('tab'+i);
+    if(!b) return;
+    const lock = (MODE==='sectional') && (i!==curSec);
+    b.classList.toggle('active', i===curSec);
+    b.classList.toggle('locked', lock);
+    b.classList.toggle('done', secDone[i]);
+    b.title = lock ? 'This section is locked in sectional-timer mode' : s.name;
+  });
+  document.getElementById('palSection').textContent = DATA[curSec].short;
+}
+
+function switchSection(i){
+  if(!started || submitted) return;
+  if(MODE==='sectional' && i!==curSec){
+    flash("Section locked — sectional timer mode. Finish this section first.");
+    return;
+  }
+  curSec = i;
+  goTo(SEC_START[i]);
+}
+
+/* ===================== RENDER ===================== */
+function renderAll(){
+  renderQ();
+  renderPalette();
+  updateTabs();
+}
+
+function renderQ(){
+  const item = FLAT[curIdx];
+  const q = state[curIdx];
+  document.getElementById('qheadLeft').textContent =
+    'Question ' + (curIdx+1) + ' of ' + TOTAL_Q + '  •  ' + item.secName;
+  document.getElementById('qtext').innerHTML =
+    '<span class="qn">Q' + (curIdx+1) + '.</span> ' + item.q;
+
+  const box = document.getElementById('opts');
+  box.innerHTML = '';
+  const keys = ['A','B','C','D'];
+  item.o.forEach((txt,i)=>{
+    const d = document.createElement('div');
+    d.className = 'opt' + (q.ans===i?' sel':'');
+    d.onclick = ()=>pick(i);
+    d.innerHTML = '<span class="key">'+keys[i]+'</span><span class="txt">'+txt+'</span>';
+    box.appendChild(d);
+  });
+}
+
+function renderPalette(){
+  const pal = document.getElementById('palette');
+  pal.innerHTML='';
+  let from, to;
+  if(MODE==='sectional'){ from = SEC_START[curSec]; to = SEC_END[curSec]; }
+  else { from = 0; to = TOTAL_Q-1; }
+
+  for(let i=from;i<=to;i++){
+    const b = document.createElement('button');
+    b.className='pbtn';
+    const st = state[i];
+    if(st.marked) b.classList.add('p');
+    else if(st.ans!==null) b.classList.add('g');
+    else if(st.visited) b.classList.add('r');
+    if(i===curIdx) b.classList.add('cur');
+    b.textContent = i+1;
+    b.onclick = ()=>goTo(i);
+    pal.appendChild(b);
+  }
+
+  const ans = state.filter(s=>s.ans!==null).length;
+  const mark = state.filter(s=>s.marked).length;
+  const vis = state.filter(s=>s.visited).length;
+  document.getElementById('counts').innerHTML =
+    'Answered: <b>'+ans+'</b> &nbsp;|&nbsp; Not answered: <b>'+(TOTAL_Q-ans)+'</b><br>'+
+    'Marked for review: <b>'+mark+'</b> &nbsp;|&nbsp; Visited: <b>'+vis+'</b>';
+}
+
+/* ===================== ACTIONS ===================== */
+function pick(i){
+  if(submitted) return;
+  state[curIdx].ans = (state[curIdx].ans===i) ? null : i;
+  renderQ(); renderPalette();
+}
+function goTo(i){
+  if(submitted) return;
+  curIdx = Math.max(0, Math.min(TOTAL_Q-1, i));
+  state[curIdx].visited = true;
+  curSec = FLAT[curIdx].sec;
+  renderAll();
+  const body = document.querySelector('.qbody');
+  if(body && window.innerWidth < 900) body.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function saveNext(){
+  if(curIdx < TOTAL_Q-1) goTo(curIdx+1);
+  else flash("This is the last question. Click Submit Test to finish.");
+}
+function prevQ(){
+  if(curIdx>0) goTo(curIdx-1);
+}
+function clearResp(){
+  state[curIdx].ans = null;
+  renderQ(); renderPalette();
+}
+function markNext(){
+  state[curIdx].marked = true;
+  if(curIdx < TOTAL_Q-1) goTo(curIdx+1);
+  else flash("Marked for review.");
+}
+function onKey(e){
+  if(!started || submitted) return;
+  if(document.getElementById('modal').classList.contains('on')) return;
+  if(e.key>='1' && e.key<='4'){ pick(parseInt(e.key,10)-1); }
+  if(e.key==='ArrowRight'){ saveNext(); }
+  if(e.key==='ArrowLeft'){ prevQ(); }
+}
+
+/* ===================== TIMER ===================== */
+function fmt(s){
+  s = Math.max(0,s);
+  const m = Math.floor(s/60), r = s%60;
+  return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0');
+}
+function updateTimerLabel(){
+  document.getElementById('timerLbl').textContent = (MODE==='sectional') ? 'Section '+ (curSec+1) +'/4' : 'Total Time';
+  document.getElementById('timer').textContent = fmt(MODE==='sectional'? sectionTimeLeft : totalTimeLeft);
+  const left = (MODE==='sectional')? sectionTimeLeft : totalTimeLeft;
+  document.getElementById('timerbox').classList.toggle('warn', left <= 300);
+}
+function tick(){
+  if(!started || submitted) return;
+  if(MODE==='sectional'){
+    sectionTimeLeft--;
+    if(sectionTimeLeft <= 0){ endSection(); return; }
+  } else {
+    totalTimeLeft--;
+    if(totalTimeLeft <= 0){ doSubmit(true); return; }
+  }
+  updateTimerLabel();
+}
+function endSection(){
+  secDone[curSec] = true;
+  updateTabs();
+  if(curSec < 3){
+    const finished = curSec;
+    curSec = curSec + 1;
+    sectionTimeLeft = 15*60;
+    curIdx = SEC_START[curSec];
+    state[curIdx].visited = true;
+    renderAll();
+    updateTimerLabel();
+    flash('Time over for Part '+(finished+1)+' — you are now on Part '+(curSec+1)+' ('+DATA[curSec].name+').');
+  } else {
+    flash('Time over for the last section. Submitting your test…');
+    doSubmit(true);
+  }
+}
+
+/* ===================== FLASH ===================== */
+let flashTimer=null;
+function flash(msg){
+  let el = document.getElementById('flashbar');
+  if(!el){
+    el = document.createElement('div');
+    el.id='flashbar';
+    el.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:200;'+
+      'background:#123a68;color:#fff;padding:12px 20px;border-radius:8px;font-size:13.5px;'+
+      'max-width:90vw;box-shadow:0 6px 22px rgba(0,0,0,.3);text-align:center;';
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.style.display='block';
+  clearTimeout(flashTimer);
+  flashTimer = setTimeout(()=>{ el.style.display='none'; }, 3400);
+}
+
+/* ===================== SUBMIT ===================== */
+function askSubmit(auto){
+  if(submitted) return;
+  if(auto){ doSubmit(true); return; }
+  const att = state.filter(s=>s.ans!==null).length;
+  document.getElementById('mAtt').textContent = att;
+  document.getElementById('mNot').textContent = TOTAL_Q-att;
+  document.getElementById('mMark').textContent = state.filter(s=>s.marked).length;
+  document.getElementById('modal').classList.add('on');
+}
+function closeModal(){ document.getElementById('modal').classList.remove('on'); }
+
+function doSubmit(auto){
+  if(submitted) return;
+  submitted = true;
+  clearInterval(timerId);
+  closeModal();
+  const fb = document.getElementById('flashbar');
+  if(fb) fb.style.display='none';
+  document.getElementById('timerLbl').textContent = 'Status';
+  document.getElementById('timer').textContent = 'Submitted';
+  document.getElementById('timerbox').classList.remove('warn');
+  const usedSec = Math.round((Date.now()-startTime)/1000);
+  renderResult(usedSec, auto);
+  document.getElementById('test').style.display='none';
+  document.getElementById('btnSubmit').style.display='none';
+  document.getElementById('result').style.display='block';
+  window.scrollTo(0,0);
+}
+
+/* ===================== RESULT ===================== */
+function renderResult(usedSec, auto){
+  let correct=0, wrong=0, skipped=0, score=0;
+  const secStats = DATA.map(()=>({c:0,w:0,s:0}));
+
+  FLAT.forEach((item,i)=>{
+    const st = state[i];
+    if(st.ans===null){ skipped++; secStats[item.sec].s++; }
+    else if(st.ans===item.a){ correct++; score += MARKS_CORRECT; secStats[item.sec].c++; }
+    else { wrong++; score -= MARKS_WRONG; secStats[item.sec].w++; }
+  });
+  score = Math.round(score*100)/100;
+  const attempted = correct+wrong;
+  const accuracy = attempted ? Math.round(correct/attempted*1000)/10 : 0;
+  const pct = Math.round(score/200*1000)/10;
+
+  const rows = DATA.map((s,i)=>{
+    const st = secStats[i];
+    const sc = st.c*2 - st.w*0.5;
+    return '<tr><td>'+s.name+'</td><td>'+st.c+'</td><td>'+st.w+'</td><td>'+st.s+'</td><td><b>'+sc+'</b> / 50</td></tr>';
+  }).join('');
+
+  document.getElementById('result').innerHTML =
+  '<div class="scoreband">'+
+    '<div class="bigscore">'+score.toFixed(2)+'<small> / 200</small></div>'+
+    '<div class="scoremeta">'+
+      '<h2>'+candidate+'</h2>'+
+      '<p>SSC CHSL Tier-I Mock &nbsp;•&nbsp; '+(auto?'Auto-submitted (time over)':'Submitted by you')+
+      ' &nbsp;•&nbsp; Time used '+fmt(usedSec)+'</p>'+
+    '</div>'+
+  '</div>'+
+
+  '<div class="kpis">'+
+    '<div class="kpi"><b>'+correct+'</b><span>Correct</span></div>'+
+    '<div class="kpi"><b>'+wrong+'</b><span>Wrong</span></div>'+
+    '<div class="kpi"><b>'+skipped+'</b><span>Unattempted</span></div>'+
+    '<div class="kpi"><b>'+accuracy+'%</b><span>Accuracy</span></div>'+
+    '<div class="kpi"><b>'+pct+'%</b><span>Score %</span></div>'+
+    '<div class="kpi"><b>'+(wrong?('−'+(Math.round(wrong*MARKS_WRONG*100)/100)):'0')+'</b><span>Negative marks</span></div>'+
+  '</div>'+
+
+  '<div class="card"><h2>Section-wise performance</h2>'+
+    '<table class="sectable"><thead><tr><th>Section</th><th>Correct</th><th>Wrong</th><th>Left</th><th>Score</th></tr></thead>'+
+    '<tbody>'+rows+'</tbody></table>'+
+    '<p class="lead" style="margin-top:10px">Scoring: +2 per correct, −0.50 per wrong. Unattempted questions score zero.</p>'+
+  '</div>'+
+
+  '<div class="card">'+
+    '<h2>Answer key &amp; solutions</h2>'+
+    '<div class="reviewbar" id="reviewbar">'+
+      '<button class="chip on" data-f="all" onclick="filterReview(this)">All 100</button>'+
+      '<button class="chip" data-f="wrong" onclick="filterReview(this)">Wrong only</button>'+
+      '<button class="chip" data-f="skip" onclick="filterReview(this)">Unattempted</button>'+
+      '<button class="chip" data-f="correct" onclick="filterReview(this)">Correct</button>'+
+    '</div>'+
+    '<div id="reviewList"></div>'+
+  '</div>'+
+  '<div class="foot">Mock Test v1.0 · built 19 Dec 2026 · 100 questions · SSC CHSL Tier-I pattern (100 Q / 200 marks / 60 min / −0.50)</div>';
+
+  window.__reviewData = {FLAT:FLAT, state:state};
+  buildReview('all');
+}
+
+function buildReview(filter){
+  const keys=['A','B','C','D'];
+  let html='';
+  FLAT.forEach((item,i)=>{
+    const st = state[i];
+    const isCorrect = st.ans===item.a;
+    const status = st.ans===null ? 'skip' : (isCorrect?'ok':'bad');
+    if(filter==='wrong' && status!=='bad') return;
+    if(filter==='skip' && status!=='skip') return;
+    if(filter==='correct' && status!=='ok') return;
+
+    const tag = status==='ok' ? '<span class="tag ok">Correct</span>'
+              : status==='bad' ? '<span class="tag bad">Wrong</span>'
+              : '<span class="tag skip">Not attempted</span>';
+
+    let opts = item.o.map((txt,j)=>{
+      let cls='ro';
+      if(j===item.a) cls+=' correct';
+      else if(st.ans===j) cls+=' yours-wrong';
+      return '<div class="'+cls+'"><span class="k">'+keys[j]+'.</span>'+txt+
+             (j===item.a?' <b style="color:#157a41">✓ correct answer</b>':'')+'</div>';
+    }).join('');
+
+    html += '<div class="rev">'+
+      '<div class="rt"><span class="num">Q'+(i+1)+'.</span>'+item.q+tag+
+      '<span style="font-size:11.5px;color:#5b6b7c;font-weight:600;margin-left:8px">'+item.secName+'</span></div>'+
+      opts+
+      '<div class="exp"><b>Solution:</b> '+item.e+'</div>'+
+    '</div>';
+  });
+  document.getElementById('reviewList').innerHTML = html || '<p class="lead">Nothing to show in this filter.</p>';
+}
+
+function filterReview(btn){
+  document.querySelectorAll('#reviewbar .chip').forEach(c=>c.classList.remove('on'));
+  btn.classList.add('on');
+  buildReview(btn.dataset.f);
+}
+
+init();
+</script>
+</body>
+</html>
