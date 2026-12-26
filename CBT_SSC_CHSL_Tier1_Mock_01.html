@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSC CHSL Tier I — Full Mock 01 · CBT Simulator</title>
+<style>
+:root{
+  --purple:#6b2c7f; --green:#1a8a3d; --band:#b9dceb; --band-ink:#22384a;
+  --greyband:#6b6b6b; --yellow:#f2e51c;
+  --blue:#1a7fa8; --blue2:#2b9fd4; --blue3:#29a9e0; --blue-ink:#1a6d92;
+  --panel:#eaf4fb; --line:#cfd8de; --line2:#dddddd;
+  --red:#d9534f; --orange:#e04a00; --lgreen:#5cb85c; --lpurple:#7a4ea0;
+  --footer:#41647c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#222;background:#fff;
+  display:flex;flex-direction:column;min-height:100vh}
+button{font:inherit;cursor:pointer}
+input{font:inherit}
+.hidden{display:none !important}
+.screen{display:flex;flex-direction:column;min-height:100vh}
+.grow{flex:1}
+
+/* ---------- common header ---------- */
+.gate-head{display:flex;align-items:center;gap:10px;background:#fff;padding:4px 10px 4px 18px;
+  border-bottom:1px solid #e6e6e6;position:relative;min-height:56px}
+.emblem{width:46px;height:46px;flex:none}
+.head-titles{flex:1;text-align:center;line-height:1.15}
+.head-titles h1{margin:0;font-size:19px;font-weight:bold;color:var(--purple);letter-spacing:.2px}
+.head-titles p{margin:2px 0 0;font-size:12.5px;color:var(--green)}
+.head-blue{width:74px;align-self:stretch;background:var(--blue3);flex:none}
+
+/* ---------- login ---------- */
+.loginband{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;
+  background:var(--greyband);color:#fff;padding:6px 0 8px 16px}
+.lb-left{flex:1}
+.lb-left .lbl{font-size:15px;color:#fff}
+.lb-left .sysname{font-size:34px;font-weight:bold;color:var(--yellow);line-height:1.1}
+.lb-left .note{font-size:12px;color:#f2f2f2;margin-top:2px}
+.lb-right{display:flex;align-items:flex-start;gap:16px}
+.lb-right .candlines{text-align:right;padding-top:2px}
+.lb-right .lbl{font-size:15px}
+.lb-right .candname{font-size:34px;font-weight:bold;color:var(--yellow);line-height:1.1}
+.lb-right .subj{font-size:13.5px;margin-top:2px}
+.lb-right .subj b{color:var(--yellow);font-weight:bold}
+.photo{width:112px;height:84px;background:#fff;border:1px solid #555;display:grid;place-items:center}
+.photo svg{width:70px;height:70px}
+.login-centre{flex:1;display:flex;justify-content:center;align-items:flex-start;padding-top:40px}
+.loginbox{width:346px;background:#f4f4f4;border:1px solid #d6d6d6;border-radius:3px;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.loginbox .lb-head{background:#dcdcdc;padding:8px 12px;font-weight:bold;font-size:14px;color:#333;
+  border-bottom:1px solid #d0d0d0}
+.loginbox .lb-body{padding:18px 20px 22px}
+.inp-row{display:flex;align-items:stretch;border:1px solid #bbb;background:#fff;height:40px;margin-bottom:14px}
+.inp-row .ico{width:40px;display:grid;place-items:center;background:#e6e6e6;border-right:1px solid #ccc}
+.inp-row .ico svg{width:19px;height:19px;fill:#7b7b7b}
+.inp-row input{flex:1;border:0;outline:none;padding:0 10px;font-size:14px;color:#444;min-width:0}
+.inp-row .kb{width:40px;border-left:1px solid #ccc;background:#fff;display:grid;place-items:center}
+.inp-row .kb svg{width:20px;height:16px;fill:#5c5c5c}
+.signin{width:100%;height:38px;background:var(--blue3);color:#fff;border:0;border-radius:2px;
+  font-size:15px;font-weight:bold}
+.signin:hover{background:#1b93c9}
+.version{margin-top:auto;background:var(--footer);color:#eaf1f6;text-align:center;font-size:11px;
+  padding:4px 0}
+
+/* ---------- instructions ---------- */
+.titleband{background:var(--band);color:var(--band-ink);font-size:24px;padding:9px 14px}
+.instr-layout{flex:1;display:flex;min-height:0}
+.instr-main{flex:1;overflow:auto;padding:22px 26px 20px;background:#fff}
+.instr-side{width:300px;border-left:1px solid #b9c3ca;background:#fbfdfe;padding:18px 10px;
+  display:flex;flex-direction:column;align-items:center}
+.instr-side .photo{width:150px;height:120px;border:0;background:transparent}
+.instr-side .photo svg{width:120px;height:120px}
+.instr-side .cname{margin-top:8px;font-size:17px;color:#2c4f66;font-weight:bold}
+.instr-main h2{font-size:15px;font-weight:bold;text-align:center;margin:0 0 18px}
+.instr-main .box{border:0;padding:0 6px}
+.instr-main .lead{font-size:12.5px;font-weight:bold;margin:0 0 12px}
+.instr-main ol{margin:0 0 12px;padding-left:18px;font-size:12.5px;line-height:1.75}
+.instr-main ol li{margin-bottom:9px}
+.instr-main p{font-size:12.5px;line-height:1.7;margin:0 0 12px}
+.legend{border-collapse:collapse;margin:4px 0 8px 22px}
+.legend td{border:1px solid #333;padding:4px 8px;font-size:12.5px}
+.legend td.sw{width:66px;text-align:center;padding:2px 8px}
+.pbox{display:inline-grid;place-items:center;width:30px;height:28px;border-radius:4px;font-size:12px;
+  font-weight:bold;position:relative}
+.pat{border-collapse:collapse;margin:10px 0 14px 22px}
+.pat th,.pat td{border:1px solid #333;padding:4px 16px;font-size:12.5px;text-align:center}
+.pat th{font-weight:bold}
+.instr-foot{border-top:1px solid #d5d5d5;padding:10px 4px 0;margin-top:16px}
+.declare{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.6;color:#333}
+.declare input{width:14px;height:14px;margin-top:2px;flex:none}
+.instr-btns{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.btn{background:#f7f7f7;border:1px solid #b9b9b9;padding:8px 18px;font-size:12.5px;color:#333;
+  border-radius:2px}
+.btn:hover{background:#ececec}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.blue:hover{background:var(--blue-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.instr-next{display:flex;justify-content:flex-end;padding:6px 2px 0}
+
+/* ---------- exam ---------- */
+.darkbar{display:flex;justify-content:space-between;align-items:center;background:#3d3d3d;color:#d8c46a;
+  padding:6px 12px;font-size:12.5px}
+.darkbar .links{display:flex;gap:18px;font-size:12.5px}
+.darkbar .links span{display:inline-flex;align-items:center;gap:5px}
+.darkbar .links .ic{width:14px;height:14px;border-radius:50%;display:inline-grid;place-items:center;
+  font-size:9px;font-weight:bold;color:#fff}
+.ic-blue{background:#3aa5d0}
+.ic-green{background:#4caf50}
+.link-i{color:#4fb3e8}
+.link-q{color:#7fd18a}
+.strip{display:flex;justify-content:space-between;align-items:center;background:#f1f1f1;
+  padding:8px 12px;border-bottom:1px solid #e0e0e0}
+.chip{background:var(--blue);color:#fff;font-size:12.5px;padding:6px 12px;border-radius:2px;
+  display:inline-flex;align-items:center;gap:6px}
+.chip .i{width:13px;height:13px;border-radius:50%;background:#fff;color:var(--blue);font-size:9px;
+  font-weight:bold;display:inline-grid;place-items:center}
+.calcicon{width:26px;height:24px;border-radius:3px;background:#f0a020;color:#fff;display:grid;
+  place-items:center;font-size:13px;border:0}
+.sections-row{display:flex;justify-content:space-between;align-items:center;padding:8px 12px 4px;
+  border-bottom:1px solid #e6e6e6}
+.sections-row .sl{font-size:12.5px;color:#333}
+.sections-row .tl{font-size:13px;font-weight:bold}
+.tabrow{display:flex;gap:8px;padding:8px 12px 6px;border-bottom:1px solid #e6e6e6}
+.tab{background:#fff;border:1px solid #8dbfd6;color:var(--blue-ink);font-size:12.5px;padding:5px 12px;
+  border-radius:2px;display:inline-flex;align-items:center;gap:6px}
+.tab .i{width:13px;height:13px;border-radius:50%;background:var(--blue);color:#fff;font-size:9px;
+  font-weight:bold;display:inline-grid;place-items:center}
+.tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.tab.on .i{background:#fff;color:var(--blue)}
+.qmeta-row{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;
+  font-size:12px;border-bottom:1px solid #e6e6e6}
+.qmeta-row b{font-size:12.5px}
+.qmeta-row .mk{color:var(--blue-ink);font-weight:bold}
+.qmeta-row .neg{color:#c0392b;font-weight:bold}
+.exam-body{flex:1;display:flex;align-items:stretch;min-height:0}
+#s-exam{height:100vh;overflow:hidden}
+.qpanel{flex:1;display:flex;flex-direction:column;min-width:0;border-right:1px solid #dcdcdc}
+.qno-bar{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;
+  border-bottom:1px solid #e0e0e0;font-size:13.5px;font-weight:bold}
+.qno-bar .pos{font-size:11.5px;font-weight:normal;color:#666}
+.qcontent{flex:1;padding:16px 20px 24px;overflow:auto;min-height:300px;background-repeat:repeat;
+  background-position:center top}
+.stem{font-size:15px;line-height:1.6;margin:0 0 14px;white-space:pre-wrap}
+.passage{background:#f6f9fb;border:1px solid #dde6ec;padding:10px 13px;font-size:13.5px;line-height:1.6;
+  margin-bottom:14px}
+.dtable{border-collapse:collapse;margin:0 0 14px;font-size:13.5px}
+.dtable th,.dtable td{border:1px solid #999;padding:5px 14px;text-align:center}
+.dtable th{background:#eef3f7;font-weight:bold}
+.dtable td:first-child{text-align:left;font-weight:bold;background:#f7f7f7}
+.options{display:flex;flex-direction:column;gap:2px}
+.opt{display:flex;align-items:flex-start;gap:10px;text-align:left;background:none;border:0;
+  padding:8px 6px;font-size:14.5px;line-height:1.45;color:#222;border-radius:3px}
+.opt:hover{background:#f2f8fc}
+.opt .rad{width:14px;height:14px;border-radius:50%;border:1px solid #7d7d7d;margin-top:3px;flex:none;
+  position:relative;background:#fff}
+.opt.sel .rad{border-color:var(--blue);background:#fff}
+.opt.sel .rad::after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--blue)}
+.opt .ltr{font-weight:bold;color:#444;flex:none}
+.opt.sel{background:#eaf4fb}
+.calc{margin-top:16px;border:1px solid #c9d3da;border-radius:3px;padding:10px;width:250px;background:#f7fafc}
+.calc .cd{background:#fff;border:1px solid #c9d3da;padding:7px 9px;font-size:17px;text-align:right;
+  min-height:38px;margin-bottom:7px;overflow:hidden}
+.calc .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.calc .keys button{border:1px solid #c9d3da;background:#fff;padding:7px 0;font-size:13.5px;border-radius:2px}
+.calc .keys button:hover{background:#eaf4fb}
+
+/* right panel */
+.side{width:268px;flex:none;background:var(--panel);display:flex;flex-direction:column;overflow-y:auto}
+.side-cand{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fff;
+  border-bottom:1px solid #dbe6ee}
+.side-cand .photo{width:64px;height:56px;border:1px solid #cfd8de}
+.side-cand .photo svg{width:46px;height:46px}
+.side-cand .nm{font-size:14px;font-weight:bold;color:#1c2b36;line-height:1.2}
+.side-cand .rl{font-size:11px;color:#5a6b78}
+.counters{display:grid;grid-template-columns:1fr 1fr;gap:4px 6px;padding:10px 10px 6px}
+.cbox{display:flex;align-items:center;gap:7px}
+.cbox .num{width:26px;height:24px;border-radius:4px;display:grid;place-items:center;font-size:12px;
+  font-weight:bold;color:#fff;flex:none}
+.cbox .cl{font-size:11.5px;line-height:1.15;color:#22333f}
+.cbox.wide{grid-column:1/-1}
+.pal-head{background:var(--blue);color:#fff;font-size:13.5px;font-weight:bold;padding:7px 12px;
+  margin-top:4px}
+.choose{font-size:12px;font-weight:bold;padding:8px 12px 6px}
+.palgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0 10px 10px}
+.pb{height:34px;border:1px solid #b9c4cc;background:#e8e8e8;color:#333;font-size:12.5px;border-radius:3px}
+.pb:hover{background:#dcdcdc}
+.pb.answered{background:var(--lgreen);border-color:#4e9a4e;color:#fff}
+.pb.visited{background:#f7d6c4;border-color:#e0a98a;color:#8a3c10}
+.pb.marked{background:#d9c7e6;border-color:#b79bcc;color:#4a2b66}
+.pb.markedans{background:#d9c7e6;border-color:#b79bcc;color:#4a2b66;position:relative}
+.pb.markedans::after{content:"";position:absolute;right:3px;bottom:3px;width:8px;height:8px;
+  border-radius:50%;background:var(--lgreen)}
+.pb.cur{background:var(--orange);border-color:var(--orange);color:#fff}
+.side-submit{margin:auto 10px 12px;background:var(--blue2);color:#fff;border:0;border-radius:2px;
+  padding:9px 0;font-size:13.5px}
+.side-submit:hover{background:var(--blue)}
+
+/* bottom bar */
+.bottombar{display:flex;align-items:center;gap:10px;border-top:1px solid #dcdcdc;background:#f7f7f7;
+  padding:8px 12px;flex-wrap:wrap}
+.bottombar .spacer{flex:1}
+.bottombar .btn{padding:8px 16px}
+.bottombar .save{background:var(--blue);border-color:var(--blue);color:#fff}
+.bottombar .save:hover{background:var(--blue-ink)}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:grid;place-items:center;z-index:40}
+.modalbox{background:#fff;border:1px solid #b9c3ca;border-radius:3px;max-width:400px;width:92%;
+  padding:20px 22px}
+.modalbox h3{margin:0 0 10px;font-size:16px}
+.modalbox p{margin:0 0 16px;font-size:13px;line-height:1.6}
+.modalbox .mb{display:flex;justify-content:flex-end;gap:8px}
+
+/* result */
+.res-main{flex:1;padding:22px 26px 30px;max-width:900px;width:100%;margin:0 auto}
+.res-main h2{font-size:15px;margin:0 0 14px}
+.rtable{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px}
+.rtable th,.rtable td{border:1px solid #b9c3ca;padding:7px 10px;text-align:center}
+.rtable th{background:var(--band);color:var(--band-ink);font-weight:bold}
+.rtable td:first-child,.rtable th:first-child{text-align:left}
+.bigscore{font-size:40px;font-weight:bold;color:var(--blue-ink)}
+.scoreline{display:flex;gap:26px;align-items:baseline;margin-bottom:18px;flex-wrap:wrap}
+.scoreline div span{display:block;font-size:11px;color:#5a6b78;text-transform:uppercase}
+.scoreline div b{font-size:18px}
+.keynote{background:#eef7fc;border:1px solid #bcd9e8;padding:11px 13px;font-size:12.5px;line-height:1.6}
+@media (max-width:900px){
+  .exam-body{flex-direction:column}
+  .side{width:auto}
+  .instr-layout{flex-direction:column}
+  .instr-side{width:auto;border-left:0;border-top:1px solid #b9c3ca}
+  .loginband{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== LOGIN ===================== -->
+<section id="s-login" class="screen">
+  <header class="gate-head">
+    <svg class="emblem" viewBox="0 0 60 60" aria-hidden="true">
+      <circle cx="30" cy="26" r="17" fill="none" stroke="#6b2c7f" stroke-width="3"></circle>
+      <circle cx="30" cy="26" r="9" fill="#6b2c7f" opacity=".18"></circle>
+      <text x="30" y="31" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#6b2c7f">JE</text>
+      <text x="30" y="52" text-anchor="middle" font-family="Arial" font-size="8" fill="#1a8a3d">MOCK 2026</text>
+    </svg>
+    <div class="head-titles">
+      <h1>SSC CHSL TIER I — FULL MOCK 01</h1>
+      <p>Organising body : JOB EATER COMMON SYLLABUS</p>
+    </div>
+    <svg class="emblem" viewBox="0 0 60 60" aria-hidden="true">
+      <circle cx="30" cy="30" r="17" fill="#1a7fa8"></circle>
+      <path d="M30 13 a17 17 0 0 1 0 34 z" fill="#e04a00"></path>
+      <circle cx="30" cy="30" r="6" fill="#f2e51c"></circle>
+    </svg>
+    <div class="head-blue"></div>
+  </header>
+
+  <div class="loginband">
+    <div class="lb-left">
+      <div class="lbl">System Name :</div>
+      <div class="sysname">C001</div>
+      <div class="note">Kindly contact the invigilator if there are any discrepancies in the Name and Photograph displayed on the screen or if the photograph is not yours</div>
+    </div>
+    <div class="lb-right">
+      <div class="candlines">
+        <div class="lbl">Candidate Name :</div>
+        <div class="candname" id="loginName">Candidate</div>
+        <div class="subj">Subject : <b>Mock Exam</b></div>
+      </div>
+      <div class="photo">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="22" r="12" fill="#9fb0bd"></circle>
+          <path d="M8 60c2-14 12-20 24-20s22 6 24 20z" fill="#9fb0bd"></path>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-centre">
+    <div class="loginbox">
+      <div class="lb-head">Login</div>
+      <div class="lb-body">
+        <div class="inp-row">
+          <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4.5 4.2-6.5 8-6.5s7 2 8 6.5z"></path></svg></span>
+          <input id="rollIn" type="text" inputmode="numeric" placeholder="11111" autocomplete="off">
+          <button class="kb" type="button" aria-label="keyboard"><svg viewBox="0 0 24 16"><rect x="1" y="1" width="22" height="14" rx="1.5"></rect><g fill="#fff"><rect x="4" y="4" width="2" height="2"></rect><rect x="8" y="4" width="2" height="2"></rect><rect x="12" y="4" width="2" height="2"></rect><rect x="16" y="4" width="2" height="2"></rect><rect x="4" y="8" width="2" height="2"></rect><rect x="8" y="8" width="2" height="2"></rect><rect x="12" y="8" width="2" height="2"></rect><rect x="16" y="8" width="2" height="2"></rect><rect x="6" y="11" width="12" height="2"></rect></g></svg></button>
+        </div>
+        <div class="inp-row">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M6 10V7a6 6 0 1 1 12 0v3h1v11H5V10zm3 0h6V7a3 3 0 0 0-6 0z"></path></svg></span>
+          <input id="passIn" type="password" placeholder="•••••" autocomplete="off">
+          <button class="kb" type="button" aria-label="keyboard"><svg viewBox="0 0 24 16"><rect x="1" y="1" width="22" height="14" rx="1.5"></rect><g fill="#fff"><rect x="4" y="4" width="2" height="2"></rect><rect x="8" y="4" width="2" height="2"></rect><rect x="12" y="4" width="2" height="2"></rect><rect x="16" y="4" width="2" height="2"></rect><rect x="4" y="8" width="2" height="2"></rect><rect x="8" y="8" width="2" height="2"></rect><rect x="12" y="8" width="2" height="2"></rect><rect x="16" y="8" width="2" height="2"></rect><rect x="6" y="11" width="12" height="2"></rect></g></svg></button>
+        </div>
+        <div class="inp-row" style="height:auto;border:0;background:transparent;margin-bottom:18px">
+          <input id="nameIn" type="text" placeholder="Candidate name (optional)" autocomplete="off"
+                 style="border:1px solid #bbb;background:#fff;height:38px;padding:0 10px">
+        </div>
+        <button class="signin" id="signinBtn">Sign In</button>
+      </div>
+    </div>
+  </div>
+  <footer class="version">Version 17.05.21</footer>
+</section>
+
+<!-- ===================== INSTRUCTIONS 1 ===================== -->
+<section id="s-instr" class="screen hidden">
+  <header class="gate-head">
+    <svg class="emblem" viewBox="0 0 60 60" aria-hidden="true">
+      <circle cx="30" cy="26" r="17" fill="none" stroke="#6b2c7f" stroke-width="3"></circle>
+      <circle cx="30" cy="26" r="9" fill="#6b2c7f" opacity=".18"></circle>
+      <text x="30" y="31" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#6b2c7f">JE</text>
+      <text x="30" y="52" text-anchor="middle" font-family="Arial" font-size="8" fill="#1a8a3d">MOCK 2026</text>
+    </svg>
+    <div class="head-titles">
+      <h1>SSC CHSL TIER I — FULL MOCK 01</h1>
+      <p>Organising body : JOB EATER COMMON SYLLABUS</p>
+    </div>
+    <svg class="emblem" viewBox="0 0 60 60" aria-hidden="true">
+      <circle cx="30" cy="30" r="17" fill="#1a7fa8"></circle>
+      <path d="M30 13 a17 17 0 0 1 0 34 z" fill="#e04a00"></path>
+      <circle cx="30" cy="30" r="6" fill="#f2e51c"></circle>
+    </svg>
+    <div class="head-blue"></div>
+  </header>
+  <div class="titleband" id="bandTitle">Instructions</div>
+
+  <div class="instr-layout">
+    <div class="instr-main" id="pane1">
+      <h2>General Instructions</h2>
+      <div class="box">
+        <p class="lead">Please read the following carefully.</p>
+        <ol>
+          <li>The duration of the examination is <b>60 minutes</b>. The clock will be set on the server. The countdown timer at the top right-hand corner of your screen displays the time available for you to complete the examination.</li>
+          <li>When the timer reaches zero, the examination will end automatically. You will NOT be required to submit your examination.</li>
+          <li>The screen is divided in two panels. The panel on the left shows the Questions - one at a time and the narrow panel on the right (below candidate name) has Question Palette and Question numbers.</li>
+          <li>The Question Palette shows the status of each question using one of the following symbols:</li>
+        </ol>
+        <table class="legend">
+          <tr>
+            <td class="sw"><span class="pbox" style="background:#c9c9c9;color:#333">1</span></td>
+            <td>You have NOT visited the question yet.</td>
+          </tr>
+          <tr>
+            <td class="sw"><span class="pbox" style="background:#e2662a;color:#fff">2</span></td>
+            <td>You have NOT answered the question.</td>
+          </tr>
+          <tr>
+            <td class="sw"><span class="pbox" style="background:#7fc25f;color:#fff">3</span></td>
+            <td>You have answered the question. <b>This will be evaluated.</b></td>
+          </tr>
+          <tr>
+            <td class="sw"><span class="pbox" style="background:#7a4ea0;color:#fff">4</span></td>
+            <td>You have NOT answered the question but marked it for review.</td>
+          </tr>
+          <tr>
+            <td class="sw"><span class="pbox" style="background:#7a4ea0;color:#fff">5<span style="position:absolute;right:3px;bottom:3px;width:9px;height:9px;border-radius:50%;background:#7fc25f"></span></span></td>
+            <td>You have answered the question and marked it for review.<br><b>This will also be evaluated.</b></td>
+          </tr>
+        </table>
+        <p>5. Each question carries <b>+2</b> marks for a correct answer and <b>&minus;0.50</b> marks for a wrong answer. An unanswered question scores zero.</p>
+      </div>
+      <div class="instr-next"><button class="btn" id="instrNext">Next &nbsp;&gt;</button></div>
+    </div>
+
+    <div class="instr-main hidden" id="pane2">
+      <h2>Paper-specific instructions</h2>
+      <div class="box">
+        <p class="lead">Please read the following carefully.</p>
+        <p>This question paper has 100 questions for a total of 200 marks. It consists of 4 sections: General Intelligence & Reasoning, General Awareness, Quantitative Aptitude and English Language, 25 questions of 2 marks each. All the sections are compulsory. The marks distribution is as follows</p>
+        <table class="pat">
+          <tr><th>Section</th><th>Questions</th><th>Marks</th></tr>
+          <tr><td>General Intelligence &amp; Reasoning</td><td>25</td><td>50</td></tr>
+          <tr><td>General Awareness</td><td>25</td><td>50</td></tr>
+          <tr><td>Quantitative Aptitude</td><td>25</td><td>50</td></tr>
+          <tr><td>English Language</td><td>25</td><td>50</td></tr>
+        </table>
+        <p>The questions are numbered continuously from 1 to 100. All the sections are open throughout the 60 minutes (60 minutes · 0.6 min per question). There is no sectional time limit.</p>
+      </div>
+      <div class="instr-foot">
+        <label class="declare">
+          <input type="checkbox" id="agreeBox">
+          <span>I have read and understood the instructions. All computer hardware allotted to me are in proper working condition. I declare that I am not in possession of/not wearing/not carrying any prohibited gadget like mobile phone, Bluetooth devices etc/any prohibited material with me into the Examination Hall. I agree that in case of not adhering to the instructions, I shall be liable to be debarred from this Test and/or to disciplinary action, which may include ban from future Tests/Examinations.</span>
+        </label>
+        <div class="instr-btns">
+          <button class="btn" id="instrPrev">&lt; &nbsp;Previous</button>
+          <button class="btn blue" id="beginBtn" disabled>I am ready to begin</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="instr-side">
+      <div class="photo">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="22" r="12" fill="#9fb0bd"></circle>
+          <path d="M8 60c2-14 12-20 24-20s22 6 24 20z" fill="#9fb0bd"></path>
+        </svg>
+      </div>
+      <div class="cname" id="instrWho">Candidate</div>
+    </aside>
+  </div>
+  <footer class="version">Version : 17.07.00</footer>
+</section>
+
+<!-- ===================== EXAM ===================== -->
+<section id="s-exam" class="screen hidden">
+  <header class="gate-head">
+    <svg class="emblem" viewBox="0 0 60 60" aria-hidden="true">
+      <circle cx="30" cy="26" r="17" fill="none" stroke="#6b2c7f" stroke-width="3"></circle>
+      <circle cx="30" cy="26" r="9" fill="#6b2c7f" opacity=".18"></circle>
+      <text x="30" y="31" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#6b2c7f">JE</text>
+      <text x="30" y="52" text-anchor="middle" font-family="Arial" font-size="8" fill="#1a8a3d">MOCK 2026</text>
+    </svg>
+    <div class="head-titles">
+      <h1>SSC CHSL TIER I — FULL MOCK 01</h1>
+      <p>Organising body : JOB EATER COMMON SYLLABUS</p>
+    </div>
+    <svg class="emblem" viewBox="0 0 60 60" aria-hidden="true">
+      <circle cx="30" cy="30" r="17" fill="#1a7fa8"></circle>
+      <path d="M30 13 a17 17 0 0 1 0 34 z" fill="#e04a00"></path>
+      <circle cx="30" cy="30" r="6" fill="#f2e51c"></circle>
+    </svg>
+    <div class="head-blue"></div>
+  </header>
+
+  <div class="darkbar">
+    <span>SSC CHSL Tier I · Full Mock 01</span>
+    <span class="links">
+      <span><i class="ic ic-blue">i</i><em class="link-i" style="font-style:normal">Instructions</em></span>
+      <span><i class="ic ic-green">▤</i><em class="link-q" style="font-style:normal">Question Paper</em></span>
+    </span>
+  </div>
+
+  <div class="strip">
+    <span class="chip"><span id="exSec">General Intelligence &amp; Reasoning</span><span class="i">i</span></span>
+    <button class="calcicon" id="calcBtn" title="Calculator" aria-label="Calculator">&#9744;</button>
+  </div>
+
+  <div class="sections-row">
+    <span class="sl">Sections</span>
+    <span class="tl">Time Left : <span id="tval">60:00</span></span>
+  </div>
+
+  <div class="tabrow" id="tabs"></div>
+
+  <div class="qmeta-row">
+    <b>Question Type: MCQ</b>
+    <span>Marks for correct answer: <span class="mk">2</span> | Negative Marks: <span class="neg">1/2</span></span>
+  </div>
+
+  <div class="exam-body">
+    <div class="qpanel">
+      <div class="qno-bar">
+        <span id="qno">Question No. 1</span>
+        <span class="pos" id="qpos">1 / 100</span>
+      </div>
+      <div class="qcontent" id="qcontent">
+        <div id="stemwrap"></div>
+        <div class="options" id="options"></div>
+        <div class="calc hidden" id="calc">
+          <div class="cd" id="calcDisplay">0</div>
+          <div class="keys" id="calcKeys"></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="side-cand">
+        <div class="photo">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="22" r="12" fill="#9fb0bd"></circle>
+            <path d="M8 60c2-14 12-20 24-20s22 6 24 20z" fill="#9fb0bd"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="nm" id="examName">Candidate</div>
+          <div class="rl" id="examRoll">Roll : —</div>
+        </div>
+      </div>
+      <div class="counters" id="counters"></div>
+      <div class="pal-head" id="palHead">General Intelligence &amp; Reasoning</div>
+      <div class="choose">Choose a Question</div>
+      <div class="palgrid" id="palette"></div>
+      <button class="side-submit" id="submitBtn">Submit</button>
+    </aside>
+  </div>
+
+  <div class="bottombar">
+    <button class="btn" id="markBtn">Mark for Review &amp; Next</button>
+    <button class="btn" id="clearBtn">Clear Response</button>
+    <span class="spacer"></span>
+    <button class="btn" id="prevBtn">&lt; Previous</button>
+    <button class="btn save" id="saveBtn">Save &amp; Next</button>
+  </div>
+  <footer class="version">Version : 17.07.00</footer>
+</section>
+
+<!-- ===================== RESULT ===================== -->
+<section id="s-result" class="screen hidden">
+  <header class="gate-head">
+    <svg class="emblem" viewBox="0 0 60 60" aria-hidden="true">
+      <circle cx="30" cy="26" r="17" fill="none" stroke="#6b2c7f" stroke-width="3"></circle>
+      <circle cx="30" cy="26" r="9" fill="#6b2c7f" opacity=".18"></circle>
+      <text x="30" y="31" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#6b2c7f">JE</text>
+      <text x="30" y="52" text-anchor="middle" font-family="Arial" font-size="8" fill="#1a8a3d">MOCK 2026</text>
+    </svg>
+    <div class="head-titles">
+      <h1>SSC CHSL TIER I — FULL MOCK 01</h1>
+      <p>Organising body : JOB EATER COMMON SYLLABUS</p>
+    </div>
+    <svg class="emblem" viewBox="0 0 60 60" aria-hidden="true">
+      <circle cx="30" cy="30" r="17" fill="#1a7fa8"></circle>
+      <path d="M30 13 a17 17 0 0 1 0 34 z" fill="#e04a00"></path>
+      <circle cx="30" cy="30" r="6" fill="#f2e51c"></circle>
+    </svg>
+    <div class="head-blue"></div>
+  </header>
+  <div class="titleband">Result</div>
+  <div class="res-main">
+    <h2>Your score</h2>
+    <div class="scoreline">
+      <div><span>Score</span><b class="bigscore" id="bigScore">0</b></div>
+      <div><span>Correct</span><b id="rCorrect">0</b></div>
+      <div><span>Wrong</span><b id="rWrong">0</b></div>
+      <div><span>Unattempted</span><b id="rSkip">0</b></div>
+      <div><span>Time used</span><b id="rTime">00:00</b></div>
+    </div>
+    <table class="rtable" id="secTable"></table>
+    <div class="keynote" id="keyNote"></div>
+    <div style="margin-top:16px;display:flex;gap:8px">
+      <button class="btn" id="restartBtn">Retake this paper</button>
+      <button class="btn blue" id="backInstrBtn">Back to instructions</button>
+    </div>
+  </div>
+  <footer class="version">Version : 17.07.00</footer>
+</section>
+
+<!-- ===================== MODALS ===================== -->
+<div class="modal hidden" id="submitModal">
+  <div class="modalbox">
+    <h3>Submit the examination?</h3>
+    <p id="submitText"></p>
+    <div class="mb">
+      <button class="btn" id="cancelSubmit">Cancel</button>
+      <button class="btn blue" id="confirmSubmit">Yes, submit</button>
+    </div>
+  </div>
+</div>
+
+<script id="paperdata" type="application/json">{"paper": {"exam": "SSC CHSL Tier I — Full Mock 01", "short": "SSC CHSL Tier I · Full Mock 01", "family": "SSC CHSL Tier I", "date": "29/12/2026", "duration_min": 60, "count": 100, "marks_each": 2, "total_marks": 200, "negative": "0.50", "timing": "Whole paper — no sectional lock", "tiers": "60 Tier 1 / 30 Tier 2 / 10 Tier 3", "ca_cutoff": "26/12/2026", "cycle": "Week 4 (start 06/12/2026)", "spine_week": "Week 4 of the 12-week cycle", "pace": "60 minutes · 0.6 min per question", "mode": "CBT"}, "sections": [{"key": "R", "name": "General Intelligence & Reasoning", "count": 25, "first": 0, "last": 24}, {"key": "GA", "name": "General Awareness", "count": 25, "first": 25, "last": 49}, {"key": "QA", "name": "Quantitative Aptitude", "count": 25, "first": 50, "last": 74}, {"key": "EN", "name": "English Language", "count": 25, "first": 75, "last": 99}], "questions": [{"n": 1, "sec": "R", "stem": "Find the next term of the series: 10, 19, 28, 37, 46, ?", "opts": ["55", "53", "46", "56"], "passage": null, "table": null}, {"n": 2, "sec": "R", "stem": "Find the next term of the series: 6, 9, 14, 21, 30, ?", "opts": ["41", "35", "45", "39"], "passage": null, "table": null}, {"n": 3, "sec": "R", "stem": "Find the next term of the series: 4, 11, 25, 53, 109, ?", "opts": ["224", "220", "219", "221"], "passage": null, "table": null}, {"n": 4, "sec": "R", "stem": "Find the next term of the series: M, O, Q, S, U, ?", "opts": ["V", "X", "W", "Y"], "passage": null, "table": null}, {"n": 5, "sec": "R", "stem": "11 : 23 :: 6 : ?", "opts": ["14", "13", "12", "15"], "passage": null, "table": null}, {"n": 6, "sec": "R", "stem": "Astronomer : Observatory :: Farmer : ?", "opts": ["Cockpit", "Field", "Observatory", "Ward"], "passage": null, "table": null}, {"n": 7, "sec": "R", "stem": "Which one is the odd one out?", "opts": ["121", "90", "169", "64"], "passage": null, "table": null}, {"n": 8, "sec": "R", "stem": "LN : MO :: PR : ?", "opts": ["QS", "RR", "PT", "RP"], "passage": null, "table": null}, {"n": 9, "sec": "R", "stem": "Which one is the odd one out?", "opts": ["Summer", "Copper", "Winter", "Spring"], "passage": null, "table": null}, {"n": 10, "sec": "R", "stem": "If PEN is written as RGP in a code language, how is SUN written in that code?", "opts": ["VXQ", "UWP", "TVO", "WYR"], "passage": null, "table": null}, {"n": 11, "sec": "R", "stem": "P is the brother of U, U is the sister of S, and S is the father of R. How is P related to R?", "opts": ["Uncle", "Father", "Brother", "Grandfather"], "passage": null, "table": null}, {"n": 12, "sec": "R", "stem": "Suman is the mother of Ravi. Ravi is the brother of Anil. How is Suman related to Anil?", "opts": ["Grandmother", "Sister", "Aunt", "Mother"], "passage": null, "table": null}, {"n": 13, "sec": "R", "stem": "Pointing to a photograph, a man says, \"She is the daughter of the only son of my grandfather.\" How is the woman in the photograph related to the man?", "opts": ["Niece", "Cousin", "Sister", "Daughter"], "passage": null, "table": null}, {"n": 14, "sec": "R", "stem": "A man walks 15 km towards north, then turns left and walks 20 km. How far is he from the starting point?", "opts": ["35 km", "26 km", "24 km", "25 km"], "passage": null, "table": null}, {"n": 15, "sec": "R", "stem": "Statements: All chairs are tables. All tables are benches. Conclusions: I. All chairs are benches. II. Some benches are chairs.", "opts": ["Only II follows", "Neither I nor II follows", "Both I and II follow", "Only I follows"], "passage": null, "table": null}, {"n": 16, "sec": "R", "stem": "Statements: Some pens are books. All books are pencils. Conclusions: I. Some pens are pencils. II. All pencils are books.", "opts": ["Only II follows", "Only I follows", "Both I and II follow", "Neither I nor II follows"], "passage": null, "table": null}, {"n": 17, "sec": "R", "stem": "Statements: All roses are flowers. No flower is a bench. Conclusions: I. No rose is a bench. II. Some benches are roses.", "opts": ["Both I and II follow", "Neither I nor II follows", "Only I follows", "Only II follows"], "passage": null, "table": null}, {"n": 18, "sec": "R", "stem": "Statement: Only those who carry a photo identity card will enter the hall. Which of the following follows from the statement?", "opts": ["No one who does not carry a photo identity card will enter the hall.", "Some people who do not carry a photo identity card will enter the hall.", "Everyone who carries a photo identity card will enter the hall.", "All those who enter the hall need not carry a photo identity card."], "passage": null, "table": null}, {"n": 19, "sec": "R", "stem": "How many squares are there in a 4 x 4 grid of unit squares?", "opts": ["16", "30", "34", "26"], "passage": null, "table": null}, {"n": 20, "sec": "R", "stem": "How many rectangles are there in a 3 x 4 grid of unit squares?", "opts": ["12", "72", "48", "60"], "passage": null, "table": null}, {"n": 21, "sec": "R", "stem": "How many triangles are there in a square when both its diagonals are drawn?", "opts": ["12", "6", "4", "8"], "passage": null, "table": null}, {"n": 22, "sec": "R", "stem": "What is the angle between the hour hand and the minute hand of a clock at 2:45?", "opts": ["142.5 degrees", "172.5 degrees", "157.5 degrees", "127.5 degrees"], "passage": null, "table": null}, {"n": 23, "sec": "R", "stem": "If 23 April 2022 was a Saturday, what day of the week was 23 April 2025?", "opts": ["Tuesday", "Wednesday", "Thursday", "Friday"], "passage": null, "table": null}, {"n": 24, "sec": "R", "stem": "A cube painted on all faces is cut into 64 equal smaller cubes. How many smaller cubes have no face painted?", "opts": ["20", "4", "8", "14"], "passage": null, "table": null}, {"n": 25, "sec": "R", "stem": "How many times do the hands of a clock coincide in 12 hours?", "opts": ["10", "22", "11", "12"], "passage": null, "table": null}, {"n": 26, "sec": "GA", "stem": "Who is the ex-officio Chairman of the Rajya Sabha?", "opts": ["The Prime Minister", "The President of India", "The Vice-President of India", "The Speaker of the Lok Sabha"], "passage": null, "table": null}, {"n": 27, "sec": "GA", "stem": "Under which Article can the President impose President's Rule in a state?", "opts": ["Article 356", "Article 352", "Article 368", "Article 360"], "passage": null, "table": null}, {"n": 28, "sec": "GA", "stem": "A Money Bill can be introduced only in which House?", "opts": ["A joint sitting of both Houses", "Rajya Sabha", "Lok Sabha", "Either House"], "passage": null, "table": null}, {"n": 29, "sec": "GA", "stem": "Which Amendment Act is known as the Mini Constitution of India?", "opts": ["52nd Amendment", "73rd Amendment", "42nd Amendment", "44th Amendment"], "passage": null, "table": null}, {"n": 30, "sec": "GA", "stem": "The Battle of Plassey was fought in which year?", "opts": ["1757", "1761", "1739", "1764"], "passage": null, "table": null}, {"n": 31, "sec": "GA", "stem": "The Quit India Movement was launched in which year?", "opts": ["1932", "1940", "1942", "1930"], "passage": null, "table": null}, {"n": 32, "sec": "GA", "stem": "Who founded the Indian National Congress in 1885?", "opts": ["Gopal Krishna Gokhale", "A. O. Hume", "Dadabhai Naoroji", "W. C. Bonnerjee"], "passage": null, "table": null}, {"n": 33, "sec": "GA", "stem": "The Jallianwala Bagh massacre took place in which year?", "opts": ["1917", "1922", "1920", "1919"], "passage": null, "table": null}, {"n": 34, "sec": "GA", "stem": "The Sundarbans in West Bengal is best known for which type of vegetation?", "opts": ["Mangrove forests", "Montane forests", "Thorn forests", "Tropical evergreen forests"], "passage": null, "table": null}, {"n": 35, "sec": "GA", "stem": "The Tropic of Cancer does not pass through which of these states?", "opts": ["Madhya Pradesh", "Odisha", "West Bengal", "Rajasthan"], "passage": null, "table": null}, {"n": 36, "sec": "GA", "stem": "Which is the largest freshwater lake in India?", "opts": ["Wular Lake", "Vembanad Lake", "Chilika Lake", "Loktak Lake"], "passage": null, "table": null}, {"n": 37, "sec": "GA", "stem": "The river Narmada flows through which type of valley?", "opts": ["Rift valley", "Delta valley", "Flood valley", "Glacial valley"], "passage": null, "table": null}, {"n": 38, "sec": "GA", "stem": "The first Five Year Plan of India was launched in which year?", "opts": ["1947", "1951", "1950", "1956"], "passage": null, "table": null}, {"n": 39, "sec": "GA", "stem": "Who decides the repo rate in India?", "opts": ["RBI Monetary Policy Committee", "NITI Aayog", "SEBI", "Union Ministry of Finance"], "passage": null, "table": null}, {"n": 40, "sec": "GA", "stem": "The Goods and Services Tax came into force in India on which date?", "opts": ["1 July 2017", "1 July 2016", "1 January 2017", "1 April 2017"], "passage": null, "table": null}, {"n": 41, "sec": "GA", "stem": "The Ramsar Convention is associated with the conservation of which ecosystem?", "opts": ["Wetlands", "Deserts", "Mangroves only", "Coral reefs"], "passage": null, "table": null}, {"n": 42, "sec": "GA", "stem": "The Chipko Movement was mainly associated with which cause?", "opts": ["Protection of forests", "Water conservation", "Land reforms", "Anti-liquor campaign"], "passage": null, "table": null}, {"n": 43, "sec": "GA", "stem": "CRISPR-Cas9 is a technology used for which purpose?", "opts": ["Water purification", "Data encryption", "Nuclear fusion", "Gene editing"], "passage": null, "table": null}, {"n": 44, "sec": "GA", "stem": "Which of the following is India's first indigenously built aircraft carrier?", "opts": ["INS Vikrant", "INS Arihant", "INS Viraat", "INS Vikramaditya"], "passage": null, "table": null}, {"n": 45, "sec": "GA", "stem": "The national song of India, Vande Mataram, was written by whom?", "opts": ["Bankim Chandra Chatterjee", "Subramania Bharati", "Rabindranath Tagore", "Sarojini Naidu"], "passage": null, "table": null}, {"n": 46, "sec": "GA", "stem": "Who was the first woman President of India?", "opts": ["Indira Gandhi", "Sarojini Naidu", "Pratibha Patil", "Droupadi Murmu"], "passage": null, "table": null}, {"n": 47, "sec": "GA", "stem": "The SI unit of electrical resistance is:", "opts": ["Watt", "Volt", "Ampere", "Ohm"], "passage": null, "table": null}, {"n": 48, "sec": "GA", "stem": "The chemical formula of washing soda is:", "opts": ["NaCl", "NaOH", "NaHCO3", "Na2CO3.10H2O"], "passage": null, "table": null}, {"n": 49, "sec": "GA", "stem": "Which is the largest organ of the human body?", "opts": ["Skin", "Kidney", "Brain", "Liver"], "passage": null, "table": null}, {"n": 50, "sec": "GA", "stem": "Who was appointed as India's next Foreign Secretary in December 2026, to take charge on 30 December 2026?", "opts": ["Vinay Mohan Kwatra", "Vikram Misri", "Harsh Vardhan Shringla", "Pavan Kapoor"], "passage": null, "table": null}, {"n": 51, "sec": "QA", "stem": "What is the unit digit of 7 raised to the power 69?", "opts": ["9", "7", "3", "1"], "passage": null, "table": null}, {"n": 52, "sec": "QA", "stem": "What is the remainder when 2 raised to the power 59 is divided by 9?", "opts": ["5", "1", "2", "0"], "passage": null, "table": null}, {"n": 53, "sec": "QA", "stem": "What is the least number that must be added to 6245 to make it divisible by 7?", "opts": ["8", "1", "7", "6"], "passage": null, "table": null}, {"n": 54, "sec": "QA", "stem": "40% of 840 is:", "opts": ["294", "420", "336", "378"], "passage": null, "table": null}, {"n": 55, "sec": "QA", "stem": "The average of 9 numbers is 43. If one number is removed, the average of the remaining numbers becomes 46. What is the number removed?", "opts": ["21", "19", "62", "65"], "passage": null, "table": null}, {"n": 56, "sec": "QA", "stem": "If A : B = 8 : 6 and B : C = 5 : 3, then A : C is:", "opts": ["20 : 9", "22 : 9", "41 : 18", "8 : 3"], "passage": null, "table": null}, {"n": 57, "sec": "QA", "stem": "An article bought for Rs 550 is sold for Rs 660. What is the profit per cent?", "opts": ["25%", "20%", "15%", "30%"], "passage": null, "table": null}, {"n": 58, "sec": "QA", "stem": "An item marked at Rs 2,100 is sold after two successive discounts of 20% and 10%. What is the selling price?", "opts": ["1,512", "1,470", "1,552", "1,472"], "passage": null, "table": null}, {"n": 59, "sec": "QA", "stem": "The simple interest on Rs 12,000 at 12% per annum for 2 years is:", "opts": ["4,080", "3,480", "2,280", "2,880"], "passage": null, "table": null}, {"n": 60, "sec": "QA", "stem": "What is the difference between the compound interest and the simple interest on Rs 9,000 at 20% per annum for 2 years?", "opts": ["360", "460", "180", "720"], "passage": null, "table": null}, {"n": 61, "sec": "QA", "stem": "A train 150 m long crosses a pole in 10 seconds. What is its speed in km/h?", "opts": ["48", "60", "66", "54"], "passage": null, "table": null}, {"n": 62, "sec": "QA", "stem": "The speed of a boat in still water is 17 km/h and the speed of the stream is 5 km/h. How long does it take to go 110 km downstream?", "opts": ["4 hours", "5 hours", "6 hours", "7 hours"], "passage": null, "table": null}, {"n": 63, "sec": "QA", "stem": "A can do a piece of work in 10 days and B in 15 days. Working together, in how many days will they finish it?", "opts": ["7 days", "5 days", "6 days", "12.5 days"], "passage": null, "table": null}, {"n": 64, "sec": "QA", "stem": "12 men can finish a work in 10 days. How many days will 10 men take to do the same work?", "opts": ["14", "10", "120", "12"], "passage": null, "table": null}, {"n": 65, "sec": "QA", "stem": "One pipe fills a tank in 15 hours and another empties it in 20 hours. If both are opened together, how long will the tank take to fill?", "opts": ["66 hours", "30 hours", "60 hours", "54 hours"], "passage": null, "table": null}, {"n": 66, "sec": "QA", "stem": "If x + 1/x = 9, then x squared + 1/x squared equals:", "opts": ["83", "77", "79", "81"], "passage": null, "table": null}, {"n": 67, "sec": "QA", "stem": "What is the sum of the first 13 terms of an arithmetic progression whose first term is 6 and common difference is 7?", "opts": ["715", "634", "612", "624"], "passage": null, "table": null}, {"n": 68, "sec": "QA", "stem": "Two angles of a triangle are 63 degrees and 76 degrees. What is the third angle?", "opts": ["51 degrees", "117 degrees", "31 degrees", "41 degrees"], "passage": null, "table": null}, {"n": 69, "sec": "QA", "stem": "The radius of a circle is 9 cm. What is the length of the tangent drawn from a point 15 cm from the centre?", "opts": ["8 cm", "12 cm", "6 cm", "14 cm"], "passage": null, "table": null}, {"n": 70, "sec": "QA", "stem": "The area of a circle of radius 14 cm is: (take pi = 22/7)", "opts": ["616", "572", "308", "1232"], "passage": null, "table": null}, {"n": 71, "sec": "QA", "stem": "The volume of a cylinder of radius 21 cm and height 14 cm is: (take pi = 22/7)", "opts": ["19404", "9702", "1848", "38808"], "passage": null, "table": null}, {"n": 72, "sec": "QA", "stem": "If sin theta = 3/5 and theta is acute, then cos theta is:", "opts": ["4/3", "3/4", "4/5", "5/4"], "passage": null, "table": null}, {"n": 73, "sec": "QA", "stem": "Refer to the table. What is the average number of students per class?", "opts": ["38", "40", "42", "45"], "passage": null, "table": {"title": "Students in five classes", "cols": ["Class", "A", "B", "C", "D", "E"], "rows": [["Students", "25", "45", "25", "75", "30"]]}}, {"n": 74, "sec": "QA", "stem": "Refer to the table. The students in Class C are what per cent of the total number of students?", "opts": ["12.5%", "7.5%", "17.5%", "15%"], "passage": null, "table": {"title": "Students in five classes", "cols": ["Class", "A", "B", "C", "D", "E"], "rows": [["Students", "25", "45", "25", "75", "30"]]}}, {"n": 75, "sec": "QA", "stem": "What is the median of the numbers 6, 30, 15, 7, 43, 36, 13?", "opts": ["15", "13", "21", "30"], "passage": null, "table": null}, {"n": 76, "sec": "EN", "stem": "Fill in the blank with the correct option: He is senior ____ me by five years.", "opts": ["from", "than", "of", "to"], "passage": null, "table": null}, {"n": 77, "sec": "EN", "stem": "Fill in the blank with the correct option: Each of the boys ____ present at the meeting.", "opts": ["are", "have been", "were", "was"], "passage": null, "table": null}, {"n": 78, "sec": "EN", "stem": "Fill in the blank with the correct option: She insisted ____ paying the bill herself.", "opts": ["to", "for", "at", "on"], "passage": null, "table": null}, {"n": 79, "sec": "EN", "stem": "Fill in the blank with the correct option: If I ____ you, I would apologise.", "opts": ["was", "am", "were", "will be"], "passage": null, "table": null}, {"n": 80, "sec": "EN", "stem": "Fill in the blank with the correct option: Neither of the two answers ____ correct.", "opts": ["are", "is", "were", "have"], "passage": null, "table": null}, {"n": 81, "sec": "EN", "stem": "Find the part of the sentence that contains an error: (a) The two brothers / (b) fought with each other / (c) for the property. / (d) No error", "opts": ["(a)", "(d)", "(b)", "(c)"], "passage": null, "table": null}, {"n": 82, "sec": "EN", "stem": "Find the part of the sentence that contains an error: (a) Each of the students / (b) have submitted / (c) their assignment. / (d) No error", "opts": ["(c)", "(a)", "(b)", "(d)"], "passage": null, "table": null}, {"n": 83, "sec": "EN", "stem": "Find the part of the sentence that contains an error: (a) He did not / (b) came to the party / (c) yesterday evening. / (d) No error", "opts": ["(c)", "(a)", "(d)", "(b)"], "passage": null, "table": null}, {"n": 84, "sec": "EN", "stem": "Find the part of the sentence that contains an error: (a) In the morning / (b) she don't like / (c) to drink coffee. / (d) No error", "opts": ["(b)", "(a)", "(c)", "(d)"], "passage": null, "table": null}, {"n": 85, "sec": "EN", "stem": "One who studies the weather is called a:", "opts": ["Astronomer", "Biologist", "Meteorologist", "Geologist"], "passage": null, "table": null}, {"n": 86, "sec": "EN", "stem": "A speech made without preparation is called:", "opts": ["Oratory", "Verbose", "Extempore", "Eloquent"], "passage": null, "table": null}, {"n": 87, "sec": "EN", "stem": "Choose the word opposite in meaning to CANDID.", "opts": ["Frank", "Honest", "Blunt", "Evasive"], "passage": null, "table": null}, {"n": 88, "sec": "EN", "stem": "Choose the word closest in meaning to ABUNDANT.", "opts": ["Moderate", "Plentiful", "Scarce", "Costly"], "passage": null, "table": null}, {"n": 89, "sec": "EN", "stem": "Fill in the blank: The old bridge was ____ by the floods last week.", "opts": ["swept of", "sweeping away", "swept away", "sweep away"], "passage": null, "table": null}, {"n": 90, "sec": "EN", "stem": "Arrange the sentences to form a meaningful paragraph: P. It is one of the oldest continuously inhabited cities in the world. Q. Varanasi, on the banks of the Ganga, is a city of temples. R. Every year millions of pilgrims visit it. S. Its narrow lanes and ghats also attract photographers.", "opts": ["QPRS", "QPSR", "PQRS", "QSRP"], "passage": null, "table": null}, {"n": 91, "sec": "EN", "stem": "Fill in the blank: The judge asked the witness to ____ the truth before the court.", "opts": ["talk", "speak", "say", "tell"], "passage": null, "table": null}, {"n": 92, "sec": "EN", "stem": "Fill in the blank: She was reluctant ____ accept the offer.", "opts": ["at", "with", "to", "for"], "passage": null, "table": null}, {"n": 93, "sec": "EN", "stem": "Why did the women of the village walk to the canal?", "opts": ["The water in the well had fallen below the third step.", "The canal water was cleaner.", "The village had no well at all.", "The well had been closed by the panchayat."], "passage": "Every summer the village well told the same story. By April the water fell below the third step and the women of the village, who had always drawn from it, walked instead to the canal two kilometres away. The panchayat had promised a second well for a decade; the file had moved through three offices and lost a signature each time. What changed matters was not money but a register. A retired teacher began writing down, every week, how many households drew water and from where. Within a year the district office could no longer say it had no data. The second well was sanctioned the following March, and the teacher's register was copied by two neighbouring panchayats.", "table": null}, {"n": 94, "sec": "EN", "stem": "What, according to the passage, finally made the difference?", "opts": ["A new panchayat election.", "The arrival of the monsoon.", "A loan from the district office.", "A weekly written record of who drew water and from where."], "passage": "Every summer the village well told the same story. By April the water fell below the third step and the women of the village, who had always drawn from it, walked instead to the canal two kilometres away. The panchayat had promised a second well for a decade; the file had moved through three offices and lost a signature each time. What changed matters was not money but a register. A retired teacher began writing down, every week, how many households drew water and from where. Within a year the district office could no longer say it had no data. The second well was sanctioned the following March, and the teacher's register was copied by two neighbouring panchayats.", "table": null}, {"n": 95, "sec": "EN", "stem": "The phrase \"lost a signature each time\" suggests that the file was:", "opts": ["delayed again and again by paperwork", "signed by three officers", "sent to the wrong village", "finally approved"], "passage": "Every summer the village well told the same story. By April the water fell below the third step and the women of the village, who had always drawn from it, walked instead to the canal two kilometres away. The panchayat had promised a second well for a decade; the file had moved through three offices and lost a signature each time. What changed matters was not money but a register. A retired teacher began writing down, every week, how many households drew water and from where. Within a year the district office could no longer say it had no data. The second well was sanctioned the following March, and the teacher's register was copied by two neighbouring panchayats.", "table": null}, {"n": 96, "sec": "EN", "stem": "What did the neighbouring panchayats do?", "opts": ["They dug a well of their own.", "They stopped drawing water from the canal.", "They copied the teacher's register.", "They complained to the district office."], "passage": "Every summer the village well told the same story. By April the water fell below the third step and the women of the village, who had always drawn from it, walked instead to the canal two kilometres away. The panchayat had promised a second well for a decade; the file had moved through three offices and lost a signature each time. What changed matters was not money but a register. A retired teacher began writing down, every week, how many households drew water and from where. Within a year the district office could no longer say it had no data. The second well was sanctioned the following March, and the teacher's register was copied by two neighbouring panchayats.", "table": null}, {"n": 97, "sec": "EN", "stem": "How did the old library differ from the new reading room?", "opts": ["It was larger and newer.", "It had fewer books but loyal readers.", "It opened on Sundays.", "It had more books and longer hours."], "passage": "The old library stood at the corner of the market, and for sixty years it kept the same hours: open at nine, shut at six, closed on Sundays. Its shelves held fewer books than those of the new reading room by the bus stand, but the readers who came were loyal. The librarian, a quiet man who had never worked anywhere else, allowed no lending of any kind; a book had to be read at the table, in silence. When the municipality proposed to move the collection to the new building and turn the corner into a parking lot, the readers petitioned at once. The council agreed to a compromise: the books would move, but the old reading table, cut from a single piece of teak, would go with them and the corner would keep its name.", "table": null}, {"n": 98, "sec": "EN", "stem": "What rule did the librarian enforce?", "opts": ["Readers had to pay a fee.", "Books could be read only at the table.", "Books could be taken home for a week.", "Readers had to bring their own chairs."], "passage": "The old library stood at the corner of the market, and for sixty years it kept the same hours: open at nine, shut at six, closed on Sundays. Its shelves held fewer books than those of the new reading room by the bus stand, but the readers who came were loyal. The librarian, a quiet man who had never worked anywhere else, allowed no lending of any kind; a book had to be read at the table, in silence. When the municipality proposed to move the collection to the new building and turn the corner into a parking lot, the readers petitioned at once. The council agreed to a compromise: the books would move, but the old reading table, cut from a single piece of teak, would go with them and the corner would keep its name.", "table": null}, {"n": 99, "sec": "EN", "stem": "What did the council finally agree to?", "opts": ["The books would move, and the old table and the name would stay with them.", "The library would remain at the corner for ten more years.", "The reading room would close.", "The corner would become a parking lot at once."], "passage": "The old library stood at the corner of the market, and for sixty years it kept the same hours: open at nine, shut at six, closed on Sundays. Its shelves held fewer books than those of the new reading room by the bus stand, but the readers who came were loyal. The librarian, a quiet man who had never worked anywhere else, allowed no lending of any kind; a book had to be read at the table, in silence. When the municipality proposed to move the collection to the new building and turn the corner into a parking lot, the readers petitioned at once. The council agreed to a compromise: the books would move, but the old reading table, cut from a single piece of teak, would go with them and the corner would keep its name.", "table": null}, {"n": 100, "sec": "EN", "stem": "The word \"petitioned\" in the passage means:", "opts": ["made a formal written request", "paid a fine", "protested in the street", "withdrew their membership"], "passage": "The old library stood at the corner of the market, and for sixty years it kept the same hours: open at nine, shut at six, closed on Sundays. Its shelves held fewer books than those of the new reading room by the bus stand, but the readers who came were loyal. The librarian, a quiet man who had never worked anywhere else, allowed no lending of any kind; a book had to be read at the table, in silence. When the municipality proposed to move the collection to the new building and turn the corner into a parking lot, the readers petitioned at once. The council agreed to a compromise: the books would move, but the old reading table, cut from a single piece of teak, would go with them and the corner would keep its name.", "table": null}], "key": [0, 0, 3, 2, 1, 1, 1, 0, 1, 1, 0, 3, 2, 3, 2, 1, 2, 0, 1, 3, 3, 1, 1, 2, 2, 2, 0, 2, 2, 0, 2, 1, 3, 0, 1, 0, 0, 1, 0, 0, 0, 0, 3, 0, 0, 2, 3, 3, 0, 3, 1, 0, 3, 2, 1, 0, 1, 0, 3, 0, 3, 1, 2, 3, 2, 2, 3, 3, 1, 0, 0, 2, 1, 0, 0, 3, 3, 3, 2, 1, 1, 2, 3, 0, 2, 2, 3, 1, 2, 0, 3, 2, 0, 3, 0, 2, 1, 1, 0, 0]}</script>
+<script>
+(function(){
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("paperdata").textContent);
+  var P = DATA.paper, SECS = DATA.sections, QS = DATA.questions, KEY = DATA.key;
+  var TOTAL = QS.length, DURATION = P.duration_min * 60;
+  var MARKS = P.marks_each, NEG = parseFloat(P.negative);
+
+  var st = {
+    answers: new Array(TOTAL).fill(null),
+    visited: new Array(TOTAL).fill(false),
+    marked: new Array(TOTAL).fill(false),
+    idx: 0, left: DURATION, timer: null, name: "Candidate", roll: "", started: false
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function show(id){
+    ["s-login","s-instr","s-exam","s-result"].forEach(function(s){
+      $(s).classList.toggle("hidden", s !== id);
+    });
+    window.scrollTo(0,0);
+  }
+  function secOf(i){
+    for(var s=0;s<SECS.length;s++){ if(i >= SECS[s].first && i <= SECS[s].last) return SECS[s]; }
+    return SECS[0];
+  }
+  function fmt(sec){
+    var m = Math.floor(sec/60), s = sec%60;
+    return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+  }
+  function watermark(txt){
+    var t = String(txt).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="230">' +
+      '<text x="8" y="52" fill="#8a8a8a" fill-opacity="0.28" font-size="18" font-family="Arial" transform="rotate(-28 60 60)">' + t + '</text>' +
+      '<text x="180" y="180" fill="#8a8a8a" fill-opacity="0.28" font-size="18" font-family="Arial" transform="rotate(-28 230 190)">' + t + '</text>' +
+      '</svg>';
+    return 'url("data:image/svg+xml;charset=utf8,' + encodeURIComponent(svg) + '")';
+  }
+
+  /* ---------- login ---------- */
+  function doSignIn(){
+    st.name = $("nameIn").value.trim() || "Candidate";
+    st.roll = $("rollIn").value.trim() || "11111";
+    $("instrWho").textContent = st.name;
+    $("loginName").textContent = st.name;
+    show("s-instr");
+  }
+  $("signinBtn").addEventListener("click", doSignIn);
+  $("nameIn").addEventListener("input", function(){
+    $("loginName").textContent = $("nameIn").value.trim() || "Candidate";
+  });
+  ["rollIn","passIn","nameIn"].forEach(function(id){
+    $(id).addEventListener("keydown", function(e){ if(e.key === "Enter") doSignIn(); });
+  });
+
+  /* ---------- instructions ---------- */
+  var step = 1;
+  function setStep(n){
+    step = n;
+    $("pane1").classList.toggle("hidden", n !== 1);
+    $("pane2").classList.toggle("hidden", n !== 2);
+    $("bandTitle").textContent = n === 1 ? "Instructions" : "Other Important Instructions";
+  }
+  $("instrNext").addEventListener("click", function(){ setStep(2); });
+  $("instrPrev").addEventListener("click", function(){ setStep(1); });
+  $("agreeBox").addEventListener("change", function(){ $("beginBtn").disabled = !$("agreeBox").checked; });
+  $("beginBtn").addEventListener("click", startExam);
+
+  /* ---------- exam ---------- */
+  function startExam(){
+    st.answers = new Array(TOTAL).fill(null);
+    st.visited = new Array(TOTAL).fill(false);
+    st.marked = new Array(TOTAL).fill(false);
+    st.idx = 0; st.left = DURATION; st.started = true;
+    $("examName").textContent = st.name;
+    $("examRoll").textContent = "Roll : " + st.roll;
+    $("qcontent").style.backgroundImage = watermark(st.roll);
+    buildTabs();
+    render();
+    show("s-exam");
+    clearInterval(st.timer);
+    st.timer = setInterval(tick, 1000);
+    paintTimer();
+  }
+
+  function tick(){
+    st.left--;
+    if(st.left <= 0){ st.left = 0; paintTimer(); clearInterval(st.timer); finish(); return; }
+    paintTimer();
+  }
+  function paintTimer(){
+    $("tval").textContent = fmt(st.left);
+    $("tval").style.color = st.left <= 60 ? "#c0392b" : (st.left <= 300 ? "#b06a00" : "");
+  }
+
+  function buildTabs(){
+    var wrap = $("tabs");
+    wrap.innerHTML = "";
+    SECS.forEach(function(s){
+      var b = document.createElement("button");
+      b.className = "tab";
+      b.innerHTML = "";
+      var nm = document.createElement("span");
+      nm.textContent = s.name;
+      var ic = document.createElement("span");
+      ic.className = "i"; ic.textContent = "i";
+      b.appendChild(nm); b.appendChild(ic);
+      b.dataset.key = s.key;
+      b.addEventListener("click", function(){ go(s.first); });
+      wrap.appendChild(b);
+    });
+  }
+
+  function state(i){
+    if(st.answers[i] !== null && st.marked[i]) return "markedans";
+    if(st.answers[i] !== null) return "answered";
+    if(st.marked[i]) return "marked";
+    if(st.visited[i]) return "visited";
+    return "notvisited";
+  }
+
+  function render(){
+    var i = st.idx, q = QS[i], sec = secOf(i);
+    st.visited[i] = true;
+
+    $("qno").textContent = "Question No. " + q.n;
+    $("qpos").textContent = q.n + " / " + TOTAL;
+    $("exSec").textContent = sec.name;
+    $("palHead").textContent = sec.name;
+
+    Array.prototype.forEach.call($("tabs").children, function(b){
+      b.classList.toggle("on", b.dataset.key === sec.key);
+    });
+
+    var wrap = $("stemwrap");
+    wrap.innerHTML = "";
+    if(q.passage){
+      var p = document.createElement("div");
+      p.className = "passage";
+      p.textContent = q.passage;
+      wrap.appendChild(p);
+    }
+    if(q.table){
+      var t = document.createElement("table");
+      t.className = "dtable";
+      var thead = document.createElement("thead"), tr = document.createElement("tr");
+      q.table.cols.forEach(function(c){ var th = document.createElement("th"); th.textContent = c; tr.appendChild(th); });
+      thead.appendChild(tr); t.appendChild(thead);
+      var tb = document.createElement("tbody");
+      q.table.rows.forEach(function(r){
+        var row = document.createElement("tr");
+        r.forEach(function(c){ var td = document.createElement("td"); td.textContent = c; row.appendChild(td); });
+        tb.appendChild(row);
+      });
+      t.appendChild(tb);
+      wrap.appendChild(t);
+    }
+    var stem = document.createElement("p");
+    stem.className = "stem";
+    stem.textContent = q.stem;
+    wrap.appendChild(stem);
+
+    var opts = $("options");
+    opts.innerHTML = "";
+    q.opts.forEach(function(text, k){
+      var b = document.createElement("button");
+      b.className = "opt" + (st.answers[i] === k ? " sel" : "");
+      b.type = "button";
+      var r = document.createElement("span");
+      r.className = "rad";
+      var l = document.createElement("span");
+      l.className = "ltr";
+      l.textContent = "ABCD"[k] + ".";
+      var s = document.createElement("span");
+      s.textContent = text;
+      b.appendChild(r); b.appendChild(l); b.appendChild(s);
+      b.addEventListener("click", function(){ pick(k); });
+      opts.appendChild(b);
+    });
+
+    $("prevBtn").disabled = (i === 0);
+    $("markBtn").textContent = i === TOTAL-1 ? "Mark for Review" : "Mark for Review & Next";
+    $("saveBtn").textContent = i === TOTAL-1 ? "Save" : "Save & Next";
+    renderCounters();
+    renderPalette();
+  }
+
+  function pick(k){ st.answers[st.idx] = k; render(); }
+  function go(i){ if(i < 0 || i >= TOTAL) return; st.idx = i; render(); }
+  function saveNext(){ if(st.idx < TOTAL-1) go(st.idx+1); }
+
+  function renderCounters(){
+    var c = {answered:0, visited:0, notvisited:0, marked:0, markedans:0};
+    for(var i=0;i<TOTAL;i++){ c[state(i)]++; }
+    var rows = [
+      ["var(--lgreen)", c.answered, "Answered", false],
+      ["var(--red)", c.visited, "Not Answered", false],
+      ["#d9d9d9", c.notvisited, "Not Visited", false],
+      ["var(--lpurple)", c.marked, "Marked for Review", false],
+      ["var(--lpurple)", c.markedans, "Answered &amp; Marked for Review (will also be evaluated)", true]
+    ];
+    var host = $("counters");
+    host.innerHTML = "";
+    rows.forEach(function(r){
+      var d = document.createElement("div");
+      d.className = "cbox" + (r[3] ? " wide" : "");
+      var n = document.createElement("span");
+      n.className = "num";
+      n.style.background = r[0];
+      n.style.color = (r[0] === "#d9d9d9") ? "#333" : "#fff";
+      n.textContent = r[1];
+      var l = document.createElement("span");
+      l.className = "cl";
+      l.innerHTML = r[2];
+      d.appendChild(n); d.appendChild(l);
+      host.appendChild(d);
+    });
+  }
+
+  function renderPalette(){
+    var host = $("palette");
+    host.innerHTML = "";
+    var s = secOf(st.idx);
+    for(var i=s.first;i<=s.last;i++){
+      var b = document.createElement("button");
+      b.className = "pb " + state(i) + (i === st.idx ? " cur" : "");
+      b.textContent = QS[i].n;
+      b.setAttribute("aria-label", "Question " + QS[i].n + ", " + state(i));
+      (function(k){ b.addEventListener("click", function(){ go(k); }); })(i);
+      host.appendChild(b);
+    }
+  }
+
+  /* ---------- controls ---------- */
+  $("prevBtn").addEventListener("click", function(){ go(st.idx-1); });
+  $("saveBtn").addEventListener("click", saveNext);
+  $("markBtn").addEventListener("click", function(){
+    st.marked[st.idx] = true;
+    if(st.idx < TOTAL-1) go(st.idx+1); else render();
+  });
+  $("clearBtn").addEventListener("click", function(){ st.answers[st.idx] = null; render(); });
+  $("submitBtn").addEventListener("click", function(){
+    var done = st.answers.filter(function(a){ return a !== null; }).length;
+    $("submitText").textContent = "You have answered " + done + " of " + TOTAL + " questions. " +
+      "Unanswered questions score zero. You cannot change your answers after submitting.";
+    $("submitModal").classList.remove("hidden");
+  });
+  $("cancelSubmit").addEventListener("click", function(){ $("submitModal").classList.add("hidden"); });
+  $("confirmSubmit").addEventListener("click", function(){
+    $("submitModal").classList.add("hidden");
+    finish();
+  });
+
+  document.addEventListener("keydown", function(e){
+    if($("s-exam").classList.contains("hidden")) return;
+    if(!$("submitModal").classList.contains("hidden")) return;
+    if(e.key >= "1" && e.key <= "4"){ pick(parseInt(e.key,10) - 1); }
+    else if(e.key === "ArrowRight"){ saveNext(); }
+    else if(e.key === "ArrowLeft"){ go(st.idx-1); }
+  });
+
+  /* ---------- calculator ---------- */
+  var calcExpr = "";
+  var CALC_KEYS = ["7","8","9","÷","4","5","6","×","1","2","3","−","0",".","C","=","+","(",")","%"];
+  function buildCalc(){
+    var host = $("calcKeys");
+    host.innerHTML = "";
+    CALC_KEYS.forEach(function(k){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = k;
+      b.addEventListener("click", function(){ calcPress(k); });
+      host.appendChild(b);
+    });
+  }
+  function calcPress(k){
+    if(k === "C"){ calcExpr = ""; $("calcDisplay").textContent = "0"; return; }
+    if(k === "="){
+      try{
+        var js = calcExpr.replace(/÷/g,"/").replace(/×/g,"*").replace(/−/g,"-").replace(/%/g,"/100");
+        var v = Function('"use strict";return (' + (js || "0") + ')')();
+        if(typeof v !== "number" || !isFinite(v)) throw 0;
+        calcExpr = String(Math.round(v * 1e6) / 1e6);
+        $("calcDisplay").textContent = calcExpr;
+      }catch(err){
+        $("calcDisplay").textContent = "Error";
+        calcExpr = "";
+      }
+      return;
+    }
+    calcExpr += k;
+    $("calcDisplay").textContent = calcExpr;
+  }
+  $("calcBtn").addEventListener("click", function(){ $("calc").classList.toggle("hidden"); });
+  buildCalc();
+
+  /* ---------- finish + result ---------- */
+  function finish(){
+    clearInterval(st.timer);
+    st.started = false;
+    var correct = 0, wrong = 0, skip = 0;
+    var bySec = SECS.map(function(s){ return {name:s.name, c:0, w:0, u:0}; });
+    for(var i=0;i<TOTAL;i++){
+      var s = secOf(i), k = SECS.indexOf(s);
+      if(st.answers[i] === null){ skip++; bySec[k].u++; }
+      else if(st.answers[i] === KEY[i]){ correct++; bySec[k].c++; }
+      else { wrong++; bySec[k].w++; }
+    }
+    var score = correct * MARKS - wrong * NEG;
+    var used = DURATION - st.left;
+    var scoreTxt = score.toFixed(2).replace(/\.00$/,"");
+
+    $("bigScore").textContent = scoreTxt + " / " + (TOTAL * MARKS);
+    $("rCorrect").textContent = correct;
+    $("rWrong").textContent = wrong;
+    $("rSkip").textContent = skip;
+    $("rTime").textContent = fmt(used);
+    $("keyNote").textContent = "This screen scores the paper only: " + correct + " × " + MARKS +
+      " − " + wrong + " × " + NEG + " = " + scoreTxt +
+      ". Explanations and the topic codes for revision are in the answer key PDF that comes with this paper.";
+
+    var t = $("secTable");
+    t.innerHTML = "";
+    var head = document.createElement("thead");
+    var htr = document.createElement("tr");
+    ["Section","Correct","Wrong","Unattempted","Score"].forEach(function(h){
+      var th = document.createElement("th"); th.textContent = h; htr.appendChild(th);
+    });
+    head.appendChild(htr); t.appendChild(head);
+    var tb = document.createElement("tbody");
+    bySec.forEach(function(r){
+      var tr = document.createElement("tr");
+      var sc = (r.c * MARKS - r.w * NEG).toFixed(2).replace(/\.00$/,"");
+      [r.name, r.c, r.w, r.u, sc].forEach(function(v){
+        var td = document.createElement("td"); td.textContent = v; tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    show("s-result");
+  }
+
+  $("restartBtn").addEventListener("click", function(){
+    setStep(1); $("agreeBox").checked = false; $("beginBtn").disabled = true; startExam();
+  });
+  $("backInstrBtn").addEventListener("click", function(){
+    setStep(1); $("agreeBox").checked = false; $("beginBtn").disabled = true; show("s-instr");
+  });
+
+  setStep(1);
+})();
+</script>
+</body>
+</html>
